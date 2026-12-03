@@ -24,8 +24,8 @@ export function storyOf(stories: readonly StoryScene[], round: WordEntry): Story
   return stories.find((story) => round.id.startsWith(`${story.id}:`));
 }
 
-/** The reference's three colours. A target word takes its colour from its place in the sentence: "are" orange, "two" blue, "one" green. */
-export const STORY_WORD_COLORS = ['#e8833a', '#3a3fa6', '#4ea03a'] as const;
+/** A target word takes its colour from its place in the sentence. */
+export const STORY_WORD_COLORS = ['#BE123C', '#1D4ED8', '#047857'] as const;
 
 /**
  * The colour of every letter tile on the story and word-builder screens. One colour for all the letters keeps the tray calm and

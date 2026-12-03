@@ -9,9 +9,11 @@ import { ACCENTS } from '../../lib/accents';
 import { STICKERS, STICKER_SLOTS, stickerSummary } from '../../data/stickers';
 import { StickerArt } from '../../components/StickerArt';
 
-function Tile({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
+const SUMMARY_COLORS = ['!bg-[#FFE4E6]', '!bg-[#DBEAFE]', '!bg-[#D1FAE5]', '!bg-[#FEF3C7]', '!bg-[#EDE9FE]'] as const;
+
+function Tile({ label, value, hint, color }: { label: string; value: number | string; hint?: string; color: string }) {
   return (
-    <div className="pl-paper rounded-[1.8rem] p-4">
+    <div className={`pl-paper rounded-[1.8rem] p-4 ${color}`}>
       <p className="font-display text-3xl font-bold leading-none text-ink">{value}</p>
       <p className="mt-1 font-semibold">{label}</p>
       {hint ? <p className="text-sm text-ink-soft">{hint}</p> : null}
@@ -59,8 +61,8 @@ export default function ProgressScreen() {
             ['Answers tried', session.questionsAnswered],
             ['Correct answers', session.correctAnswers],
             ['Rounds finished', session.activitiesCompleted],
-          ].map(([label, value]) => (
-            <div key={label} className="pl-paper rounded-[1.8rem] p-4">
+          ].map(([label, value], i) => (
+            <div key={label} className={`pl-paper rounded-[1.8rem] p-4 ${SUMMARY_COLORS[i]}`}>
               <dd className="font-display text-3xl font-bold leading-none" data-testid={`session-${String(label).toLowerCase().replace(/ /g, '-')}`}>{value}</dd>
               <dt className="mt-1 font-semibold">{label}</dt>
             </div>
@@ -94,11 +96,11 @@ export default function ProgressScreen() {
       <section aria-labelledby="pl-p-total">
         <h2 id="pl-p-total" className="pl-wood mb-3 inline-block rounded-full px-5 py-1 font-display text-2xl font-bold">All time</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5" data-hydrated={hydrated}>
-          <Tile label="Stars" value={shown(lifetime.stars)} />
-          <Tile label="Activities started" value={shown(lifetime.activitiesStarted)} />
-          <Tile label="Answers tried" value={shown(lifetime.questionsAnswered)} />
-          <Tile label="Correct answers" value={shown(lifetime.correctAnswers)} hint={hydrated ? `${lifetime.firstTryCorrect} on the first try` : undefined} />
-          <Tile label="Rounds finished" value={shown(lifetime.activitiesCompleted)} />
+          <Tile label="Stars" value={shown(lifetime.stars)} color={SUMMARY_COLORS[0]} />
+          <Tile label="Activities started" value={shown(lifetime.activitiesStarted)} color={SUMMARY_COLORS[1]} />
+          <Tile label="Answers tried" value={shown(lifetime.questionsAnswered)} color={SUMMARY_COLORS[2]} />
+          <Tile label="Correct answers" value={shown(lifetime.correctAnswers)} color={SUMMARY_COLORS[3]} hint={hydrated ? `${lifetime.firstTryCorrect} on the first try` : undefined} />
+          <Tile label="Rounds finished" value={shown(lifetime.activitiesCompleted)} color={SUMMARY_COLORS[4]} />
         </div>
       </section>
 
@@ -109,7 +111,7 @@ export default function ProgressScreen() {
             const p = lifetime.perActivity[a.id];
             const acc = ACCENTS[a.accent];
             return (
-              <li key={a.id} className={`flex items-center gap-4 rounded-3xl p-4 ${acc.soft}`}>
+              <li key={a.id} className={`flex items-center gap-4 rounded-3xl border-b-4 border-l-4 p-4 ${acc.soft} ${acc.border}`}>
                 <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white/80">
                   <Illustration name={a.illustration} className="h-12 w-12" />
                 </span>

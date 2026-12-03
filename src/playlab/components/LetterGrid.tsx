@@ -1,7 +1,7 @@
-import { memo, useCallback, useRef, type CSSProperties, type KeyboardEvent } from 'react';
+import { memo, useCallback, useRef, type KeyboardEvent } from 'react';
 import { motion, useAnimationControls } from 'framer-motion';
 import { usePlayLab } from '../app/PlayLabContext';
-import { letterColor } from '../lib/accents';
+import { TOY_COLORS, toyStyle } from '../lib/accents';
 import { useRipple } from '../hooks/useRipple';
 import { animationFor, letterAnimations, springs } from '../motion/variants';
 import type { LetterEntry } from '../types/learning';
@@ -19,7 +19,7 @@ interface LetterTileProps {
 
 const LetterTile = memo(function LetterTile({ letter, index, selected, explored, reducedMotion, onSelect }: LetterTileProps) {
   const controls = useAnimationControls();
-  const color = letterColor(index);
+  const color = TOY_COLORS[index % TOY_COLORS.length]!;
   const { onRippleClick, rippleLayer } = useRipple(color);
 
   return (
@@ -30,7 +30,7 @@ const LetterTile = memo(function LetterTile({ letter, index, selected, explored,
       aria-label={`Letter ${letter.upper}, ${letter.lower}${explored ? ', already explored' : ''}`}
       animate={controls}
       /* reduced motion: no press or hover movement; the selected ring and colour still show the choice */
-      whileTap={reducedMotion ? undefined : { scale: 0.88 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.88, y: 2 }}
       whileHover={reducedMotion ? undefined : { scale: 1.06 }}
       transition={springs.snappy}
       onClick={(e) => {
@@ -40,8 +40,8 @@ const LetterTile = memo(function LetterTile({ letter, index, selected, explored,
         void controls.start({ ...(v.idle as object) }, { duration: 0 }).then(() => controls.start(v.play as never));
         onSelect(letter, index);
       }}
-      className={`relative flex aspect-square min-h-[3.5rem] w-full items-center justify-center overflow-hidden rounded-[1.4rem] font-display font-bold leading-none ${selected ? 'pl-gem' : 'pl-gem-soft'}`}
-      style={{ '--gem': color, ...(selected ? {} : { color }) } as CSSProperties}
+      className={`pl-gem relative flex aspect-square min-h-[3.5rem] w-full items-center justify-center overflow-hidden rounded-[1.4rem] font-display font-bold leading-none active:translate-y-[2px] ${selected ? 'ring-4 ring-sky-300' : ''}`}
+      style={toyStyle(color)}
     >
       {rippleLayer}
       <span aria-hidden="true" className="relative flex items-baseline gap-0.5">
@@ -49,7 +49,7 @@ const LetterTile = memo(function LetterTile({ letter, index, selected, explored,
         <span className="text-[1.25rem] sm:text-[1.4rem]">{letter.lower}</span>
       </span>
       {explored && !selected ? (
-        <span aria-hidden="true" className="absolute right-1.5 top-1.5 text-sun-500">
+        <span aria-hidden="true" className="absolute right-1 top-1 rounded-full bg-[#0F172A] p-0.5 text-white">
           <Icon name="star" size={13} filled />
         </span>
       ) : null}

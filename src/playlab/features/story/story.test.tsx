@@ -78,7 +78,7 @@ describe('the story data', () => {
   it('uses one tile colour for every letter, and the reference palette for the sentence words', () => {
     expect(LETTER_TILE_COLOR).toMatch(/^#[0-9a-f]{6}$/i);
     expect(STORY_WORD_COLORS).toHaveLength(3);
-    expect(STORY_WORD_COLORS[0]).toBe('#e8833a'); // "are" is orange, as in the reference
+    expect(STORY_WORD_COLORS[0]).toBe('#BE123C');
   });
 });
 

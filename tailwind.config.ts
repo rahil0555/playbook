@@ -17,18 +17,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Edurance brand teal (#16a286 is brand-500). The scale lives in CSS variables
-        // (see styles/playlab.css and lib/theme.ts) so hosts can re-brand via the `theme` prop.
-        // Use 500 for graphics/large glyphs. Use 700+ behind small white text (AA).
+        // "Toybox & Candy" system: high-saturation toy faces, each with a darker bottom lip.
+        // The scale lives in CSS variables (see styles/playlab.css and lib/theme.ts) so hosts can re-brand
+        // via the `theme` prop. The toy faces and darker bottom lips are defined in lib/accents.ts.
         brand: Object.fromEntries(
           [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((n) => [n, `rgb(var(--pl-brand-${n}) / <alpha-value>)`]),
         ),
-        cream: '#fffaf0',
-        ink: { DEFAULT: '#12312c', soft: '#43615b' },
-        coral: { 100: '#ffe3dc', 300: '#ff9d8a', 500: '#e8573f', 700: '#c9402b' },
-        sun: { 100: '#fff1c9', 300: '#fbd06a', 500: '#f5b82e', 700: '#8a5a00' },
-        sky: { 100: '#d9ecfb', 300: '#8cc6f0', 500: '#2f8fd8', 700: '#1f6fb2' },
-        plum: { 100: '#eadffa', 300: '#bfa3ea', 500: '#8a5cc7', 700: '#6f45ac' },
+        cream: '#ffffff',
+        ink: { DEFAULT: '#0F172A', soft: '#334155' },
+        // Cherry Pop
+        coral: { 100: '#FFE4E6', 300: '#FDA4AF', 500: '#FF3B5C', 700: '#BE123C' },
+        // Superstar Gold
+        sun: { 100: '#FEF3C7', 300: '#FDE047', 500: '#FACC15', 700: '#854D0E' },
+        // Cobalt Splash
+        sky: { 100: '#DBEAFE', 300: '#93C5FD', 500: '#3B82F6', 700: '#1D4ED8' },
+        // Grape Fizz
+        plum: { 100: '#EDE9FE', 300: '#C4B5FD', 500: '#8B5CF6', 700: '#6D28D9' },
       },
       fontFamily: {
         // Andika is designed for early literacy: single-storey a/g, clear I/l.

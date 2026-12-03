@@ -48,6 +48,12 @@ describe('Navigation', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Magic Letters' })).toBeInTheDocument();
   });
 
+  it('uses the berry scene for Story Words', async () => {
+    const { container } = renderPlayLab({ initialActivity: 'story' });
+    await screen.findByRole('heading', { level: 1, name: /Story words/i });
+    expect(container.querySelector('[data-scene="berry"]')).toBeInTheDocument();
+  });
+
   it('supports controlled navigation (host mirrors the screen in its own URL)', async () => {
     const seen: PlayLabView[] = [];
     function Host() {

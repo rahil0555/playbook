@@ -5,7 +5,19 @@ import type { CSSProperties } from 'react';
  * Pure SVG + CSS (no image files, no network). The only motion is slow transform/opacity loops (clouds drift,
  * trees sway, sparkles twinkle); the reduced-motion rules in playlab.css freeze all of them.
  */
-export type SceneName = 'meadow' | 'storybook' | 'forest' | 'garden' | 'dusk';
+export type SceneName =
+  | 'meadow'
+  | 'storybook'
+  | 'forest'
+  | 'garden'
+  | 'dusk'
+  // Toybox & Candy per-screen atmospheres
+  | 'electricSky'
+  | 'twilight'
+  | 'turquoise'
+  | 'berry'
+  | 'sunshine'
+  | 'rainbow';
 
 interface Palette {
   sky: [string, string, string];
@@ -21,53 +33,120 @@ interface Palette {
 
 const PALETTES: Record<SceneName, Palette> = {
   meadow: {
-    sky: ['#6cc4ff', '#a9e0ff', '#e6f7ff'],
+    sky: ['#0EA5E9', '#38BDF8', '#BAE6FD'],
     glow: 'rgba(255,244,190,0.9)',
-    hills: ['#9fe08a', '#63c86a', '#36a95b'],
-    foliage: ['#2f9e57', '#47bb68', '#7dd56f'],
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#86EFAC'],
     trunk: '#9a5d34',
-    flowers: ['#ff7aa8', '#ffd23f', '#ffffff', '#b58cff'],
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#8B5CF6'],
     cloud: '#ffffff',
   },
   storybook: {
-    sky: ['#8fd3ff', '#cfe9ff', '#fff0cf'],
+    sky: ['#0284C7', '#38BDF8', '#FEF08A'],
     glow: 'rgba(255,225,150,0.95)',
-    hills: ['#c6e57a', '#93cc5f', '#5fb057'],
-    foliage: ['#3fa65a', '#62c06a', '#a4dc6e'],
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#A3E635'],
     trunk: '#8a5530',
-    flowers: ['#ff9bb8', '#ffe066', '#ffffff', '#ffb36b'],
-    cloud: '#fffaf0',
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#FB923C'],
+    cloud: '#ffffff',
     extra: 'fireflies',
   },
   forest: {
-    sky: ['#79d6c8', '#b7ecd8', '#eefbe7'],
+    sky: ['#06B6D4', '#2DD4BF', '#99F6E4'],
     glow: 'rgba(255,255,210,0.8)',
-    hills: ['#6cc77d', '#3fae6a', '#23895a'],
-    foliage: ['#1f8a57', '#33a869', '#62c97d'],
+    hills: ['#4ADE80', '#22C55E', '#15803D'],
+    foliage: ['#166534', '#16A34A', '#4ADE80'],
     trunk: '#7d4a2b',
-    flowers: ['#ff8a5c', '#ffd23f', '#ffffff', '#ff7aa8'],
-    cloud: '#f4fff9',
+    flowers: ['#FB7185', '#FACC15', '#ffffff', '#FF3B5C'],
+    cloud: '#ffffff',
     extra: 'mushrooms',
   },
   garden: {
-    sky: ['#7fd0ff', '#bfe8ff', '#fff5d9'],
+    sky: ['#0EA5E9', '#38BDF8', '#BAE6FD'],
     glow: 'rgba(255,240,170,0.9)',
-    hills: ['#a5e37f', '#6fcb67', '#3fae5a'],
-    foliage: ['#35a559', '#55c070', '#8fd878'],
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#34D399', '#A3E635'],
     trunk: '#9a5d34',
-    flowers: ['#ff6f9f', '#ffd23f', '#ffffff', '#a98bff', '#ff9a4d'],
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#8B5CF6', '#FB923C'],
     cloud: '#ffffff',
     extra: 'rainbow',
   },
   dusk: {
-    sky: ['#7aa2ff', '#b9b3ff', '#ffe0cc'],
+    sky: ['#6366F1', '#A855F7', '#F472B6'],
     glow: 'rgba(255,214,170,0.9)',
-    hills: ['#8fd6a0', '#5cb98c', '#349a7a'],
-    foliage: ['#2c8f6f', '#45ac86', '#78cfa0'],
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#86EFAC'],
     trunk: '#7a4a35',
-    flowers: ['#ffb3d1', '#ffe08a', '#ffffff', '#c9b3ff'],
-    cloud: '#fff5ee',
+    flowers: ['#FDE047', '#F472B6', '#ffffff', '#A78BFA'],
+    cloud: '#ffffff',
     extra: 'fireflies',
+  },
+  // ---- Toybox & Candy atmospheres -------------------------------------------
+  /** Home & Letter Playground */
+  electricSky: {
+    sky: ['#0EA5E9', '#38BDF8', '#BAE6FD'],
+    glow: 'rgba(255,247,190,0.95)',
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#86EFAC'],
+    trunk: '#9a5d34',
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#8B5CF6'],
+    cloud: '#ffffff',
+    extra: 'rainbow',
+  },
+  /** Sound Discovery */
+  twilight: {
+    sky: ['#6366F1', '#A855F7', '#F472B6'],
+    glow: 'rgba(255,235,190,0.9)',
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#166534', '#22C55E', '#86EFAC'],
+    trunk: '#7a4a35',
+    flowers: ['#FDE047', '#FF3B5C', '#ffffff', '#A78BFA'],
+    cloud: '#FDF4FF',
+    extra: 'fireflies',
+  },
+  /** Match & Play (all three variants) */
+  turquoise: {
+    sky: ['#06B6D4', '#2DD4BF', '#99F6E4'],
+    glow: 'rgba(255,255,210,0.85)',
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#6EE7B7'],
+    trunk: '#9a5d34',
+    flowers: ['#FB7185', '#FACC15', '#ffffff', '#FF3B5C'],
+    cloud: '#ffffff',
+    extra: 'mushrooms',
+  },
+  /** Word Builder & Story Words */
+  berry: {
+    sky: ['#7C3AED', '#C026D3', '#F472B6'],
+    glow: 'rgba(255,230,220,0.9)',
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#166534', '#22C55E', '#A3E635'],
+    trunk: '#7a4a35',
+    flowers: ['#FDE047', '#F472B6', '#ffffff', '#FF3B5C'],
+    cloud: '#FDF4FF',
+    extra: 'fireflies',
+  },
+  /** Sentence Fun */
+  sunshine: {
+    sky: ['#0284C7', '#38BDF8', '#FEF08A'],
+    glow: 'rgba(255,225,120,1)',
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#86EFAC'],
+    trunk: '#9a5d34',
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#FB923C'],
+    cloud: '#ffffff',
+    extra: 'rainbow',
+  },
+  /** My Stars / Progress */
+  rainbow: {
+    sky: ['#0EA5E9', '#7DD3FC', '#FDE047'],
+    glow: 'rgba(255,240,160,1)',
+    hills: ['#4ADE80', '#22C55E', '#16A34A'],
+    foliage: ['#15803D', '#22C55E', '#A3E635'],
+    trunk: '#9a5d34',
+    flowers: ['#FF3B5C', '#A855F7', '#ffffff', '#FACC15', '#FB923C'],
+    cloud: '#ffffff',
+    extra: 'rainbow',
   },
 };
 

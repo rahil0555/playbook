@@ -87,7 +87,7 @@ export function VoiceAnswer({ language, solved = false, onTranscript, createReco
               type="button"
               aria-label="Speak answer"
               onClick={listen}
-              className="inline-flex min-h-[3rem] items-center gap-2 rounded-full bg-brand-600 px-5 font-display text-lg font-bold text-white shadow-[0_5px_0_#0b6b57] transition active:translate-y-0.5"
+              className="inline-flex min-h-[3rem] items-center gap-2 rounded-full border-b-4 border-[#047857] bg-[#10B981] px-5 font-display text-lg font-bold text-white transition active:translate-y-[2px]"
             >
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="9" y="3" width="6" height="11" rx="3" />

@@ -1,12 +1,11 @@
-import type { CSSProperties } from 'react';
+import { TOY_COLORS, toyStyle } from '../lib/accents';
 
 /**
- * The one letter tile of PlayLab, in the BOOK style: a rounded, glossy, solid-colour square with a large white letter. The same
+ * The one letter tile of PlayLab, in the BOOK style: a rounded, glossy, solid-colour square with a large letter. The same
  * design is used on the tray, on a placed spot (it fills the spot, so it scales to fit it), while it flies, and in the storybook
- * scene. There are no faces, eyes, mouths or feet on a tile. The colours are a small, controlled palette, each with at least 4:1
- * contrast against the white letter.
+ * scene. There are no faces, eyes, mouths or feet on a tile.
  */
-export const LETTER_TILE_PALETTE = ['#0f8a72', '#c9621a', '#1f6fb2', '#6f45ac', '#c9402b'] as const;
+export const LETTER_TILE_PALETTE = TOY_COLORS;
 
 /** A letter always has the same tile colour, on every screen (so a letter is recognised by its colour too). */
 export function letterTileColor(text: string): string {
@@ -32,7 +31,7 @@ export function LetterTileFace({ text, color, word = false, className = '' }: Le
   const tone = color ?? letterTileColor(text);
   const shown = word ? text : text.toUpperCase();
   return (
-    <span aria-hidden="true" className={`pl-tile${word ? ' pl-tile--word' : ''} ${className}`} style={{ '--tile': tone } as CSSProperties}>
+    <span aria-hidden="true" className={`pl-tile${word ? ' pl-tile--word' : ''} ${className}`} style={toyStyle(tone)}>
       <span className="pl-tile__gloss" />
       <span className="pl-tile__letter font-display font-black">{shown}</span>
     </span>

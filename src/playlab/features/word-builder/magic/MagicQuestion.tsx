@@ -212,7 +212,7 @@ export function MagicQuestion({ round, word, storyStage }: { round: Round<WordEn
 
   /** Where the bubble is now and where its slot is, relative to the scene; null when nothing can be measured. */
   const planFlight = (tile: MagicTile, slotIndex: number, pose: Pose | null): Flight | null => {
-    // absolutely-positioned children are placed from the PADDING box (inside the board's wooden border)
+    // absolutely-positioned children are placed from the padding box inside the board's border
     const el = scene.current;
     const rect = el?.getBoundingClientRect();
     const box = rect && el ? { left: rect.left + el.clientLeft, top: rect.top + el.clientTop } : null;
@@ -503,7 +503,7 @@ export function MagicQuestion({ round, word, storyStage }: { round: Round<WordEn
               complete={complete}
             />
           ) : null}
-          {/* the target word: glowing outlines on a parchment strip (on the story screen, a plain outline on the lavender screen) */}
+          {/* the target word: glowing outlines on the berry strip */}
           <div ref={stripRef} role="group" aria-label="Word slots. Drop each letter on its outline" className={`pl-story-strip pl-slot-row relative w-full rounded-[2rem] px-3 pb-3 pt-[4.25rem] sm:px-5 sm:pb-5 sm:pt-[5rem]${storyStage ? ' pl-story-strip--stage' : ''}`} style={{ '--n': target.length } as CSSProperties}>
             {/* Pip's perch: a band above the letters that is always there, so nothing moves when the word is finished */}
             <CompletionCreature trigger={creature.n} from={creature.from} perchRef={perchRef} reducedMotion={reducedMotion} onLand={onCreatureLand} />

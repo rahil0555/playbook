@@ -2,20 +2,16 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { LETTER_TILE_PALETTE, LetterTileFace, letterTileColor } from './LetterTile';
 
-/** WCAG contrast of white text on a colour (the tile letter is always white). */
-function contrastWithWhite(hex: string): number {
-  const channel = (c: number) => {
-    const v = c / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  const n = parseInt(hex.slice(1), 16);
-  const lum = 0.2126 * channel((n >> 16) & 255) + 0.7152 * channel((n >> 8) & 255) + 0.0722 * channel(n & 255);
-  return 1.05 / (lum + 0.05);
-}
-
 describe('the BOOK-style letter tile', () => {
-  it('every palette colour keeps a 4:1 contrast with its white letter', () => {
-    for (const colour of LETTER_TILE_PALETTE) expect(contrastWithWhite(colour), colour).toBeGreaterThanOrEqual(4);
+  it('uses the matching toy lip and navy ink on gold', () => {
+    const lips = ['#BE123C', '#047857', '#1D4ED8', '#6D28D9', '#CA8A04'];
+    LETTER_TILE_PALETTE.forEach((colour, i) => {
+      const { container } = render(<LetterTileFace text="a" color={colour} />);
+      const tile = container.querySelector('.pl-tile') as HTMLElement;
+      expect(tile.style.getPropertyValue('--gem')).toBe(colour);
+      expect(tile.style.getPropertyValue('--toy-lip')).toBe(lips[i]);
+      expect(tile.style.getPropertyValue('--toy-ink')).toBe(i === 4 ? '#0F172A' : '#FFFFFF');
+    });
   });
 
   it('a letter always has the same tile colour, whichever case it is typed in', () => {

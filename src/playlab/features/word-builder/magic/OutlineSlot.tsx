@@ -109,9 +109,9 @@ export function OutlineSlot({ index, letter, color, placed, landed, fresh, grand
       aria-label={label}
       onClick={() => onActivate(index)}
       className={`relative grid place-items-center rounded-[1.8rem] border-[3px] border-dashed transition-[transform,background-color,border-color] ${TILE} ${
-        over ? 'pl-drop-pulse scale-105 border-sky-500 bg-sky-100' : armed ? 'border-sky-500 bg-white' : 'border-amber-400/90 bg-white/80'
+        over ? 'pl-drop-pulse scale-105 border-white bg-sky-500/60' : armed ? 'border-white bg-white/30' : 'border-white bg-white/20'
       }`}
-      style={{ boxShadow: over || armed ? undefined : 'inset 0 0 18px rgba(255,200,80,0.45), 0 0 0 4px rgba(255,255,255,0.6), 0 6px 0 rgba(160,110,60,0.12)' }}
+      style={{ boxShadow: over || armed ? undefined : 'inset 0 0 18px rgba(255,255,255,0.2)' }}
     >
       {next || hinted || armed ? (
         <span

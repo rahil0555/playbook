@@ -1,19 +1,20 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ActivityHeader } from '../../components/ActivityHeader';
 import { Icon } from '../../components/Icon';
 import { Illustration } from '../../illustrations/Illustration';
 import type { IllustrationId } from '../../types/learning';
 import { springs } from '../../motion/variants';
+import { toyStyle } from '../../lib/accents';
 import { PairingGame } from './PairingGame';
 import { WordCompletion } from './WordCompletion';
 
 export type MatchingGame = 'letter-picture' | 'sound-letter' | 'word-completion';
 
-const GAMES: { id: MatchingGame; title: string; blurb: string; art: IllustrationId; color: string }[] = [
-  { id: 'letter-picture', title: 'Letter ↔ Picture', blurb: 'Match each letter to the picture that starts with it.', art: 'fox', color: '#d9741c' },
-  { id: 'sound-letter', title: 'Sound ↔ Letter', blurb: 'Listen to each sound and match it to its letter.', art: 'bird', color: '#2f8fd8' },
-  { id: 'word-completion', title: 'Missing Letter', blurb: 'Find the letter that finishes the word.', art: 'kite', color: '#8a5cc7' },
+const GAMES: { id: MatchingGame; title: string; blurb: string; art: IllustrationId; face: string }[] = [
+  { id: 'letter-picture', title: 'Letter ↔ Picture', blurb: 'Match each letter to the picture that starts with it.', art: 'fox', face: '#FACC15' },
+  { id: 'sound-letter', title: 'Sound ↔ Letter', blurb: 'Listen to each sound and match it to its letter.', art: 'bird', face: '#2563EB' },
+  { id: 'word-completion', title: 'Missing Letter', blurb: 'Find the letter that finishes the word.', art: 'kite', face: '#8B5CF6' },
 ];
 
 const INSTRUCTIONS: Record<MatchingGame | 'hub', string> = {
@@ -52,8 +53,8 @@ export default function MatchingActivity() {
               >
                 {/* a signboard on two posts */}
                 <span aria-hidden="true" className="absolute inset-x-8 -bottom-5 top-1/2 -z-10 flex justify-between">
-                  <span className="h-full w-4 rounded-b bg-[#8a4b1e] shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
-                  <span className="h-full w-4 rounded-b bg-[#8a4b1e] shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
+                  <span className="h-full w-4 rounded-b bg-[#1D4ED8] shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
+                  <span className="h-full w-4 rounded-b bg-[#1D4ED8] shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
                 </span>
                 <span className="pl-board flex w-full flex-1 flex-col items-center gap-3 rounded-[2rem] px-4 pb-5 pt-4">
                   <span className="pl-wood w-full rounded-full px-3 py-1 font-display text-xl font-bold sm:text-2xl">{g.title}</span>
@@ -61,7 +62,7 @@ export default function MatchingActivity() {
                     <Illustration name={g.art} className="h-[78%] w-[78%]" />
                   </span>
                   <span className="text-[1.02rem] leading-snug text-ink">{g.blurb}</span>
-                  <span className="pl-gem mt-auto inline-flex min-h-[3rem] items-center gap-1.5 rounded-full px-6 font-display text-lg font-semibold" style={{ '--gem': g.color } as CSSProperties}>
+                  <span className="pl-gem mt-auto inline-flex min-h-[3rem] items-center gap-1.5 rounded-full px-6 font-display text-lg font-semibold" style={toyStyle(g.face)}>
                     Play <Icon name="arrow-right" size={20} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </span>

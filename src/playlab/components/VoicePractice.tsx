@@ -215,7 +215,7 @@ export function VoicePractice({ expected, prompt, lang = 'en-US', listenMs = 800
             aria-label="Speak your answer"
             disabled={busy}
             onClick={start}
-            className="grid h-16 w-16 place-items-center rounded-full bg-brand-600 text-white shadow-[0_5px_0_#0b6b57] transition active:translate-y-0.5 disabled:opacity-60"
+            className="grid h-16 w-16 place-items-center rounded-full border-b-4 border-[#047857] bg-[#10B981] text-white transition active:translate-y-[2px] disabled:opacity-60"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="9" y="3" width="6" height="11" rx="3" />

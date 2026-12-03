@@ -1,7 +1,8 @@
-import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePlayLab } from '../app/PlayLabContext';
 import { elementUnder } from '../lib/dom';
+import { toyStyle } from '../lib/accents';
 import { dragProps, springs } from '../motion/variants';
 import { Icon } from './Icon';
 
@@ -14,7 +15,7 @@ export interface PairItem {
   content: ReactNode;
   /** runs when the item is picked, e.g. to play its sound */
   onActivate?: () => void;
-  /** Colour (hex) for a glossy candy card with white text. Omit for a parchment card (pictures). */
+  /** Colour (hex) for a candy card. Omit for a white picture card. */
   tone?: string;
 }
 
@@ -101,7 +102,7 @@ export function PairingBoard({ left, right, matched, wrong, onAttempt, leftTitle
     const bad = wrong?.[side] === item.id;
     // the other column invites a choice while one card is picked up
     const inviting = !!sel && sel.side !== side && !done;
-    const gem = item.tone ? ({ '--gem': item.tone } as CSSProperties) : ({ '--gem': '#16a286' } as CSSProperties);
+    const gem = toyStyle(item.tone ?? '#2563EB');
     return (
       <motion.button
         type="button"
@@ -124,7 +125,7 @@ export function PairingBoard({ left, right, matched, wrong, onAttempt, leftTitle
         }
         transition={bad ? { duration: 0.45 } : done ? { duration: 0.5 } : springs.bouncy}
         whileHover={done || reducedMotion ? undefined : { y: -3 }}
-        whileTap={done ? undefined : { scale: 0.95 }}
+        whileTap={done || reducedMotion ? undefined : { scale: 0.95, y: 2 }}
         {...(side === 'left' && !done
           ? {
               drag: true,
@@ -148,7 +149,7 @@ export function PairingBoard({ left, right, matched, wrong, onAttempt, leftTitle
           pick(side, item);
         }}
         style={gem}
-        className={`pl-draggable relative flex min-h-[4.5rem] w-full items-center justify-center gap-3 rounded-[1.6rem] px-3 py-1.5 font-display text-xl font-bold sm:min-h-[4.75rem] ${
+        className={`pl-draggable relative flex min-h-[4.5rem] w-full items-center justify-center gap-3 rounded-[1.6rem] px-3 py-1.5 font-display text-xl font-bold active:translate-y-[2px] sm:min-h-[4.75rem] ${
           done ? 'pl-gem-soft !border-brand-400 !bg-[#e6fbf3] text-brand-900' : item.tone ? 'pl-gem' : 'pl-gem-soft text-ink'
         } ${selected ? 'ring-4 ring-white' : ''}`}
       >

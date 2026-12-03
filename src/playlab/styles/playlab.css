@@ -32,7 +32,9 @@
 @tailwind utilities;
 
 .pl-root {
-  /* default brand scale: hand-tuned around #16a286 (brand-500) */
+  /* default brand scale: hand-tuned around #16a286 (brand-500). The literals below are
+   * the ONLY place a Toybox & Candy value should appear in CSS: everything else
+   * references one of these names, mirrored by theme.extend.colors in tailwind.config.ts. */
   --pl-brand-50: 239 250 247;
   --pl-brand-100: 212 243 234;
   --pl-brand-200: 169 230 213;
@@ -44,11 +46,58 @@
   --pl-brand-800: 11 92 78;
   --pl-brand-900: 10 74 64;
 
+  /* "Toybox & Candy" palette. These mirror theme.extend.colors in tailwind.config.ts
+   * (brand-* is the one scale a host may re-brand), so the CSS and the utilities name
+   * the same colour once. Never hardcode one of these values below. */
+  --pl-cream: #ffffff;
+  --pl-ink: #0f172a;
+  --pl-ink-soft: #334155;
+  --pl-coral-100: #ffe4e6;
+  --pl-coral-500: #ff3b5c;
+  --pl-coral-700: #be123c;
+  --pl-sun-100: #fef3c7;
+  --pl-glow: #fef08a;
+  --pl-sun-300: #fde047;
+  --pl-sun-500: #facc15;
+  --pl-sun-700: #854d0e;
+  --pl-sky-50: #e0f5ff;
+  --pl-sky-100: #eff6ff;
+  --pl-sky-200: #bae6fd;
+  --pl-sky-300: #93c5fd;
+  --pl-sky-500: #3b82f6;
+  --pl-sky-700: #1d4ed8;
+  --pl-plum-100: #ede9fe;
+  --pl-plum-300: #c4b5fd;
+  --pl-plum-500: #8b5cf6;
+  --pl-plum-700: #6d28d9;
+  /* Lime Burst: the "correct / Play" family. No Tailwind utility needs these, but the
+   * storybook close button paints them directly, so they live here with the rest. */
+  --pl-lime-500: #22c55e;
+  --pl-lime-600: #10b981;
+  --pl-lime-700: #047857;
+  /* Sunny Tangerine: the glossy banner pill (top face, bottom face, 4px lip). */
+  --pl-tang-500: #ff9e00;
+  --pl-tang-600: #ff6b00;
+  --pl-tang-700: #c2410c;
+  /* Magic Berry: the Word Builder / story backdrop ramp. */
+  --pl-berry-100: #f5d0fe;
+  --pl-berry-300: #f472b6;
+  --pl-berry-500: #7c3aed;
+  --pl-berry-600: #c026d3;
+  /* neutrals: the slate lip/shadow family used by the white surfaces */
+  --pl-slate-50: #f8fafc;
+  --pl-slate-300: #cbd5e1;
+  --pl-slate-400: #94a3b8;
+  /* the word strip's mint wash (story/sentence builders) */
+  --pl-mint-100: #ecfdf5;
+  --pl-mint-200: #a7f3d0;
+  --pl-mint-300: #6ee7b7;
+
   position: relative;
   isolation: isolate;
   min-height: 100%;
-  background: #fffaf0;
-  color: #12312c;
+  background: var(--pl-sky-50);
+  color: var(--pl-ink);
   font-family: Andika, ui-rounded, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.4;
@@ -142,17 +191,17 @@
   outline: none;
 }
 .pl-root :focus-visible:not([tabindex='-1']) {
-  outline: 4px solid #12312c;
+  outline: 4px solid var(--pl-ink);
   outline-offset: 3px;
   border-radius: 14px;
-  box-shadow: 0 0 0 7px #fff;
+  box-shadow: 0 0 0 7px var(--pl-cream);
 }
 .pl-root [data-focus-ring='inset']:focus-visible {
   outline-offset: -6px;
   box-shadow: none;
 }
 
-/* ---- ambient backdrop: soft shapes, no gradients ---- */
+/* ---- ambient backdrop: bright floating toy bubbles ---- */
 .pl-backdrop::before,
 .pl-backdrop::after {
   content: '';
@@ -173,18 +222,18 @@
   height: 26rem;
   bottom: -10rem;
   left: -9rem;
-  background: #fff1c9;
-  opacity: 0.6;
+  background: var(--pl-glow);
+  opacity: 0.7;
 }
 
-/* ---- chunky 3D-ish button/tile look ---- */
+/* ---- chunky 3D toy press: 4px bottom lip, tile drops 2px on press ---- */
 .pl-chunk {
-  box-shadow: 0 5px 0 rgba(18, 49, 44, 0.16);
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
   transition: box-shadow 0.12s ease, transform 0.12s ease;
 }
 .pl-chunk:active:not(:disabled) {
-  box-shadow: 0 1px 0 rgba(18, 49, 44, 0.16);
-  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.22);
+  transform: translateY(2px);
 }
 
 /* ---- ripple (CSS, transform + opacity only) ---- */
@@ -334,7 +383,8 @@
 }
 
 /* =====================================================================
- * Storybook visual system (v2): scenery, wood, paper, gem tiles
+ * Toybox & Candy visual system (v3): cloud-white surfaces with a 4px
+ * bottom lip, tangerine pills, saturated toy faces.
  * ===================================================================== */
 @keyframes pl-drift {
   from { transform: translateX(0); }
@@ -360,53 +410,58 @@
 }
 .pl-glow-pulse { animation: pl-glow-pulse 1.8s ease-in-out infinite; }
 
-/* wooden sign */
+/* glossy tangerine pill: the header/banner chrome on every screen. */
 .pl-root.pl-root .pl-wood {
-  background:
-    repeating-linear-gradient(92deg, rgba(120, 60, 20, 0) 0 16px, rgba(120, 60, 20, 0.12) 16px 18px, rgba(255, 255, 255, 0.06) 18px 34px),
-    linear-gradient(180deg, #eeb066 0%, #dc8f43 52%, #c4772f 100%);
-  border: 3px solid #8a4b1e;
-  box-shadow: inset 0 3px 0 rgba(255, 240, 200, 0.6), inset 0 -4px 0 rgba(90, 40, 10, 0.25), 0 6px 0 rgba(90, 45, 15, 0.4), 0 16px 24px -10px rgba(40, 25, 10, 0.45);
-  color: #fff;
-  text-shadow: 0 2px 0 rgba(110, 55, 15, 0.85), 0 0 14px rgba(110, 55, 15, 0.25);
+  background: linear-gradient(180deg, var(--pl-tang-500) 0%, var(--pl-tang-600) 100%);
+  border: 0 solid var(--pl-tang-700);
+  border-bottom-width: 4px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.08), 0 4px 0 var(--pl-tang-700), 0 14px 22px -12px rgba(120, 45, 0, 0.5);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(124, 45, 18, 0.8);
 }
-/* paper / parchment panel */
+/* crisp cloud-white panel sitting on the scenery */
 .pl-root.pl-root .pl-paper {
-  background: linear-gradient(180deg, #fffefa 0%, #fff8e6 100%);
-  border: 3px solid #f3dca8;
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.75), 0 6px 0 rgba(160, 105, 35, 0.2), 0 22px 32px -14px rgba(20, 60, 50, 0.4);
+  background: var(--pl-cream);
+  border: 3px solid var(--pl-cream);
+  border-bottom: 4px solid var(--pl-slate-300);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.9), 0 4px 0 var(--pl-slate-300), 0 20px 30px -16px rgba(15, 23, 42, 0.35);
 }
-/* the big learning board: wooden frame around a soft parchment inside */
+/* the big learning board: cloud-white with a sky-tinted 4px lip */
 .pl-root.pl-root .pl-board {
-  background: linear-gradient(180deg, #fffdf4 0%, #fdf3da 100%);
-  border: 8px solid #c98a45;
-  outline: 3px solid #8a4b1e;
-  outline-offset: -3px;
-  box-shadow: inset 0 0 0 3px #f2cf92, inset 0 8px 24px rgba(160, 100, 30, 0.16), 0 10px 0 rgba(90, 45, 15, 0.38), 0 28px 40px -14px rgba(20, 50, 40, 0.5);
+  background: var(--pl-cream);
+  border: 6px solid var(--pl-cream);
+  border-bottom: 4px solid var(--pl-slate-300);
+  outline: 3px solid var(--pl-sky-200);
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 3px var(--pl-sky-100), inset 0 8px 24px rgba(15, 23, 42, 0.06), 0 5px 0 var(--pl-slate-300), 0 28px 40px -16px rgba(15, 23, 42, 0.4);
 }
-/* picture frame */
+/* picture tile: one saturated face with a darker bottom lip */
 .pl-root.pl-root .pl-frame {
-  background: #fff;
-  border: 7px solid #d99a52;
-  outline: 3px solid #8a4b1e;
-  outline-offset: -3px;
-  box-shadow: inset 0 0 0 3px #f6dba9, 0 6px 0 rgba(90, 45, 15, 0.38), 0 16px 22px -10px rgba(30, 20, 10, 0.45);
+  background: var(--pl-cream);
+  border: 5px solid var(--pl-cream);
+  border-bottom: 4px solid var(--pl-slate-300);
+  outline: 3px solid var(--pl-sky-200);
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 3px var(--pl-slate-50), 0 4px 0 var(--pl-slate-400), 0 16px 22px -12px rgba(15, 23, 42, 0.4);
 }
-/* glossy candy button/tile in any colour: set --gem on the element */
+/* Candy button/tile: set its face, lip and ink with toyStyle. */
 .pl-root.pl-root .pl-gem {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--gem) 62%, white) 0%, var(--gem) 52%, color-mix(in srgb, var(--gem) 84%, black) 100%);
-  border: 3px solid color-mix(in srgb, var(--gem) 68%, black);
-  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.5), inset 0 -5px 0 rgba(0, 0, 0, 0.13), 0 6px 0 color-mix(in srgb, var(--gem) 58%, black), 0 14px 16px -8px rgba(0, 0, 0, 0.4);
-  color: #fff;
-  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+  background: var(--gem);
+  border: 0 solid var(--toy-lip, color-mix(in srgb, var(--gem) 74%, black));
+  border-bottom-width: 4px;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.28), 0 14px 16px -8px rgba(15, 23, 42, 0.45);
+  color: var(--toy-ink, var(--pl-cream));
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
 }
 .pl-root.pl-root .pl-gem-soft {
-  background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--gem) 14%, white) 100%);
-  border: 3px solid color-mix(in srgb, var(--gem) 55%, white);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), 0 5px 0 color-mix(in srgb, var(--gem) 40%, white), 0 12px 14px -8px rgba(20, 50, 40, 0.35);
+  background: linear-gradient(180deg, var(--pl-cream) 0%, color-mix(in srgb, var(--gem) 16%, white) 100%);
+  border: 3px solid color-mix(in srgb, var(--gem) 58%, white);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.95), 0 4px 0 color-mix(in srgb, var(--gem) 46%, white), 0 12px 14px -8px rgba(15, 23, 42, 0.35);
 }
-/* gloss on buttons */
-.pl-root.pl-root .pl-gel { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 58%); }
+/* gloss on buttons: kept for the candy tiles that still want a sheen on top of an
+ * opaque face. Never put it over text — the sheen lifts the background under the
+ * label and can drop measured contrast below AA. */
+.pl-root.pl-root .pl-gel { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 58%); }
 /* ---- the letter tile (BOOK style, see components/LetterTile): one design everywhere. The letter is sized to the tile through
    container units, so a placed letter in a smaller slot looks the same as the tray tile, only smaller. ---- */
 .pl-root.pl-root .pl-tile {
@@ -418,10 +473,11 @@
   aspect-ratio: 1 / 1;
   container-type: inline-size;
   border-radius: 26%;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 70%, #ffffff) 0%, var(--tile) 46%, color-mix(in srgb, var(--tile) 78%, #000000) 100%);
-  border: 3px solid rgba(255, 255, 255, 0.92);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), inset 0 -6px 0 rgba(0, 0, 0, 0.14), 0 6px 0 color-mix(in srgb, var(--tile) 58%, #000000),
-    0 14px 18px -10px rgba(18, 49, 44, 0.5);
+  background: var(--gem);
+  border: 0 solid var(--toy-lip);
+  border-bottom-width: 4px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.32),
+    0 14px 18px -10px rgba(15, 23, 42, 0.55);
 }
 .pl-root.pl-root .pl-tile--word {
   container-type: normal;
@@ -445,9 +501,9 @@
 .pl-root.pl-root .pl-tile__letter {
   position: relative;
   line-height: 1;
-  color: #ffffff;
+  color: var(--toy-ink);
   font-size: 54cqw;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.24);
 }
 .pl-root.pl-root .pl-tile--word .pl-tile__letter {
   font-size: 1.7rem;
@@ -498,26 +554,27 @@
 }
 .pl-aura { animation: pl-aura 1.6s ease-in-out infinite; }
 
-/* storybook canvas: a pastel page with soft shadows, for the board, the word strip and the letter tray */
+/* word-builder canvas: a crisp cloud-white board, so the dashed slots and toy tiles pop */
 .pl-root.pl-root .pl-story-board {
   background:
-    radial-gradient(circle at 1.5px 1.5px, rgba(255, 255, 255, 0.75) 1.4px, transparent 1.9px) 0 0 / 20px 20px,
-    linear-gradient(180deg, #fff9ee 0%, #ffe9f2 52%, #e8f4ff 100%);
-  border: 6px solid #ffffff;
-  box-shadow: 0 0 0 4px #ffd7a1, 0 12px 0 rgba(150, 110, 200, 0.2), 0 30px 50px -22px rgba(90, 70, 150, 0.45);
+    radial-gradient(circle at 1.5px 1.5px, color-mix(in srgb, var(--pl-plum-500) 14%, transparent) 1.4px, transparent 1.9px) 0 0 / 20px 20px,
+    var(--pl-cream);
+  border: 5px solid var(--pl-cream);
+  box-shadow: inset 0 0 0 3px var(--pl-plum-100), 0 4px 0 var(--pl-plum-300), 0 30px 50px -22px rgba(15, 23, 42, 0.45);
 }
 .pl-root.pl-root .pl-story-strip {
-  background: linear-gradient(180deg, #f8fff9 0%, #e3f8ee 100%);
-  border: 3px solid #ffffff;
-  box-shadow: inset 0 0 0 2px #cdeedd, 0 8px 0 rgba(90, 170, 130, 0.18), 0 18px 26px -16px rgba(40, 110, 90, 0.35);
+  background: linear-gradient(180deg, var(--pl-berry-500), var(--pl-berry-600));
+  border: 3px solid var(--pl-plum-300);
+  border-bottom: 4px solid var(--pl-plum-700);
+  box-shadow: 0 18px 26px -16px rgba(15, 23, 42, 0.35);
 }
-/* the read-along story: a lavender screen, as in the reference reel, with the word strip sitting straight on it */
+/* the read-along story: a Magic Berry screen with the word strip sitting straight on it */
 .pl-root.pl-root .pl-story-stage {
   background:
-    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
-    linear-gradient(180deg, #e9e0f3 0%, #d6c7de 55%, #c9b8da 100%);
-  border: 6px solid #f6f1fb;
-  box-shadow: 0 0 0 4px #b9a2d4, 0 12px 0 rgba(120, 90, 170, 0.22), 0 30px 50px -22px rgba(90, 70, 150, 0.45);
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.42), transparent 60%),
+    linear-gradient(180deg, var(--pl-berry-500) 0%, var(--pl-berry-600) 55%, var(--pl-berry-300) 100%);
+  border: 5px solid var(--pl-berry-100);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.28), 0 4px 0 var(--pl-plum-700), 0 30px 50px -22px rgba(76, 29, 149, 0.5);
 }
 .pl-root.pl-root .pl-story-strip--stage {
   background: transparent;
@@ -525,9 +582,10 @@
   box-shadow: none;
 }
 .pl-root.pl-root .pl-story-tray {
-  background: linear-gradient(180deg, #f3ebff 0%, #ffe6f3 100%);
-  border: 3px solid #ffffff;
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 0 rgba(160, 110, 200, 0.14), 0 8px 0 rgba(160, 110, 200, 0.2), 0 18px 26px -16px rgba(90, 60, 150, 0.35);
+  background: linear-gradient(180deg, var(--pl-tang-500), var(--pl-tang-600));
+  border: 3px solid transparent;
+  border-bottom: 4px solid var(--pl-tang-700);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 18px 26px -16px rgba(76, 29, 149, 0.35);
   /* the padding holds each row to --per-row tiles (see tilesPerRow), so the rows come out even; the 3px border is taken off the
      padding. From 640 px every tile shares one row, so the padding goes back to a plain gap from the edge. */
   --tile: 3.5rem;
@@ -546,23 +604,25 @@
 
 /* the storybook page that opens over the finished word */
 .pl-root.pl-root .pl-storybook-overlay {
-  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.94), rgba(255, 238, 248, 0.96) 70%);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96), rgba(237, 233, 254, 0.97) 70%);
 }
 .pl-root.pl-root .pl-storybook-page {
-  background: linear-gradient(170deg, #fffdf6 0%, #fff0e0 100%);
-  border: 6px solid #f6c77a;
-  box-shadow: 0 0.6rem 0 rgba(150, 100, 40, 0.25), 0 2rem 3rem -1rem rgba(60, 40, 90, 0.45);
+  background: var(--pl-cream);
+  border: 6px solid var(--pl-cream);
+  box-shadow: 0 0 0 4px var(--pl-plum-300), 0 0.5rem 0 var(--pl-plum-500), 0 2rem 3rem -1rem rgba(49, 10, 110, 0.45);
 }
 .pl-root.pl-root .pl-storybook-title {
-  color: #6a2fb0;
-  text-shadow: 0 3px 0 #ffd36b, 0 6px 0 rgba(0, 0, 0, 0.08);
+  color: var(--pl-plum-700);
+  text-shadow: 0 3px 0 var(--pl-sun-300), 0 6px 0 rgba(0, 0, 0, 0.08);
 }
 .pl-root.pl-root .pl-storybook-line {
-  color: #3b2d56;
+  color: var(--pl-ink);
 }
 .pl-root.pl-root .pl-storybook-close {
-  background: linear-gradient(180deg, #8ef0c4 0%, #33c489 100%);
-  box-shadow: 0 5px 0 #1e8a5e, 0 10px 16px -8px rgba(20, 80, 60, 0.5);
-  color: #0c3b2a;
+  background: linear-gradient(180deg, var(--pl-lime-500) 0%, var(--pl-lime-600) 100%);
+  border: 3px solid var(--pl-lime-700);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 4px 0 var(--pl-lime-700), 0 10px 16px -8px rgba(6, 78, 59, 0.5);
+  color: var(--pl-cream);
+  text-shadow: 0 2px 0 rgba(6, 78, 59, 0.4);
 }
 

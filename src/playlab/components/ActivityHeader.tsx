@@ -26,7 +26,7 @@ interface ActivityHeaderProps {
   compact?: boolean;
 }
 
-/** A hanging wooden title sign, a Home button, the adventure-trail progress, and the instruction with read-aloud. */
+/** A title sign, a Home button, the adventure-trail progress, and the instruction with read-aloud. */
 export function ActivityHeader({ activityId, instruction, title, children, back, compact = false }: ActivityHeaderProps) {
   const { navigate } = usePlayLab();
   const { speak } = useSpeech();
@@ -69,7 +69,7 @@ export function ActivityHeader({ activityId, instruction, title, children, back,
       </div>
       <div className={pillClass}>
         <p className={`text-[1.02rem] leading-snug text-ink short:text-[0.95rem] ${compact ? 'min-w-0 grow basis-[calc(100%-4.5rem)] sm:basis-auto sm:grow-0 short:sm:grow short:sm:basis-[calc(100%-4.5rem)]' : ''}`}>{text}</p>
-        <PronunciationControl label="Hear instructions" accent={activity.accent} variant="ghost" onPlay={() => speak(text)} collapse={compact} className={compact ? 'shrink-0 max-sm:contents short:sm:contents' : undefined} />
+        <PronunciationControl label="Hear instructions" accent={activity.accent} onPlay={() => speak(text)} collapse={compact} className={compact ? 'shrink-0 max-sm:contents short:sm:contents' : undefined} />
       </div>
     </header>
   );

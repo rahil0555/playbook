@@ -127,7 +127,7 @@ export function LooseLetter({ tile, color, index, selected, hinted, disabled, wo
       animate={{ scale: selected && !reducedMotion ? 1.12 : 1, opacity: 1, y: selected && !reducedMotion ? -8 : 0 }}
       transition={{ ...springs.bouncy, delay: selected ? 0 : index * 0.05 }}
       whileHover={disabled ? undefined : { y: -4 }}
-      whileTap={disabled ? undefined : { scale: 0.9 }}
+      whileTap={disabled || reducedMotion ? undefined : { scale: 0.9, y: 2 }}
       drag={!disabled}
       dragSnapToOrigin
       dragMomentum={false}
@@ -178,7 +178,7 @@ export function LooseLetter({ tile, color, index, selected, hinted, disabled, wo
         feelTap();
         onTap(tile.id);
       }}
-      className={`pl-draggable relative z-10 grid cursor-grab place-items-center active:cursor-grabbing ${fill ? 'h-full w-full' : TILE_BOX}`}
+      className={`pl-draggable relative z-10 grid cursor-grab place-items-center active:cursor-grabbing active:translate-y-[2px] ${fill ? 'h-full w-full' : TILE_BOX}`}
     >
       {selected && sparkle > 0 && !reducedMotion ? <StarBurst key={sparkle} seed={sparkle + index} count={5} spread={38} /> : null}
       {/* selected / hinted ring (a separate layer, so the tile keeps its shadow) */}

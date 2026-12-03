@@ -32,7 +32,7 @@ const MESSAGES: Partial<Record<SpeakOutcome, string>> = {
  * A "hear it again" button. Playing is fire-and-forget: the button never waits
  * on audio, so animations and taps stay instant; if audio fails it says so kindly.
  */
-export function PronunciationControl({ label, onPlay, accent = 'sky', variant = 'secondary', size = 'md', icon = 'speaker', className = '', collapse = false, disabled = false }: PronunciationControlProps) {
+export function PronunciationControl({ label, onPlay, accent = 'sky', variant = 'primary', size = 'md', icon = 'speaker', className = '', collapse = false, disabled = false }: PronunciationControlProps) {
   const { soundEnabled } = usePlayLab();
   const { speaking } = useAudioStatus();
   const [note, setNote] = useState<string | null>(null);

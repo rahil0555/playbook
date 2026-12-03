@@ -1,7 +1,17 @@
 import '@testing-library/jest-dom/vitest';
+import { configure } from '@testing-library/dom';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 import { audioLog, createFakeAudio, sfxLog, timeline } from './fakeAudio';
+
+// The activity screens are lazily loaded and heavily animated, so `findBy*`/`waitFor` defaults
+// matter more here than in a plain app. React Testing Library's default 1000ms budget expires
+// while jsdom is still settling on a loaded machine, which surfaced as the SAME test failing on
+// a different line from run to run (and still failing at ~1.2s with a 60s test timeout raised,
+// proving the budget was the limit rather than the work). The queries in the slower tests
+// already pass 15s individually; make that the default, matching the 30s budget in
+// vite.config.ts, so a slow machine lengthens the wait instead of moving the failure around.
+configure({ asyncUtilTimeout: 15_000 });
 
 // Component tests never touch real speech synthesis; audioService.test.ts imports the real module explicitly.
 vi.mock('../services/audioService', async (importOriginal) => ({

@@ -33,7 +33,7 @@ function NavButton({ icon, label, current, onClick, showLabel, expanded, pressed
       aria-pressed={pressed}
       aria-label={showLabel ? undefined : label}
       className={`inline-flex min-h-[2.9rem] min-w-[2.9rem] items-center justify-center gap-2 rounded-full px-3.5 font-display text-base font-semibold transition-colors ${
-        current ? 'pl-gel bg-brand-700 text-white shadow-chunk' : 'bg-brand-50 text-ink hover:bg-brand-100'
+        current ? 'bg-brand-700 text-white shadow-chunk' : 'bg-brand-50 text-ink hover:bg-brand-100'
       }`}
     >
       <Icon name={icon} size={22} />
@@ -87,13 +87,14 @@ function BadgeToast() {
 
 /** Each screen gets its own painted world. */
 const SCENES: Record<string, SceneName> = {
-  home: 'meadow',
-  alphabet: 'garden',
-  phonics: 'dusk',
-  'word-builder': 'meadow',
-  sentences: 'storybook',
-  matching: 'forest',
-  progress: 'garden',
+  home: 'electricSky',
+  alphabet: 'electricSky',
+  phonics: 'twilight',
+  'word-builder': 'berry',
+  story: 'berry',
+  sentences: 'sunshine',
+  matching: 'turquoise',
+  progress: 'rainbow',
 };
 
 /** Frame: header with simple navigation, audio notice, main content area, badge toast. */

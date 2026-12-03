@@ -11,7 +11,7 @@ import { useSpeech } from '../../hooks/useAudio';
 import { useProgression } from '../../hooks/useProgression';
 import { SPEECH_AFTER_SOUND_MS, useMoments } from '../../moments/useMoments';
 import { Illustration } from '../../illustrations/Illustration';
-import { letterColor } from '../../lib/accents';
+import { TOY_COLORS } from '../../lib/accents';
 import { pairCount } from '../../lib/level';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { shuffle } from '../../lib/random';
@@ -33,7 +33,7 @@ function pickLetters(all: readonly LetterEntry[], n: number): LetterEntry[] {
   return out;
 }
 
-const letterTone = (l: LetterEntry, i: number) => letterColor(i + l.id.charCodeAt(0));
+const letterTone = (l: LetterEntry, i: number) => TOY_COLORS[(i + l.id.charCodeAt(0)) % TOY_COLORS.length]!;
 const letterCard = (l: LetterEntry) => (
   <span aria-hidden="true" className="flex items-baseline gap-1">
     <span className="text-5xl">{l.upper}</span>
@@ -85,7 +85,7 @@ export function PairingGame({ variant, onPickGame }: { variant: Variant; onPickG
                 <Icon name="speaker" size={32} /> <span className="text-2xl">Sound {i + 1}</span>
               </span>
             ),
-            tone: '#2f8fd8',
+            tone: '#2563EB',
             onActivate: () => {
               moments.pop();
               moments.after(() => void sayLetterSound(l), SPEECH_AFTER_SOUND_MS); // the pop first, then the sound
@@ -97,6 +97,7 @@ export function PairingGame({ variant, onPickGame }: { variant: Variant; onPickG
             id: `P-${l.id}`,
             pairId: l.id,
             label: `Picture of a ${l.word.text}`,
+            tone: '#2563EB',
             content: (
               <span className="flex items-center gap-3" aria-hidden="true">
                 <Illustration name={l.word.illustration} className="h-12 w-12 sm:h-14 sm:w-14" />

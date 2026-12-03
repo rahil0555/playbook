@@ -1,7 +1,6 @@
-import type { CSSProperties } from 'react';
 import { motion } from 'framer-motion';
 import { Illustration } from '../illustrations/Illustration';
-import { ACCENTS } from '../lib/accents';
+import { ACCENTS, toyStyle } from '../lib/accents';
 import { springs } from '../motion/variants';
 import type { ActivityDefinition, ActivityProgress } from '../types/learning';
 import { Icon } from './Icon';
@@ -24,11 +23,11 @@ interface ActivityCardProps {
  * re-branded or re-tuned accent reaches the cards instead of drifting from a copy of the hex.
  */
 const WORLD: Record<string, { sky: string; gem: string }> = {
-  coral: { sky: 'linear-gradient(180deg,#ffd9cf,#ffb9a6)', gem: ACCENTS.coral.hex },
-  sky: { sky: 'linear-gradient(180deg,#cfe9ff,#9fd0f7)', gem: ACCENTS.sky.hex },
-  brand: { sky: 'linear-gradient(180deg,#c9f2e4,#8fe0c6)', gem: ACCENTS.brand.hex },
-  sun: { sky: 'linear-gradient(180deg,#fff0bd,#ffd66b)', gem: '#d9741c' },
-  plum: { sky: 'linear-gradient(180deg,#e4d6ff,#c3a8f2)', gem: ACCENTS.plum.hex },
+  coral: { sky: 'linear-gradient(180deg,var(--pl-coral-100),var(--pl-coral-500))', gem: ACCENTS.coral.hex },
+  sky: { sky: 'linear-gradient(180deg,var(--pl-sky-100),var(--pl-sky-300))', gem: ACCENTS.sky.hex },
+  brand: { sky: 'linear-gradient(180deg,var(--pl-mint-100),var(--pl-mint-300))', gem: ACCENTS.brand.hex },
+  sun: { sky: 'linear-gradient(180deg,var(--pl-sun-100),var(--pl-sun-300))', gem: ACCENTS.sun.hex },
+  plum: { sky: 'linear-gradient(180deg,var(--pl-plum-100),var(--pl-plum-300))', gem: ACCENTS.plum.hex },
 };
 
 /** A real button: the whole card opens the activity. */
@@ -90,7 +89,7 @@ export function ActivityCard({ activity, progress, onOpen, index = 0, station, l
           </span>
           <span
             className="pl-gem inline-flex min-h-[2.9rem] items-center gap-1.5 rounded-full px-5 font-display text-base font-semibold"
-            style={{ '--gem': locked ? '#5b6b69' : w.gem } as CSSProperties}
+            style={toyStyle(locked ? '#334155' : w.gem)}
           >
             {locked ? 'Unlock' : activity.cta}
             <Icon name={locked ? 'lock' : 'arrow-right'} size={18} className="transition-transform group-hover:translate-x-0.5" />

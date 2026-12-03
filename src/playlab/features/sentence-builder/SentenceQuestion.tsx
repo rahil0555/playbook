@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
 import { Button } from '../../components/Button';
 import { StoryBook } from '../../components/StoryBook';
@@ -12,6 +12,7 @@ import { useSpeech } from '../../hooks/useAudio';
 import type { Round } from '../../hooks/useRound';
 import { Illustration } from '../../illustrations/Illustration';
 import { elementUnder } from '../../lib/dom';
+import { TOY_COLORS, toyStyle } from '../../lib/accents';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { shuffle } from '../../lib/random';
 import {
@@ -30,9 +31,9 @@ export const keyWordOf = (s: SentenceEntry): string => {
   if (s.mode === 'fill') return s.words[s.blankIndex ?? 0] ?? s.words[0] ?? '';
   return s.words.reduce((best, w) => (w.length > best.length ? w : best), s.words[0] ?? '');
 };
-const REWARD_COLOURS = ['#e8573f', '#16a286', '#2f8fd8', '#8a5cc7', '#d9741c'] as const;
+const REWARD_COLOURS = TOY_COLORS;
 
-const GEMS = ['#e8573f', '#16a286', '#2f8fd8', '#8a5cc7', '#d9741c'] as const;
+const GEMS = TOY_COLORS;
 
 /** Finished sentence: each word is a glossy tile that hops in turn (a small "wave"). */
 function SolvedSentence({ sentence }: { sentence: SentenceEntry }) {
@@ -46,7 +47,7 @@ function SolvedSentence({ sentence }: { sentence: SentenceEntry }) {
           variants={wave}
           aria-hidden="true"
           className="pl-gem rounded-[1.5rem] px-5 py-2 text-[1.7rem] font-bold leading-tight sm:px-6 sm:text-[2.1rem]"
-          style={{ '--gem': GEMS[i % GEMS.length] } as CSSProperties}
+          style={toyStyle(GEMS[i % GEMS.length]!)}
         >
           {w}
         </motion.span>
@@ -290,7 +291,7 @@ function FillQuestion({ sentence, round, solved, onSolved, onWrong, controls }: 
                 dragMomentum={false}
                 dragElastic={0.18}
                 whileDrag={{ scale: 1.12, zIndex: 50 }}
-                whileTap={{ scale: 0.93 }}
+                whileTap={{ scale: 0.93, y: 2 }}
                 animate={flash === o ? { x: [0, -9, 8, -6, 4, 0] } : { x: 0 }}
                 transition={flash === o ? { duration: 0.45 } : springs.snappy}
                 onDragEnd={(_, info) => {
@@ -303,8 +304,8 @@ function FillQuestion({ sentence, round, solved, onSolved, onWrong, controls }: 
                   sfx('place');
                   choose(o);
                 }}
-                style={isWrong ? undefined : ({ '--gem': GEMS[oi % GEMS.length] } as CSSProperties)}
-                className={`pl-draggable min-h-[3.75rem] rounded-[1.5rem] px-6 font-display text-2xl font-bold sm:min-h-[4.5rem] sm:text-3xl ${isWrong ? 'border-[3px] border-dashed border-white/50 bg-black/15 text-white/80 opacity-70' : 'pl-gem'}`}
+                style={isWrong ? undefined : toyStyle(GEMS[oi % GEMS.length]!)}
+                className={`pl-draggable min-h-[3.75rem] rounded-[1.5rem] px-6 font-display text-2xl font-bold active:translate-y-[2px] sm:min-h-[4.5rem] sm:text-3xl ${isWrong ? 'border-[3px] border-dashed border-white/50 bg-black/15 text-white/80 opacity-70' : 'pl-gem'}`}
               >
                 {o}
               </motion.button>

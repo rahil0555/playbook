@@ -13,7 +13,8 @@ import { StarBurst } from '../../moments/StarBurst';
 import { useMoments } from '../../moments/useMoments';
 import { useRound, type Round } from '../../hooks/useRound';
 import { Illustration } from '../../illustrations/Illustration';
-import { letterColor } from '../../lib/accents';
+import { letterColor, toyStyle } from '../../lib/accents';
+import { letterTileColor } from '../../components/LetterTile';
 import { choiceCount, filterByLevel, ROUND_LENGTH } from '../../lib/level';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { buildBlankQuestion, type BlankQuestion } from '../../lib/questions';
@@ -58,7 +59,7 @@ function Question({ round, q }: { round: Round<BlankQuestion>; q: BlankQuestion 
     return {
       id: `missing-${q.word.id}`,
       value: letter,
-      color: letterColor(letter.charCodeAt(0)),
+      color: letterTileColor(letter),
       slotIndex: 0,
       generation: 0,
       from: { ...from, cx: from.cx - ox, cy: from.cy - oy },
@@ -109,7 +110,7 @@ function Question({ round, q }: { round: Round<BlankQuestion>; q: BlankQuestion 
                 className={`relative grid h-16 w-14 place-items-center rounded-[1.4rem] border-[3px] sm:h-20 sm:w-16 ${
                   landed ? 'pl-gem border-transparent' : 'border-dashed border-amber-400 bg-white/80 shadow-[inset_0_0_16px_rgba(255,200,80,0.55),0_0_0_4px_rgba(255,255,255,0.55)]'
                 }`}
-                style={landed ? ({ '--gem': letterColor(c.charCodeAt(0)) } as CSSProperties) : undefined}
+                style={landed ? toyStyle(letterTileColor(c)) : undefined}
               >
                 {landed ? (
                   <motion.span initial={reducedMotion ? false : { scale: 0.5 }} animate={{ scale: 1 }} transition={springs.bouncy} className="block">
@@ -140,11 +141,11 @@ function Question({ round, q }: { round: Round<BlankQuestion>; q: BlankQuestion 
                 aria-label={isWrong ? `${c.toUpperCase()}, not this one` : c.toUpperCase()}
                 animate={flash === c ? { x: [0, -9, 8, -6, 4, 0] } : { x: 0 }}
                 transition={flash === c ? { duration: 0.45 } : springs.snappy}
-                whileTap={isWrong || round.solved ? undefined : { scale: 0.92 }}
+                whileTap={isWrong || round.solved || reducedMotion ? undefined : { scale: 0.92, y: 2 }}
                 whileHover={isWrong || round.solved ? undefined : { y: -3 }}
                 onClick={() => choose(c)}
-                className={`h-[5rem] w-[5rem] rounded-[1.8rem] font-display text-6xl font-bold uppercase leading-none sm:h-[6.2rem] sm:w-[6.2rem] ${isWrong ? 'border-[3px] border-dashed border-white/50 bg-black/15 text-white/80 opacity-70' : 'pl-gem'}`}
-                style={isWrong ? undefined : ({ '--gem': letterColor(c.charCodeAt(0)) } as CSSProperties)}
+                className={`h-[5rem] w-[5rem] rounded-[1.8rem] font-display text-6xl font-bold uppercase leading-none active:translate-y-[2px] sm:h-[6.2rem] sm:w-[6.2rem] ${isWrong ? 'border-[3px] border-dashed border-white/50 bg-black/15 text-white/80 opacity-70' : 'pl-gem'}`}
+                style={isWrong ? undefined : toyStyle(letterTileColor(c))}
               >
                 {c}
               </motion.button>

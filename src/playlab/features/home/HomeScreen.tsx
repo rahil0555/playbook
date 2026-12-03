@@ -1,4 +1,4 @@
-import { useMemo, useRef, type CSSProperties } from 'react';
+import { useMemo, useRef } from 'react';
 import { usePlayLab, useProgressState } from '../../app/PlayLabContext';
 import { ActivityCard } from '../../components/ActivityCard';
 import { AnimatedLetter, type AnimatedLetterHandle } from '../../components/AnimatedLetter';
@@ -10,7 +10,7 @@ import { ACTIVITIES } from '../../data/activities';
 import { BADGES } from '../../data/badges';
 import { STICKERS, STICKER_SLOTS, stickerSummary } from '../../data/stickers';
 import { useSpeech } from '../../hooks/useAudio';
-import { ACCENTS, letterColor } from '../../lib/accents';
+import { ACCENTS, TOY_COLORS, toyStyle } from '../../lib/accents';
 import { evaluateCredits } from '../../lib/credits';
 import { animationFor } from '../../motion/variants';
 import { visitLine } from './visitLine';
@@ -20,7 +20,7 @@ const HERO_WORD = ['p', 'l', 'a', 'y'];
 function Stat({ icon, value, label, color }: { icon: 'star' | 'check' | 'trophy' | 'sparkle'; value: number | string; label: string; color: string }) {
   return (
     <div className="pl-paper flex items-center gap-3 rounded-[1.8rem] p-3 pr-5">
-      <span className="pl-gem grid h-14 w-14 shrink-0 place-items-center rounded-2xl" style={{ '--gem': color } as CSSProperties}>
+      <span className="pl-gem grid h-14 w-14 shrink-0 place-items-center rounded-2xl" style={toyStyle(color)}>
         <Icon name={icon} size={28} filled={icon === 'star'} />
       </span>
       <span>
@@ -57,7 +57,7 @@ export default function HomeScreen() {
       <section aria-labelledby="pl-home-title" className="pl-board relative rounded-[2.6rem] p-5 sm:p-8 lg:p-10">
         <div className="relative grid items-center gap-6 md:grid-cols-[1.3fr_1fr]">
           <div>
-            <p className="pl-wood inline-block rounded-full px-5 py-1 font-display text-lg font-semibold">Welcome to PlayLab</p>
+            <p className="pl-wood inline-block rounded-full px-5 py-1 font-display text-xl font-bold">Welcome to PlayLab</p>
             <h1 id="pl-home-title" className="mt-3 font-display text-4xl font-bold leading-[1.05] text-ink sm:text-5xl">
               {name ? `Hello, ${name}!` : 'Hello, explorer!'}
               <span className="block text-brand-700">Let’s play with letters.</span>
@@ -68,16 +68,16 @@ export default function HomeScreen() {
             <ul aria-label="Tap a letter to hear it" className="mt-5 flex flex-wrap gap-1.5 min-[360px]:gap-2 sm:gap-3">
               {heroLetters.map((l, i) => (
                 <li key={l.id}>
-                  <span className="pl-gem-soft grid h-[3.25rem] w-[3.25rem] place-items-center rounded-[1.4rem] min-[360px]:h-14 min-[360px]:w-14 min-[400px]:h-[4.5rem] min-[400px]:w-[4.5rem] sm:h-24 sm:w-24 sm:rounded-[1.6rem]" style={{ '--gem': letterColor(i) } as CSSProperties}>
+                  <span className="pl-gem grid h-[3.25rem] w-[3.25rem] place-items-center rounded-[1.4rem] min-[360px]:h-14 min-[360px]:w-14 min-[400px]:h-[4.5rem] min-[400px]:w-[4.5rem] sm:h-24 sm:w-24 sm:rounded-[1.6rem]" style={toyStyle(TOY_COLORS[i % TOY_COLORS.length]!)}>
                     <AnimatedLetter
                       ref={(h) => {
                         handles.current[l.id] = h;
                       }}
                       glyph={l.lower}
                       label={`Letter ${l.upper}. Tap to hear its name`}
-                      color={letterColor(i)}
+                      color={i % TOY_COLORS.length === 4 ? '#0F172A' : '#FFFFFF'}
                       animation={animationFor(i + 2)}
-                      className="h-full w-full text-5xl sm:text-6xl"
+                      className="h-full w-full text-5xl active:translate-y-[2px] sm:text-6xl"
                       onTap={() => {
                         sfx('pop');
                         void sayLetterName(l);
@@ -106,7 +106,7 @@ export default function HomeScreen() {
           <div className="hidden items-end justify-center gap-2 md:flex">
             <p className="pl-paper relative mb-24 max-w-[9rem] rounded-[1.6rem] px-4 py-3 text-center font-display text-lg font-semibold leading-snug text-ink" data-testid="pip-says">
               {pipSays}
-              <span aria-hidden="true" className="absolute -right-2 bottom-4 h-4 w-4 rotate-45 border-r-[3px] border-t-[3px] border-[#f3dca8] bg-[#fff8e6]" />
+              <span aria-hidden="true" className="absolute -right-2 bottom-4 h-4 w-4 rotate-45 border-r-[3px] border-t-[3px] border-[color:var(--pl-slate-300)] bg-white" />
             </p>
             <Companion mood="happy" className="h-48 w-48 lg:h-56 lg:w-56" />
           </div>
@@ -118,7 +118,7 @@ export default function HomeScreen() {
           Your progress
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat icon="star" value={shown(lifetime.stars)} label="stars collected" color="#d9741c" />
+          <Stat icon="star" value={shown(lifetime.stars)} label="stars collected" color={ACCENTS.sun.hex} />
           <Stat icon="check" value={shown(lifetime.activitiesCompleted)} label="rounds finished" color={ACCENTS.brand.hex} />
           <Stat icon="trophy" value={shown(`${lifetime.badges.length} / ${BADGES.length}`)} label="badges" color={ACCENTS.plum.hex} />
           <Stat icon="sparkle" value={shown(`${stickerUnlocked} / ${STICKER_SLOTS}`)} label="stickers" color={ACCENTS.sky.hex} />

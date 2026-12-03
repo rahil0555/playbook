@@ -190,7 +190,7 @@ export function TileBoard({ tiles, slots, onPlace, onRemove, slotStates, guide, 
         dragElastic={dragProps.dragElastic}
         dragTransition={dragProps.dragTransition}
         whileDrag={dragProps.whileDrag}
-        whileTap={{ scale: 0.92 }}
+        whileTap={reducedMotion ? undefined : { scale: 0.92, y: 2 }}
         initial={placedIn !== null && !reducedMotion ? { scale: 0.55 } : false}
         animate={
           isLifted && !reducedMotion

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePlayLab } from '../../app/PlayLabContext';
 import { CelebrationEffect, useBurst } from '../../components/CelebrationEffect';
@@ -9,7 +9,7 @@ import { PronunciationControl } from '../../components/PronunciationControl';
 import { RoundSummary } from '../../components/RoundSummary';
 import { useSpeech } from '../../hooks/useAudio';
 import { useRound, type Round } from '../../hooks/useRound';
-import { letterColor } from '../../lib/accents';
+import { TOY_COLORS, toyStyle } from '../../lib/accents';
 import { choiceCount, ROUND_LENGTH } from '../../lib/level';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { buildSoundQuestion, type SoundQuestion } from '../../lib/questions';
@@ -74,7 +74,7 @@ function Question({ round, question }: QuestionProps) {
         {question.choices.map((c) => {
           const isWrong = wrong.includes(c.id);
           const isRight = round.solved && c.id === answer.id;
-          const color = letterColor(c.id.charCodeAt(0));
+          const color = TOY_COLORS[c.id.charCodeAt(0) % TOY_COLORS.length]!;
           return (
             <li key={c.id}>
               <motion.button
@@ -85,12 +85,12 @@ function Question({ round, question }: QuestionProps) {
                 aria-label={`Letter ${c.upper} ${c.lower}${isWrong ? ', not this one' : ''}${isRight ? ', correct' : ''}`}
                 variants={{ ...incorrectVariants, ...correctVariants }}
                 animate={lastWrong === c.id ? 'incorrect' : isRight ? 'correct' : 'idle'}
-                whileTap={isWrong || round.solved ? undefined : { scale: 0.93 }}
+                whileTap={isWrong || round.solved ? undefined : { scale: 0.93, y: 2 }}
                 onClick={() => choose(c.id)}
                 className={`relative flex min-h-[6.5rem] w-full items-center justify-center gap-1 rounded-[2rem] font-display font-bold leading-none transition-colors sm:min-h-[8rem] ${
-                  isRight ? 'pl-gem' : isWrong ? 'border-[3px] border-dashed border-black/15 bg-black/5 opacity-60' : 'pl-gem-soft'
+                  isWrong ? 'border-[3px] border-dashed border-black/15 bg-black/5 text-ink-soft opacity-60' : 'pl-gem active:translate-y-[2px]'
                 }`}
-                style={{ '--gem': isRight ? '#16a286' : color, color: isWrong ? '#43615b' : isRight ? '#fff' : color } as CSSProperties}
+                style={isWrong ? undefined : toyStyle(isRight ? '#10B981' : color)}
               >
                 <span aria-hidden="true" className="text-[3.6rem] sm:text-[4.6rem]">{c.upper}</span>
                 <span aria-hidden="true" className="text-[2.6rem] sm:text-[3.2rem]">{c.lower}</span>

@@ -15,7 +15,7 @@ export function StoryBook({ children, className = '' }: { children: ReactNode; c
         {/* glow behind */}
         <span aria-hidden="true" className="absolute -inset-5 rounded-full bg-[radial-gradient(circle,rgba(255,236,150,0.8),rgba(255,236,150,0)_68%)]" />
         {/* pages peeking out at the right and bottom */}
-        <span aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.4rem] border-2 border-[#e9d8b0] bg-[repeating-linear-gradient(0deg,#fffaf0_0_4px,#eddcb4_4px_5px)]" />
+        <span aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 rounded-[1.4rem] border-2 border-[#c4b5fd] bg-[repeating-linear-gradient(0deg,#ffffff_0_4px,#ede9fe_4px_5px)]" />
         <div className="relative rounded-[1.4rem] border-[3px] border-[#0b5c4e] bg-gradient-to-b from-[#1fb89a] to-[#0f8a72] py-4 pl-9 pr-4 shadow-[inset_0_3px_0_rgba(255,255,255,0.35),0_8px_0_rgba(8,70,58,0.45),0_20px_26px_-10px_rgba(0,40,30,0.5)]">
           {/* stitched spine */}
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-6 rounded-l-[1.2rem] bg-[#0b6a58] shadow-[inset_-3px_0_0_rgba(0,0,0,0.18)]">
