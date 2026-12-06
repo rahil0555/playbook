@@ -20,7 +20,9 @@ export type {
   AnswerResult,
   BadgeId,
   ContentPack,
+  CurriculumMeta,
   DifficultyLevel,
+  DifficultyRung,
   LanguageCode,
   LetterEntry,
   PlayLabView,
@@ -28,5 +30,8 @@ export type {
   ProgressEvent,
   ProgressSnapshot,
   SentenceEntry,
+  SkillId,
+  SkillMastery,
+  StoryScene,
   WordEntry,
 } from './types/learning';

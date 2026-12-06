@@ -4,12 +4,14 @@ import { usePlayLab } from '../../app/PlayLabContext';
 import { CelebrationEffect, useBurst } from '../../components/CelebrationEffect';
 import { FeedbackMessage } from '../../components/FeedbackMessage';
 import { Icon } from '../../components/Icon';
+import { ComingSoon } from '../../components/ComingSoon';
 import { ProgressIndicator } from '../../components/ProgressIndicator';
 import { PronunciationControl } from '../../components/PronunciationControl';
 import { RoundSummary } from '../../components/RoundSummary';
 import { useSpeech } from '../../hooks/useAudio';
 import { useRound, type Round } from '../../hooks/useRound';
 import { TOY_COLORS, toyStyle } from '../../lib/accents';
+import { selectContent } from '../../lib/adaptive';
 import { choiceCount, ROUND_LENGTH } from '../../lib/level';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { buildSoundQuestion, type SoundQuestion } from '../../lib/questions';
@@ -125,15 +127,18 @@ function Question({ round, question }: QuestionProps) {
 }
 
 export function SoundQuiz({ onExplore }: { onExplore: () => void }) {
-  const { content, level } = usePlayLab();
+  const { content, levelFor } = usePlayLab();
   const seen = useRef(new Set<string>());
   const round = useRound<SoundQuestion>('phonics', () => {
-    const picks = pickFresh(content.letters, ROUND_LENGTH, seen.current);
+    // the letters are judged by the learner's 'phonics' tier (hearing a sound), not their letter-recognition tier
+    const pool = selectContent(content.letters, levelFor, 'phonics', 'phonics');
+    const picks = pickFresh(pool, ROUND_LENGTH, seen.current);
     picks.forEach((p) => seen.current.add(p.id));
-    return picks.map((letter) => buildSoundQuestion(letter, content.letters, choiceCount(level), Math.random));
+    return picks.map((letter) => buildSoundQuestion(letter, pool, choiceCount(levelFor('phonics')), Math.random));
   });
 
   if (round.summary) return <RoundSummary completion={round.summary} onPlayAgain={round.restart} extra={{ label: 'Explore sounds again', onClick: onExplore }} />;
+  if (round.total === 0) return <ComingSoon what="Listen & choose" />;
   if (!round.current) return null;
 
   return (

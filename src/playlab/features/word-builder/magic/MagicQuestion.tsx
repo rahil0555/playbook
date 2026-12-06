@@ -11,6 +11,7 @@ import { Illustration } from '../../../illustrations/Illustration';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../../lib/messages';
 import { springs } from '../../../motion/variants';
 import type { WordEntry } from '../../../types/learning';
+import { itemSkill } from '../../../lib/adaptive';
 import { FlyingTile, type Flight } from '../../../moments/FlyingTile';
 import { CompletionCreature, WordSplash } from './CompletionCreature';
 import { useMoments } from '../../../moments/useMoments';
@@ -37,13 +38,15 @@ const VOICE_LETTER_GAP_MS = 380;
 export function MagicQuestion({ round, word, storyStage }: { round: Round<WordEntry>; word: WordEntry; storyStage?: StoryStage }) {
   // every letter has its own tile colour, the same on every screen (see letterTileColor in components/LetterTile)
   const colorOf = (letter: string) => letterTileColor(letter);
-  const { content, level, reducedMotion, audio } = usePlayLab();
+  const { content, levelFor, reducedMotion, audio } = usePlayLab();
   const { speak, sfx, stop, loopPhonic } = useSpeech();
   const moments = useMoments();
   const { burst, fire, clear } = useBurst();
   const target = useMemo(() => word.text.split(''), [word.text]);
+  // The tier is read once, when the word is shown: a promotion earned by this very word must not change its own tray.
+  const [tier] = useState(() => levelFor(itemSkill(word, 'spelling')));
 
-  const [tiles, setTiles] = useState<MagicTile[]>(() => buildMagicTiles(word.id, target, level));
+  const [tiles, setTiles] = useState<MagicTile[]>(() => buildMagicTiles(word.id, target, tier));
   const [slots, setSlots] = useState<MagicSlots>(() => emptyMagicSlots(target.length));
   // The latest slots, updated the moment a letter is committed. Two letters typed or tapped in the same frame read this,
   // not the stale render's slots, so a second letter can never land on a slot the first one just filled.
@@ -448,7 +451,7 @@ export function MagicQuestion({ round, word, storyStage }: { round: Round<WordEn
     setLanded(new Set());
     setFlights([]);
     setGrand(null);
-    setTiles(buildMagicTiles(word.id, target, level));
+    setTiles(buildMagicTiles(word.id, target, tier));
     commitSlots(emptyMagicSlots(target.length));
     setSelected(null);
     setMissed(false);

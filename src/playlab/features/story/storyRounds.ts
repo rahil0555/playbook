@@ -11,7 +11,10 @@ export function storyRounds(stories: readonly StoryScene[]): WordEntry[] {
     story.targets.map((text, index) => ({
       id: `${story.id}:${index}`,
       text,
-      level: 1,
+      level: story.level ?? 'starter',
+      skill: story.skill,
+      difficulty: story.difficulty,
+      prerequisites: story.prerequisites,
       clue: story.sentence,
       illustration: 'sun',
       sounds: text.split('').map(() => null),

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import handler, { allow, callerOf, MAX_TEXT_LENGTH, RATE_LIMIT, rejectReason } from './voice';
+import handler, { allow, callerOf, isAllowedCallerOrigin, MAX_TEXT_LENGTH, RATE_LIMIT, rejectReason } from './voice';
 
 /** A response the test can read back. */
 function fakeRes() {
@@ -17,7 +17,18 @@ function fakeRes() {
   };
   return res;
 }
-const req = (t: string, ip = '1.2.3.4') => ({ method: 'GET', url: `/api/voice?t=${encodeURIComponent(t)}`, headers: { 'x-forwarded-for': ip } });
+
+const req = (t: string, ip = '1.2.3.4', extraHeaders: Record<string, string> = {}) => ({
+  method: 'GET',
+  url: `/api/voice?t=${encodeURIComponent(t)}`,
+  headers: {
+    'x-real-ip': ip,
+    referer: 'https://playlab.edurance.in/',
+    'sec-fetch-site': 'same-origin',
+    ...extraHeaders,
+  },
+});
+
 const json = (res: ReturnType<typeof fakeRes>) => JSON.parse(String(res.body)) as { error: string };
 
 const KEY = 'secret-key-value-do-not-leak';
@@ -38,10 +49,24 @@ describe('what the endpoint will speak', () => {
 });
 
 describe('who is asking', () => {
-  it('reads the first address the platform forwarded', () => {
-    expect(callerOf({ headers: { 'x-forwarded-for': '9.9.9.9, 10.0.0.1' } })).toBe('9.9.9.9');
+  it('prefers x-real-ip and falls back to the rightmost proxy-appended address', () => {
+    expect(callerOf({ headers: { 'x-real-ip': '8.8.8.8', 'x-forwarded-for': '9.9.9.9, 10.0.0.1' } })).toBe('8.8.8.8');
+    expect(callerOf({ headers: { 'x-forwarded-for': '9.9.9.9, 10.0.0.1' } })).toBe('10.0.0.1');
     expect(callerOf({ headers: {}, socket: { remoteAddress: '7.7.7.7' } })).toBe('7.7.7.7');
     expect(callerOf({ headers: {} })).toBe('unknown');
+  });
+
+  it('allows only Edurance, Vercel preview, and localhost origins', () => {
+    expect(isAllowedCallerOrigin({ headers: { referer: 'https://playlab.edurance.in/' } })).toBe(true);
+    expect(isAllowedCallerOrigin({ headers: { origin: 'https://edurance.in' } })).toBe(true);
+    expect(isAllowedCallerOrigin({ headers: { referer: 'https://playbook-preview.vercel.app/' } })).toBe(true);
+    expect(isAllowedCallerOrigin({ headers: { referer: 'http://localhost:5173/' } })).toBe(true);
+    expect(isAllowedCallerOrigin({ headers: { 'sec-fetch-site': 'same-origin' } })).toBe(true);
+
+    // Blocked origins and direct scrapers
+    expect(isAllowedCallerOrigin({ headers: {} })).toBe(false);
+    expect(isAllowedCallerOrigin({ headers: { referer: 'https://evil.com/' } })).toBe(false);
+    expect(isAllowedCallerOrigin({ headers: { referer: 'https://playlab.edurance.in/', 'sec-fetch-site': 'cross-site' } })).toBe(false);
   });
 
   it('allows a caller its share and then turns it down', () => {
@@ -62,6 +87,16 @@ describe('the endpoint', () => {
     delete process.env.ELEVENLABS_API_KEY;
     delete process.env.ELEVENLABS_VOICE_ID;
     vi.unstubAllGlobals();
+  });
+
+  it('rejects requests without an allowed origin or same-origin header', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const res = fakeRes();
+    await handler({ method: 'GET', url: '/api/voice?t=Hello', headers: {} }, res);
+    expect(res.statusCode).toBe(403);
+    expect(json(res).error).toMatch(/forbidden origin/);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('says it is not configured, rather than failing, when the keys are missing', async () => {

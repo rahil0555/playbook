@@ -52,10 +52,15 @@ export interface PlayLabProps {
   /** Content language. Default 'en'. Unknown languages fall back to English. */
   language?: LanguageCode;
   /**
-   * Difficulty band. When provided, the in-app level picker is hidden and the
-   * host stays in charge. When omitted the child/parent can choose (default 'adventurer').
+   * Difficulty override. When provided, the host stays in charge: every skill is shown at this band, and mastery is still recorded
+   * underneath. When omitted, each skill's band follows what the child shows (seeded by `learnerAge`; Starter without one).
    */
   level?: DifficultyLevel;
+  /**
+   * The learner's age in years. It only decides where a skill with no history starts (5 and under Starter, 6 Explorer, 7 and over
+   * Adventurer); once the child has answered in a skill, their answers decide. Remembered per learner.
+   */
+  learnerAge?: number;
   theme?: PlayLabTheme;
   learner?: PlayLabLearner;
   /** Replace local-storage persistence with the host's own. */

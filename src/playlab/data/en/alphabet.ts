@@ -1,4 +1,5 @@
-import type { IllustrationId, LetterEntry } from '../../types/learning';
+import type { DifficultyLevel, DifficultyRung, IllustrationId, LetterEntry } from '../../types/learning';
+import { tag } from './curriculum';
 
 /**
  * Letter NAME and letter SOUND are deliberately separate fields.
@@ -48,6 +49,23 @@ const rows: Row[] = [
 
 const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
 
+/**
+ * Which tier each letter is met at, and how hard it is inside that tier. Starter: ten letters with clear, different sounds
+ * (c is here, k is not: they make the same sound). Explorer adds the rest of the common letters, Adventurer the least frequent
+ * and the look-alikes (q, v, w, x, y, z).
+ */
+const TIERS: Record<string, [level: DifficultyLevel, difficulty: DifficultyRung]> = {
+  a: ['starter', 1], b: ['starter', 1], c: ['starter', 2], d: ['starter', 2], f: ['starter', 2],
+  h: ['starter', 2], m: ['starter', 1], p: ['starter', 1], s: ['starter', 1], t: ['starter', 1],
+  e: ['explorer', 1], g: ['explorer', 2], i: ['explorer', 1], l: ['explorer', 1], n: ['explorer', 1],
+  o: ['explorer', 1], r: ['explorer', 2],
+  j: ['adventurer', 1], k: ['adventurer', 2], q: ['adventurer', 3], u: ['adventurer', 2], v: ['adventurer', 2],
+  w: ['adventurer', 2], x: ['adventurer', 3], y: ['adventurer', 2], z: ['adventurer', 2],
+};
+
+/** The tier of a letter, shared with the sound words (soundWords.ts), which are the same letters heard instead of seen. */
+export const letterTier = (id: string): [level: DifficultyLevel, difficulty: DifficultyRung] => TIERS[id] ?? ['starter', 1];
+
 export const englishLetters: LetterEntry[] = rows.map(
   ([id, nameSpeech, symbol, tip, word, illustration]) => ({
     id,
@@ -58,5 +76,6 @@ export const englishLetters: LetterEntry[] = rows.map(
     sound: { symbol, speech: word, tip },
     word: { text: word, illustration },
     vowel: VOWELS.has(id),
+    ...tag(letterTier(id)[0], 'letter-recognition', letterTier(id)[1]),
   }),
 );

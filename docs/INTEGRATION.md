@@ -51,7 +51,8 @@ import '@edurance/playlab/style.css';   // required, once
 | `initialActivity` | `'home' \| 'progress' \| ActivityId` | `'home'` | Screen to open first. `ActivityId` = `'alphabet' \| 'phonics' \| 'word-builder' \| 'sentences' \| 'matching'`. |
 | `view`, `onViewChange` | `PlayLabView`, `(v) => void` | uncontrolled | **Controlled navigation.** Pass `view` + `onViewChange` to mirror the current screen in your own URL/router (§4). `onViewChange` also fires in uncontrolled mode. |
 | `language` | `LanguageCode` | `'en'` | Content language. Unknown languages fall back to English. See §9. |
-| `level` | `'starter' \| 'explorer' \| 'adventurer'` | child chooses (default `adventurer`) | Difficulty band (≈ Pre-K / K / Grade 1). **If you pass it, the in-app level picker is hidden** and you stay in charge. |
+| `level` | `'starter' \| 'explorer' \| 'adventurer'` | not set (placement is automatic) | **Override.** When passed, every skill is shown at this band and you stay in charge; mastery is still recorded underneath. When omitted, each of the eight skills moves on its own from what the child shows (§6.1). |
+| `learnerAge` | `number` | none | The learner's age in years. It only **seeds** a skill that has no history (≤ 5 Starter, 6 Explorer, ≥ 7 Adventurer). With no age a child starts at **Starter**, never Adventurer. Remembered per learner in local settings. |
 | `theme` | `{ brandColor?: string; motion?: 'system' \| 'reduce' }` | `#16a286`, `'system'` | `brandColor`: 6-digit hex; the 10-step scale is derived (use dark/mid colours: white text sits on step 700). `motion: 'reduce'` forces reduced motion (e.g. your own accessibility switch). |
 | `learner` | `{ id: string; displayName?: string }` | none | `id` is an **opaque** id used only to namespace saved progress/settings. `displayName` is shown in the greeting and **never stored**. Do not pass emails or full names. |
 | `progressAdapter` | `ProgressAdapter` | local storage | Replace persistence (§5). |
@@ -72,15 +73,17 @@ interface AnswerResult {
   attempt: number;             // 1 = first try at this question
   response: string;            // what the child chose/built
   expected: string;
+  skill?: SkillId;             // the skill this answer is evidence for (set by PlayLab; see §6.1)
   timestamp: number;           // ms since epoch
 }
 interface ActivityCompletion {
   activityId: ActivityId;
+  skill?: SkillId;
   score: number;               // questions right on the FIRST try
   total: number;
   stars: 1 | 2 | 3;            // never 0
   durationMs: number;
-  level: DifficultyLevel;
+  level: DifficultyLevel;      // the tier of `skill` when the round finished
   variant?: string;            // matching only: 'letter-picture' | 'sound-letter' | 'word-completion'
   timestamp: number;
 }
@@ -251,9 +254,22 @@ Store only non-sensitive data. PlayLab itself stores no names, emails or identif
 
 ## 6. Student-specific configuration (now and later)
 
-Today, pass per-student values as props: `learner.id`, `learner.displayName`, `level`, `language`, `theme.brandColor`, `initialActivity` (e.g. an assigned activity). Because `level` locks the in-app picker, deriving it from the student's grade keeps content appropriate.
+Today, pass per-student values as props: `learner.id`, `learner.displayName`, `learnerAge`, `language`, `theme.brandColor`, `initialActivity` (e.g. an assigned activity). Pass `level` only when you want to **override** the automatic placement (§6.1).
 
-Natural next steps that fit the current contract: assign a specific activity via `initialActivity`; adapt difficulty from the `AnswerResult` stream (`attempt`, `correct`, `questionId`); supply recorded audio (§8). If you need more per-student inputs (a custom word list, an allowed-activities list), add them as **new optional props** on `PlayLabProps` (`types/api.ts`); keep the surface small.
+### 6.1 The difficulty ramp (Starter → Explorer → Adventurer)
+
+Placement is per **skill**, not per child. There are eight: `letter-recognition`, `phonics`, `blending`, `spelling`, `vocabulary`, `grammar`, `fluency`, `comprehension`. Every content item carries `level`, `skill`, `difficulty` (1–3 inside a tier) and `prerequisites` (all optional; a pack that has none still works: a missing level is `starter`, and the old numbers 1/2/3 still read as the three tiers).
+
+* **Seed.** A skill with no recorded attempts starts from `learnerAge` (≤ 5 Starter, 6 Explorer, ≥ 7 Adventurer), or Starter when there is no age.
+* **Evidence.** Each first-try answer (and each finished round) updates that skill's rolling accuracy and streak in `ProgressSnapshot.skillMastery`. Retries are practice and are not counted.
+* **Promotion.** ≥ 80% over at least 5 samples at the current tier moves that skill up one tier, if its prerequisites are no more than one tier behind the tier being entered.
+* **Support.** < 50% over at least 4 samples moves that skill down one tier. Other skills are untouched, so an older child who struggles with sounds gets Starter phonics and keeps Adventurer spelling.
+* **Override.** `level` wins for what is shown; mastery is still recorded underneath.
+* **Selection never reaches up.** A skill's items are those at or below its tier. If that is fewer than a round, the round is shorter or made of easier items; if it is empty, the screen says "More to play soon!". It never fills a gap with a harder tier.
+
+The engine is `src/playlab/lib/adaptive.ts` (pure; tests in `adaptive.test.ts`). The thresholds are constants at the top of that file. `ProgressSnapshot.skillMastery` is added to the existing v1 snapshot: older saves load with every skill at "no history", and a host `progressAdapter` that stores the snapshot as-is keeps it automatically.
+
+Natural next steps that fit the current contract: assign a specific activity via `initialActivity`; supply recorded audio (§8). If you need more per-student inputs (a custom word list, an allowed-activities list), add them as **new optional props** on `PlayLabProps` (`types/api.ts`); keep the surface small.
 
 ---
 
@@ -291,7 +307,7 @@ const hi: ContentPack = {
 registerContentPack(hi);          // before rendering <PlayLab language="hi" />
 ```
 
-See `src/playlab/data/en/*.ts` for the exact shapes (a `LetterEntry` has separate `name` and `sound`; words/sentences carry `level` 1–3 and an `illustration` id from the bundled set).
+See `src/playlab/data/en/*.ts` for the exact shapes (a `LetterEntry` has separate `name` and `sound`; every item carries the curriculum tags of §6.1, and words/sentences an `illustration` id from the bundled set).
 
 What is **not** language-ready yet (honest list):
 

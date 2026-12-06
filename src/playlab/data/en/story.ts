@@ -1,4 +1,5 @@
-import type { StoryScene } from '../../types/learning';
+import type { DifficultyLevel, DifficultyRung, SkillId, StoryScene } from '../../types/learning';
+import { tag } from './curriculum';
 
 /**
  * The read-along stories, in the order they are played. Each sentence is short and simple, and each uses a different sentence
@@ -6,7 +7,7 @@ import type { StoryScene } from '../../types/learning';
  * setting and a different action. Every target word appears once in its sentence, in the order listed. Targets are short, common
  * words, so an early learner can spell them with Magic Letters.
  */
-export const englishStories: readonly StoryScene[] = [
+const scenes: Omit<StoryScene, 'level' | 'skill' | 'difficulty' | 'prerequisites'>[] = [
   { id: 'rod-and-cone', sentence: 'Rod and Cone are two monsters in one!', targets: ['are', 'two', 'one'], hint: 'Count the monsters on your fingers.' },
   { id: 'cat-on-mat', sentence: 'The cat sat on the mat.', targets: ['cat', 'sat', 'mat'], hint: 'This pet likes to sit and purr.' },
   { id: 'red-sun', sentence: 'I can see a red sun in the sky.', targets: ['red', 'sun', 'sky'], hint: 'It is very bright in the daytime.' },
@@ -20,6 +21,31 @@ export const englishStories: readonly StoryScene[] = [
   { id: 'cup-table', sentence: 'Please put the cup on the table.', targets: ['cup', 'table'], hint: 'You drink from this.' },
   { id: 'moon-night', sentence: 'The moon shines at night.', targets: ['moon', 'shines', 'night'], hint: 'You can see it in the sky after dark.' },
 ];
+
+/**
+ * Where each story is met. Starter: three-letter targets. Explorer: four-letter targets and a question. Adventurer: longer
+ * targets. Reading the sentence smoothly is 'fluency'; understanding what it says is 'comprehension'. Both have Starter stories,
+ * so a child can be promoted in either from the first story.
+ */
+const TIERS: Record<string, [level: DifficultyLevel, skill: SkillId, difficulty: DifficultyRung]> = {
+  'rod-and-cone': ['starter', 'fluency', 1],
+  'cat-on-mat': ['starter', 'comprehension', 1],
+  'red-sun': ['starter', 'fluency', 2],
+  'dog-runs': ['starter', 'comprehension', 2],
+  'frog-jump': ['explorer', 'fluency', 2],
+  'park-play': ['explorer', 'comprehension', 2],
+  'pond-swim': ['explorer', 'fluency', 2],
+  'where-hat': ['explorer', 'comprehension', 3],
+  'cup-table': ['explorer', 'fluency', 3],
+  'bee-flower': ['adventurer', 'comprehension', 3],
+  'bus-school': ['adventurer', 'fluency', 3],
+  'moon-night': ['adventurer', 'comprehension', 3],
+};
+
+export const englishStories: readonly StoryScene[] = scenes.map((scene) => {
+  const [level, skill, difficulty] = TIERS[scene.id] ?? ['starter', 'fluency', 1];
+  return { ...scene, ...tag(level, skill, difficulty) };
+});
 
 /** The first story, which the story screen opens with (the one from the reference reel). */
 export const englishStory: StoryScene = englishStories[0]!;

@@ -55,7 +55,7 @@ export function HostExample() {
         <label>
           Level{' '}
           <select value={level} onChange={(e) => setLevel(e.target.value as DifficultyLevel | '')} data-testid="host-level">
-            <option value="">(child chooses)</option>
+            <option value="">(automatic, by skill)</option>
             <option value="starter">starter</option>
             <option value="explorer">explorer</option>
             <option value="adventurer">adventurer</option>

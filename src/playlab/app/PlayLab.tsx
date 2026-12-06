@@ -4,6 +4,7 @@ import { getContentPack } from '../data/registry';
 import { AppShell } from '../components/AppShell';
 import { Paywall } from '../components/Paywall';
 import { DEFAULT_CREDITS_POLICY, evaluateCredits, ruleFor } from '../lib/credits';
+import { normalizeAge, seedLevelFromAge, skillForActivity, skillLevel } from '../lib/adaptive';
 import { brandCssVars } from '../lib/theme';
 import { createAudioService } from '../services/audioService';
 import { loadEntitlement, saveEntitlement } from '../services/entitlementsService';
@@ -11,13 +12,10 @@ import { createLocalStorageAdapter } from '../services/progressService';
 import { ProgressStore } from '../services/progressStore';
 import { loadSettings, saveSettings } from '../services/settingsService';
 import type { PlayLabProps } from '../types/api';
-import type { ActivityCompletion, ActivityId, AnswerResult, BadgeId, DifficultyLevel, PlayLabView } from '../types/learning';
+import type { ActivityCompletion, ActivityId, AnswerResult, BadgeId, DifficultyLevel, PlayLabView, SkillId } from '../types/learning';
 import { PlayLabContext, PlayLabPausedContext, type PlayLabContextValue } from './PlayLabContext';
 import { ViewRouter } from './routes';
 import '../styles/playlab.css';
-
-/** The level every child plays at: all the words and stories (see lib/level). */
-const FULL_LEVEL: DifficultyLevel = 'adventurer';
 
 /**
  * <PlayLab /> - the public entry point of the feature.
@@ -30,6 +28,7 @@ export function PlayLab({
   onViewChange,
   language = 'en',
   level: levelProp,
+  learnerAge: learnerAgeProp,
   theme,
   learner,
   progressAdapter,
@@ -83,13 +82,26 @@ export function PlayLab({
   useEffect(() => {
     setSettings(loadSettings(learnerId));
   }, [learnerId]);
+  // The host's age wins and is remembered (per learner), so a later visit without the prop still starts from it.
+  const ageFromHost = normalizeAge(learnerAgeProp);
+  useEffect(() => {
+    if (ageFromHost === undefined) return;
+    setSettings((s) => (s.learnerAge === ageFromHost ? s : { ...s, learnerAge: ageFromHost }));
+  }, [ageFromHost, learnerId]);
   useEffect(() => saveSettings(settings, learnerId), [settings, learnerId]);
   useEffect(() => audio.setMuted(!settings.sound), [audio, settings.sound]);
   useEffect(() => {
     if (blockedActivity) audio.stop();
   }, [blockedActivity, audio]);
-  // every child gets the full word and story content. A host that passes `level` still decides, and a saved level is kept but not used
-  const level: DifficultyLevel = levelProp ?? FULL_LEVEL;
+  const learnerAge = ageFromHost ?? settings.learnerAge;
+  useEffect(() => store.setLearnerAge(learnerAge), [store, learnerAge]);
+  // No level is pinned. A level the host passes is an override; otherwise each skill's tier comes from what the child has shown,
+  // and age only seeds a skill with no history (Starter when no age is known). A saved `level` from an older version is not used.
+  const level: DifficultyLevel = levelProp ?? seedLevelFromAge(learnerAge);
+  const levelFor = useCallback(
+    (skill: SkillId): DifficultyLevel => skillLevel(store.getState().lifetime.skillMastery, skill, { learnerAge, override: levelProp }),
+    [store, learnerAge, levelProp],
+  );
   const setSoundEnabled = useCallback((on: boolean) => setSettings((s) => ({ ...s, sound: on })), []);
 
   /* ---- motion preference: OS setting OR host override ---- */
@@ -119,8 +131,8 @@ export function PlayLab({
   /* ---- host callbacks (latest versions, stable identities) ---- */
   const cb = useRef({ onAnswerSubmit, onActivityComplete, onExit, onUpgradeRequest });
   cb.current = { onAnswerSubmit, onActivityComplete, onExit, onUpgradeRequest };
-  const levelRef = useRef(level);
-  levelRef.current = level;
+  const levelForRef = useRef(levelFor);
+  levelForRef.current = levelFor;
 
   const checkCredits = useCallback((activityId: ActivityId) => {
     if (isLocallyUnlocked || unlockedProp || !(activityId in paywall)) return;
@@ -151,7 +163,8 @@ export function PlayLab({
   );
   const recordCompletion = useCallback<PlayLabContextValue['recordCompletion']>(
     (partial) => {
-      const completion: ActivityCompletion = { ...partial, level: levelRef.current, timestamp: Date.now() };
+      const skill = partial.skill ?? skillForActivity(partial.activityId, partial.variant);
+      const completion: ActivityCompletion = { ...partial, skill, level: levelForRef.current(skill), timestamp: Date.now() };
       store.record({ type: 'activity_completed', completion });
       checkCredits(partial.activityId);
       safely(() => cb.current.onActivityComplete?.(completion));
@@ -207,6 +220,8 @@ export function PlayLab({
     () => ({
       content,
       level,
+      levelFor,
+      learnerAge,
       paywall,
       unlocked,
       openActivity,
@@ -233,7 +248,7 @@ export function PlayLab({
       badgeToast: badgeQueue[0] ?? null,
       dismissBadgeToast,
     }),
-    [content, level, levelProp, paywall, unlocked, openActivity, resumeBlockedActivity, blockedActivity, closeWall, unlock, settings.sound, setSoundEnabled, reducedMotion, audio, store, view, navigate, learner, onExit, exit, recordStart, recordAnswer, recordCompletion, exploreLetter, badgeQueue, dismissBadgeToast],
+    [content, level, levelFor, learnerAge, levelProp, paywall, unlocked, openActivity, resumeBlockedActivity, blockedActivity, closeWall, unlock, settings.sound, setSoundEnabled, reducedMotion, audio, store, view, navigate, learner, onExit, exit, recordStart, recordAnswer, recordCompletion, exploreLetter, badgeQueue, dismissBadgeToast],
   );
 
   const style = brandCssVars(theme?.brandColor) as CSSProperties;

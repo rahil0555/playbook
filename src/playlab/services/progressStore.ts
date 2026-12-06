@@ -5,6 +5,8 @@ type Listener = () => void;
 
 export interface ProgressStoreOptions {
   alphabetSize?: number;
+  /** the learner's age in years, used only to seed skills with no recorded attempts */
+  learnerAge?: number;
   onBadges?: (ids: BadgeId[]) => void;
 }
 
@@ -18,14 +20,23 @@ export class ProgressStore {
   private listeners = new Set<Listener>();
   private queue: ProgressEvent[] = [];
   private disposed = false;
+  private learnerAge: number | undefined;
 
   constructor(
     private adapter: ProgressAdapter,
     private options: ProgressStoreOptions = {},
   ) {
+    this.learnerAge = options.learnerAge;
     this.state = { lifetime: createEmptySnapshot(), session: createEmptySession(), hydrated: false };
     this.hydrate();
   }
+
+  /** The age used to seed skills that have no history. Changing it never rewrites a skill that already has attempts. */
+  setLearnerAge = (age: number | undefined): void => {
+    this.learnerAge = age;
+  };
+
+  getLearnerAge = (): number | undefined => this.learnerAge;
 
   getState = (): ProgressState => this.state;
 
@@ -75,7 +86,7 @@ export class ProgressStore {
       this.queue.push(event);
       return;
     }
-    const { lifetime, session, newBadges } = reduceProgress(this.state, event, { alphabetSize: this.options.alphabetSize });
+    const { lifetime, session, newBadges } = reduceProgress(this.state, event, { alphabetSize: this.options.alphabetSize, learnerAge: this.learnerAge });
     this.state = { ...this.state, lifetime, session };
     this.emit();
     try {

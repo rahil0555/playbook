@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion';
+import { usePlayLab } from '../../app/PlayLabContext';
 import { Button } from '../../components/Button';
 import { StoryBook } from '../../components/StoryBook';
 import { CelebrationEffect, useBurst } from '../../components/CelebrationEffect';
@@ -13,6 +14,8 @@ import type { Round } from '../../hooks/useRound';
 import { Illustration } from '../../illustrations/Illustration';
 import { elementUnder } from '../../lib/dom';
 import { TOY_COLORS, toyStyle } from '../../lib/accents';
+import { itemSkill } from '../../lib/adaptive';
+import { showGuideLetters } from '../../lib/level';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { shuffle } from '../../lib/random';
 import {
@@ -132,7 +135,10 @@ interface SubProps {
 
 function ArrangeQuestion({ sentence, round, solved, status, setStatus, onSolved, onWrong, controls }: SubProps & { status: Status; setStatus: (s: Status) => void }) {
   const { sfx } = useSpeech();
+  const { levelFor } = usePlayLab();
   const target = sentence.words;
+  // Starter shows the first word faintly in its slot. It is read once, when the sentence is shown, so it cannot change mid-question.
+  const [guide] = useState<string[] | undefined>(() => (showGuideLetters(levelFor(itemSkill(sentence, 'grammar'))) ? [target[0] as string] : undefined));
   const [tiles] = useState<Tile[]>(() => scramble(makeTiles(sentence.id, target)));
   const [slots, setSlots] = useState<Slots>(() => emptySlots(target.length));
   const [states, setStates] = useState<SlotState[] | undefined>(undefined);
@@ -195,6 +201,7 @@ function ArrangeQuestion({ sentence, round, solved, status, setStatus, onSolved,
           onPlace={place}
           onRemove={remove}
           slotStates={states ?? live}
+          guide={guide}
           nextSlot={nextSlot >= 0 ? nextSlot : undefined}
           kind="word"
           noun="word"

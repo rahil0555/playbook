@@ -9,6 +9,34 @@ export type LanguageCode = 'en' | 'hi' | (string & {});
 /** Pre-K / K / Grade 1 style bands. Controls how much content is used and how much help is shown. */
 export type DifficultyLevel = 'starter' | 'explorer' | 'adventurer';
 
+/** The eight core K-2 literacy skills that mastery is tracked against. */
+export type SkillId =
+  | 'letter-recognition'
+  | 'phonics'
+  | 'blending'
+  | 'spelling'
+  | 'vocabulary'
+  | 'grammar'
+  | 'fluency'
+  | 'comprehension';
+
+/** Fine-grained difficulty inside one tier (1 = easiest). */
+export type DifficultyRung = 1 | 2 | 3;
+
+/**
+ * Curriculum metadata carried by every content item. Every field is optional so a pack written before the difficulty ramp
+ * stays valid: a missing `level` means 'starter' (never 'adventurer'), a missing `difficulty` means 1, and a missing `skill`
+ * falls back to the skill of the activity that shows the item. The numbers 1 | 2 | 3 are the old `level` values and still read
+ * as starter | explorer | adventurer.
+ */
+export interface CurriculumMeta {
+  level?: DifficultyLevel | 1 | 2 | 3;
+  skill?: SkillId;
+  difficulty?: DifficultyRung;
+  /** skills the learner should already be working at before this item (see lib/adaptive.ts) */
+  prerequisites?: SkillId[];
+}
+
 export type ActivityId = 'alphabet' | 'phonics' | 'word-builder' | 'sentences' | 'matching';
 
 /** Screens PlayLab can show. */
@@ -30,7 +58,7 @@ export interface AudioClipSet {
   word?: string;
 }
 
-export interface LetterEntry {
+export interface LetterEntry extends CurriculumMeta {
   /** lowercase identifier, e.g. 'a' */
   id: string;
   upper: string;
@@ -61,7 +89,7 @@ export type PhonemeId =
   | 'a-short' | 'e-short' | 'i-short' | 'o-short' | 'u-short' | 'oo-short'
   | 'a-long' | 'i-long' | 'o-long' | 'oo-long' | 'schwa';
 
-export interface Phoneme {
+export interface Phoneme extends CurriculumMeta {
   id: PhonemeId;
   /** the sound, for teachers, e.g. "/k/" or "/æ/" */
   symbol: string;
@@ -69,11 +97,10 @@ export interface Phoneme {
   example: string;
 }
 
-export interface WordEntry {
+export interface WordEntry extends CurriculumMeta {
   id: string;
   /** lowercase, letters only */
   text: string;
-  level: 1 | 2 | 3;
   clue: string;
   illustration: IllustrationId;
   /**
@@ -85,12 +112,11 @@ export interface WordEntry {
 
 export type SentenceMode = 'arrange' | 'fill';
 
-export interface SentenceEntry {
+export interface SentenceEntry extends CurriculumMeta {
   id: string;
   /** Tokens in order, without punctuation. */
   words: string[];
   punctuation: '.' | '!' | '?';
-  level: 1 | 2 | 3;
   mode: SentenceMode;
   /** 'fill' only: index in `words` that is hidden. */
   blankIndex?: number;
@@ -113,7 +139,7 @@ export interface ContentPack {
 }
 
 /** A sentence the child reads along with: each target word is spelled in sentence order. */
-export interface StoryScene {
+export interface StoryScene extends CurriculumMeta {
   id: string;
   sentence: string;
   /** lowercase, in the order they appear in the sentence; each appears once in the sentence */
@@ -143,11 +169,15 @@ export interface AnswerResult {
   attempt: number;
   response: string;
   expected: string;
+  /** The skill this answer is evidence for. Left out, it is worked out from the activity (see lib/adaptive.ts). */
+  skill?: SkillId;
   timestamp: number;
 }
 
 export interface ActivityCompletion {
   activityId: ActivityId;
+  /** The skill this round is evidence for. Left out, it is worked out from the activity and variant. */
+  skill?: SkillId;
   /** Questions answered correctly on the first try. */
   score: number;
   total: number;
@@ -200,6 +230,20 @@ export interface RecentCompletion {
   variant?: string;
 }
 
+/** What the learner has shown in one skill. The tier is moved by this, not by age (age only seeds a skill with no history). */
+export interface SkillMastery {
+  /** the tier this skill is at; only meaningful once `attempts` > 0 (before that the age seed applies) */
+  level: DifficultyLevel;
+  /** running accuracy (0-1) over the attempts made at the current tier */
+  rollingAccuracy: number;
+  /** consecutive first-try successes */
+  streak: number;
+  /** every sample ever recorded for this skill; 0 means "no recorded mastery" */
+  attempts: number;
+  /** samples since the tier last changed: promotion and step-down need evidence gathered at the current tier */
+  tierAttempts: number;
+}
+
 /** Persisted (lifetime) progress. Contains no personal information. */
 export interface ProgressSnapshot {
   version: 1;
@@ -216,6 +260,8 @@ export interface ProgressSnapshot {
   badges: BadgeId[];
   /** Newest first, capped. */
   recent: RecentCompletion[];
+  /** Per-skill mastery that drives placement (see lib/adaptive.ts). Added after v1: old saves are filled in on load. */
+  skillMastery: Record<SkillId, SkillMastery>;
 }
 
 /** In-memory stats for the current visit; reset every time PlayLab mounts. */

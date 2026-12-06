@@ -11,13 +11,21 @@ import type {
   DifficultyLevel,
   PlayLabView,
   ProgressState,
+  SkillId,
 } from '../types/learning';
 import type { PlayLabLearner } from '../types/api';
 
 export interface PlayLabContextValue {
   content: ContentPack;
-  /** the level every child plays at (all the words and stories); a host that passes `level` sets it */
+  /**
+   * Where this learner starts and what is shown when no skill has history: the host's `level`, else the tier their age seeds
+   * (Starter when no age is known). Individual skills move from here as the child shows what they know: use `levelFor`.
+   */
   level: DifficultyLevel;
+  /** the tier to show content at for one skill, read from the learner's recorded mastery at the moment it is called */
+  levelFor: (skill: SkillId) => DifficultyLevel;
+  /** the learner's age in years when known (from the host, or remembered): it only seeds skills with no history */
+  learnerAge?: number;
   /** true when the host passed `level` */
   levelLocked: boolean;
   soundEnabled: boolean;

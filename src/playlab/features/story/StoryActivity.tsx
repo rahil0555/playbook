@@ -1,10 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { usePlayLab } from '../../app/PlayLabContext';
 import { ActivityHeader } from '../../components/ActivityHeader';
+import { ComingSoon } from '../../components/ComingSoon';
 import { ProgressIndicator } from '../../components/ProgressIndicator';
 import { RoundSummary } from '../../components/RoundSummary';
 import { useSpeech } from '../../hooks/useAudio';
 import { useRound } from '../../hooks/useRound';
+import { itemSkill, selectContent } from '../../lib/adaptive';
 import type { WordEntry } from '../../types/learning';
 import { MagicQuestion } from '../word-builder/magic/MagicQuestion';
 import { storyOf, storyRounds } from './storyRounds';
@@ -15,10 +17,11 @@ import { storyOf, storyRounds } from './storyRounds';
  * progress and the completion callbacks are the same as Magic Letters.
  */
 export function StoryActivity() {
-  const { content } = usePlayLab();
+  const { content, levelFor } = usePlayLab();
   const { speakLater } = useSpeech();
-  const stories = content.stories ?? [];
-  const round = useRound<WordEntry>('word-builder', () => storyRounds(stories), 'story');
+  // each story is judged by its own skill (fluency or comprehension); a harder story is never offered, only fewer stories
+  const stories = useMemo(() => selectContent(content.stories ?? [], levelFor, 'fluency'), [content.stories, levelFor]);
+  const round = useRound<WordEntry>('word-builder', () => storyRounds(stories), 'story', (word) => itemSkill(word, 'fluency'));
   const scene = round.current ? storyOf(stories, round.current) : undefined;
 
   // a sentence is read aloud when it starts (once per sentence, not once per word); leaving before it is read cancels it
@@ -31,7 +34,13 @@ export function StoryActivity() {
   if (stories.length === 0) {
     return (
       <div data-mode="story">
-        <ActivityHeader activityId="word-builder" title="Story words" instruction="This language does not have a story yet." compact />
+        <ActivityHeader
+          activityId="word-builder"
+          title="Story words"
+          instruction={(content.stories ?? []).length === 0 ? 'This language does not have a story yet.' : 'More stories are coming soon.'}
+          compact
+        />
+        {(content.stories ?? []).length > 0 ? <ComingSoon what="Story words" /> : null}
       </div>
     );
   }

@@ -15,7 +15,9 @@ import { useRound, type Round } from '../../hooks/useRound';
 import { Illustration } from '../../illustrations/Illustration';
 import { letterColor, toyStyle } from '../../lib/accents';
 import { letterTileColor } from '../../components/LetterTile';
-import { choiceCount, filterByLevel, ROUND_LENGTH } from '../../lib/level';
+import { choiceCount, ROUND_LENGTH } from '../../lib/level';
+import { itemSkill, selectContent } from '../../lib/adaptive';
+import { ComingSoon } from '../../components/ComingSoon';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { buildBlankQuestion, type BlankQuestion } from '../../lib/questions';
 import { pickFresh } from '../../lib/random';
@@ -176,19 +178,21 @@ function Question({ round, q }: { round: Round<BlankQuestion>; q: BlankQuestion 
 }
 
 export function WordCompletion({ onPickGame }: { onPickGame: () => void }) {
-  const { content, level } = usePlayLab();
+  const { content, levelFor } = usePlayLab();
   const seen = useRef(new Set<string>());
   const round = useRound<BlankQuestion>(
     'matching',
     () => {
-      const picks = pickFresh(filterByLevel(content.words, level), ROUND_LENGTH, seen.current);
+      const picks = pickFresh(selectContent(content.words, levelFor, 'spelling'), ROUND_LENGTH, seen.current);
       picks.forEach((p) => seen.current.add(p.id));
-      return picks.map((w) => buildBlankQuestion(w, Math.random, choiceCount(level)));
+      return picks.map((w) => buildBlankQuestion(w, Math.random, choiceCount(levelFor(itemSkill(w, 'spelling')))));
     },
     'word-completion',
+    (q) => itemSkill(q.word, 'spelling'),
   );
 
   if (round.summary) return <RoundSummary completion={round.summary} onPlayAgain={round.restart} extra={{ label: 'Pick another game', onClick: onPickGame }} />;
+  if (round.total === 0) return <ComingSoon what="Missing Letter" />;
   if (!round.current) return null;
   return (
     <div className="space-y-4">

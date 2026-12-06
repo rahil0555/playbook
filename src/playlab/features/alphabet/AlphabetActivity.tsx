@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePlayLab, useProgressState } from '../../app/PlayLabContext';
 import { ActivityHeader } from '../../components/ActivityHeader';
+import { ComingSoon } from '../../components/ComingSoon';
 import { AnimatedLetter, type AnimatedLetterHandle } from '../../components/AnimatedLetter';
 import { Button } from '../../components/Button';
 import { Companion } from '../../components/Companion';
@@ -17,12 +18,13 @@ import { useSpeech } from '../../hooks/useAudio';
 import { useVoiceLesson, type LessonStep } from '../../hooks/useVoiceLesson';
 import { Illustration } from '../../illustrations/Illustration';
 import { letterColor } from '../../lib/accents';
+import { selectContent } from '../../lib/adaptive';
 import { animationFor, springs } from '../../motion/variants';
 import type { LetterEntry } from '../../types/learning';
 import { alphabetSteps } from './alphabetLesson';
 
-/** Letters to find per round before a star is awarded. */
-const GOAL = 5;
+/** Letters to find per round before a star is awarded (fewer when fewer letters are open to the learner). */
+const MAX_GOAL = 5;
 
 /** The example word with its first letter picked out in the letter's colour. */
 function HighlightedWord({ word, color }: { word: string; color: string }) {
@@ -34,11 +36,30 @@ function HighlightedWord({ word, color }: { word: string; color: string }) {
   );
 }
 
+/**
+ * The letters offered come from the tier the learner's 'letter-recognition' is at: a Starter child meets a few clear letters
+ * first, and the rest open up as they show they know them. Nothing above that tier is ever shown.
+ */
 export default function AlphabetActivity() {
-  const { content, store, recordStart, recordAnswer, recordCompletion, exploreLetter, openActivity } = usePlayLab();
+  const { content, levelFor } = usePlayLab();
+  const letters = useMemo(() => selectContent(content.letters, levelFor, 'letter-recognition'), [content.letters, levelFor]);
+  if (letters.length === 0) {
+    return (
+      <div>
+        <ActivityHeader activityId="alphabet" />
+        <ComingSoon what="The Letter Playground" />
+      </div>
+    );
+  }
+  return <Playground letters={letters} allLetters={content.letters.length} />;
+}
+
+function Playground({ letters, allLetters }: { letters: LetterEntry[]; allLetters: number }) {
+  const { store, recordStart, recordAnswer, recordCompletion, exploreLetter, openActivity } = usePlayLab();
   const { lifetime } = useProgressState();
   const { sayLetterFully, sfx } = useSpeech();
-  const letters = content.letters;
+  const GOAL = Math.min(MAX_GOAL, letters.length);
+  const wholeAlphabet = letters.length >= allLetters;
 
   const [visited, setVisited] = useState<ReadonlySet<string>>(new Set());
   const [goalDone, setGoalDone] = useState(false);
@@ -75,7 +96,7 @@ export default function AlphabetActivity() {
         if (!rewardedBefore) recordCompletion({ activityId: 'alphabet', score: GOAL, total: GOAL, stars: 3, durationMs: 0 });
       }
     },
-    [exploreLetter, recordCompletion, store],
+    [exploreLetter, recordCompletion, store, GOAL],
   );
 
   const speakLetter = useCallback((letter: LetterEntry) => sayLetterFully(letter), [sayLetterFully]);
@@ -150,7 +171,7 @@ export default function AlphabetActivity() {
             {finished ? (
               <div className="flex flex-col items-center gap-3 py-4 text-center">
                 <Companion mood="cheer" className="h-32 w-32" />
-                <p className="font-display text-2xl font-bold text-ink">You know the whole alphabet!</p>
+                <p className="font-display text-2xl font-bold text-ink">{wholeAlphabet ? 'You know the whole alphabet!' : 'You know all these letters! More are coming.'}</p>
                 <Button variant="primary" accent="coral" icon="refresh" onClick={startAgain} size="lg">
                   Start again
                 </Button>

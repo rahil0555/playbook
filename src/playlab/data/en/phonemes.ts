@@ -1,11 +1,12 @@
-import type { Phoneme, PhonemeId } from '../../types/learning';
+import type { DifficultyLevel, DifficultyRung, Phoneme, PhonemeId } from '../../types/learning';
+import { tag } from './curriculum';
 
 /**
  * The sounds Magic Letters teaches: one entry per sound, shared by the words that use it. Each sound is recorded as a
  * short audio clip (see audio/phonics/); this file only names them. Browser speech cannot make isolated sounds, so no sound
  * is ever spoken in its place.
  */
-export const PHONEMES: Record<PhonemeId, Phoneme> = {
+const SOUNDS: Record<PhonemeId, Pick<Phoneme, 'id' | 'symbol' | 'example'>> = {
   b: { id: 'b', symbol: '/b/', example: 'bat' },
   d: { id: 'd', symbol: '/d/', example: 'dog' },
   f: { id: 'f', symbol: '/f/', example: 'fish' },
@@ -35,3 +36,20 @@ export const PHONEMES: Record<PhonemeId, Phoneme> = {
   'oo-long': { id: 'oo-long', symbol: '/uː/', example: 'moon' },
   schwa: { id: 'schwa', symbol: '/ə/', example: 'zebra' },
 };
+
+/**
+ * Where each sound is met. Starter: the clear consonants and the short vowels of three-letter words. Explorer: the trickier
+ * consonants, the two-letter sh, and the vowels of four-letter words. Adventurer: ng and the long vowels of five-letter words.
+ */
+const TIERS: Record<PhonemeId, [level: DifficultyLevel, difficulty: DifficultyRung]> = {
+  b: ['starter', 1], d: ['starter', 1], f: ['starter', 1], g: ['starter', 1], h: ['starter', 1], k: ['starter', 1],
+  m: ['starter', 1], n: ['starter', 1], p: ['starter', 1], s: ['starter', 1], t: ['starter', 1],
+  'a-short': ['starter', 2], 'e-short': ['starter', 2], 'i-short': ['starter', 2], 'o-short': ['starter', 2], 'u-short': ['starter', 2],
+  l: ['explorer', 1], r: ['explorer', 2], w: ['explorer', 1], z: ['explorer', 2], sh: ['explorer', 2],
+  'oo-short': ['explorer', 2], 'i-long': ['explorer', 3], 'oo-long': ['explorer', 3], schwa: ['explorer', 3],
+  ng: ['adventurer', 2], 'a-long': ['adventurer', 3], 'o-long': ['adventurer', 3],
+};
+
+export const PHONEMES = Object.fromEntries(
+  (Object.keys(SOUNDS) as PhonemeId[]).map((id) => [id, { ...SOUNDS[id], ...tag(TIERS[id][0], 'phonics', TIERS[id][1]) }]),
+) as Record<PhonemeId, Phoneme>;

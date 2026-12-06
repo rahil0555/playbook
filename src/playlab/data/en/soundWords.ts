@@ -1,3 +1,6 @@
+import { letterTier } from './alphabet';
+import { tag, type ItemMeta } from './curriculum';
+
 /**
  * The words Sound Discovery accepts as carrying each letter's sound. Each list is short and explicit: a child's answer is accepted
  * only if it is one of these words (after the usual tidying of capitals, punctuation and spacing). Nothing is accepted just
@@ -39,4 +42,13 @@ export const SOUND_WORDS: Readonly<Record<string, readonly string[]>> = {
 /** The accepted words for a letter (by its lowercase id). Every letter has a list. */
 export function soundWordsFor(letterId: string): readonly string[] {
   return SOUND_WORDS[letterId] ?? [];
+}
+
+/**
+ * Where a letter's sound words are met: the same tier as the letter itself, practised as 'phonics' (hearing the sound) rather
+ * than 'letter-recognition' (seeing the letter).
+ */
+export function soundWordsMeta(letterId: string): ItemMeta {
+  const [level, difficulty] = letterTier(letterId);
+  return tag(level, 'phonics', difficulty);
 }

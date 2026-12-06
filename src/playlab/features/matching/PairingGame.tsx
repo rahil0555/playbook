@@ -12,11 +12,13 @@ import { useProgression } from '../../hooks/useProgression';
 import { SPEECH_AFTER_SOUND_MS, useMoments } from '../../moments/useMoments';
 import { Illustration } from '../../illustrations/Illustration';
 import { TOY_COLORS } from '../../lib/accents';
+import { selectContent } from '../../lib/adaptive';
+import { ComingSoon } from '../../components/ComingSoon';
 import { pairCount } from '../../lib/level';
 import { PRAISE, pickLine, TRY_AGAIN } from '../../lib/messages';
 import { shuffle } from '../../lib/random';
 import { starsForScore } from '../../services/progressService';
-import type { ActivityCompletion, LetterEntry } from '../../types/learning';
+import type { ActivityCompletion, LetterEntry, SkillId } from '../../types/learning';
 
 type Variant = 'letter-picture' | 'sound-letter';
 
@@ -43,13 +45,18 @@ const letterCard = (l: LetterEntry) => (
 
 /** Letter-to-picture and sound-to-letter matching. A round is finished when every pair is matched. */
 export function PairingGame({ variant, onPickGame }: { variant: Variant; onPickGame: () => void }) {
-  const { content, level, recordStart, recordAnswer, recordCompletion } = usePlayLab();
+  const { content, levelFor, recordStart, recordAnswer, recordCompletion } = usePlayLab();
   const { sayLetterSound, sayWord, sfx } = useSpeech();
   const { burst, fire, clear } = useBurst();
   const moments = useMoments();
-  const total = pairCount(level);
+  // Seeing a letter is 'letter-recognition'; hearing its sound is 'phonics'. The letters offered come from that skill's tier.
+  const skill: SkillId = variant === 'letter-picture' ? 'letter-recognition' : 'phonics';
+  /** the letters of a round, from the tier this skill is at now (the count of pairs grows with the tier, but never past the letters there are) */
+  const pickRound = () => pickLetters(selectContent(content.letters, levelFor, skill, skill), pairCount(levelFor(skill)));
 
-  const [letters, setLetters] = useState(() => pickLetters(content.letters, total));
+  const [letters, setLetters] = useState(pickRound);
+  // fixed for the round: a promotion earned part-way through must not change the size of the board under the child's hands
+  const total = letters.length;
   const [matched, setMatched] = useState<ReadonlySet<string>>(new Set());
   const [wrong, setWrong] = useState<{ left: string; right: string } | null>(null);
   const [message, setMessage] = useState<'none' | 'wrong'>('none');
@@ -135,7 +142,7 @@ export function PairingGame({ variant, onPickGame }: { variant: Variant; onPickG
     if (!l || !r || matchedRef.current.has(l.pairId)) return;
     const n = (attempts.current[l.pairId] = (attempts.current[l.pairId] ?? 0) + 1);
     const ok = l.pairId === r.pairId;
-    recordAnswer({ activityId: 'matching', questionId: `${variant}:${l.pairId}`, correct: ok, attempt: n, response: r.pairId, expected: l.pairId });
+    recordAnswer({ activityId: 'matching', questionId: `${variant}:${l.pairId}`, correct: ok, attempt: n, response: r.pairId, expected: l.pairId, skill });
     if (ok) {
       if (n === 1) firstTry.current += 1;
       moments.chime();
@@ -156,7 +163,7 @@ export function PairingGame({ variant, onPickGame }: { variant: Variant; onPickG
 
   const restart = () => {
     progression.cancel(); // a summary still counting down belongs to the round that is being left
-    setLetters(pickLetters(content.letters, total));
+    setLetters(pickRound());
     matchedRef.current = new Set();
     setMatched(new Set());
     setWrong(null);
@@ -170,6 +177,7 @@ export function PairingGame({ variant, onPickGame }: { variant: Variant; onPickG
   };
 
   if (summary) return <RoundSummary completion={summary} onPlayAgain={restart} extra={{ label: 'Pick another game', onClick: onPickGame }} />;
+  if (total === 0) return <ComingSoon what="This matching game" />;
 
   return (
     <div className="relative mx-auto max-w-3xl space-y-4">

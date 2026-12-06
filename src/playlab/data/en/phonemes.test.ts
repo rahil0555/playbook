@@ -79,8 +79,8 @@ describe('Magic Letters: the recording for each sound', () => {
   });
 
   it('no sound has a spelling-based stand-in: a sound is a recording or it is nothing', () => {
-    // the catalogue holds names and examples only; no spoken text exists for a sound
-    for (const p of Object.values(PHONEMES)) expect(Object.keys(p).sort()).toEqual(['example', 'id', 'symbol']);
+    // the catalogue holds names and examples only (plus curriculum tags); no spoken text exists for a sound
+    for (const p of Object.values(PHONEMES)) expect(Object.keys(p).sort()).toEqual(['difficulty', 'example', 'id', 'level', 'prerequisites', 'skill', 'symbol']);
   });
 
   it('every sound has a symbol and a teacher example word', () => {

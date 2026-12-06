@@ -300,13 +300,26 @@ test.describe('learning integrity: the answer is never shown before it is placed
   });
 });
 
-test.describe('one level for every child', () => {
-  test('Magic Letters always uses the full level: two decoy letters, and no level choice in Settings', async ({ page }) => {
+test.describe('placement follows the child, unless the host overrides it', () => {
+  test('with no override and no age a child starts at Starter: three-letter words, no decoy letters, no level choice in Settings', async ({ page }) => {
+    await page.goto('/?level=auto#/word-builder');
+    await page.locator('[data-magic-slot="0"]').waitFor();
+    await expect(page.locator('[data-magic-slot]')).toHaveCount(3);
+    await expect(page.locator('[data-decoy="true"]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await expect(page.getByRole('radio')).toHaveCount(0);
+  });
+
+  test('a 7-year-old is seeded at Adventurer: two decoy letters', async ({ page }) => {
+    await page.goto('/?level=auto&age=7#/word-builder');
+    await page.locator('[data-magic-slot="0"]').waitFor();
+    await expect(page.locator('[data-decoy="true"]')).toHaveCount(2);
+  });
+
+  test('the demo itself runs at the full level (an explicit override): two decoy letters', async ({ page }) => {
     await page.goto('/#/word-builder');
     await page.locator('[data-magic-slot="0"]').waitFor();
     await expect(page.locator('[data-decoy="true"]')).toHaveCount(2);
-    await page.getByRole('button', { name: 'Settings' }).click();
-    await expect(page.getByRole('radio')).toHaveCount(0);
   });
 });
 

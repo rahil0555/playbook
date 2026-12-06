@@ -3,6 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { StrictMode, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { PlayLab } from './PlayLab';
+import { englishPack } from '../data/en';
+import { englishWords } from '../data/en/words';
+import { registerContentPack } from '../data/registry';
 import { createMemoryAdapter, createEmptySnapshot } from '../services/progressService';
 import type { PlayLabView, ProgressAdapter } from '../types/learning';
 import { renderPlayLab } from '../test/utils';
@@ -94,12 +97,37 @@ describe('Configuration', () => {
     expect(screen.queryByRole('radio', { name: /Starter/ })).toBeNull();
   });
 
-  it('every child plays at the full level: the settings have no level picker, and Magic Letters has its decoys', async () => {
-    const { user } = renderPlayLab({ initialActivity: 'word-builder' });
+  it('with no age and no history a child starts at Starter: three-letter words and no decoy letters, and there is no level picker', async () => {
+    const { user } = renderPlayLab({ initialActivity: 'word-builder', level: undefined });
     await screen.findByRole('heading', { level: 1, name: 'Magic Letters' });
-    expect(document.querySelectorAll('[data-magic-tile][data-decoy="true"]').length).toBeGreaterThan(0);
+    expect(document.querySelectorAll('[data-magic-slot]')).toHaveLength(3);
+    expect(document.querySelectorAll('[data-magic-tile][data-decoy="true"]')).toHaveLength(0);
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     expect(screen.queryByRole('radio', { name: /Starter|Explorer|Adventurer/ })).toBeNull();
+  });
+
+  it('a 7-year-old with no history is seeded at Adventurer: Magic Letters has its decoys', async () => {
+    renderPlayLab({ initialActivity: 'word-builder', level: undefined, learnerAge: 7 });
+    await screen.findByRole('heading', { level: 1, name: 'Magic Letters' });
+    expect(document.querySelectorAll('[data-magic-tile][data-decoy="true"]').length).toBeGreaterThan(0);
+  });
+
+  it('remembers the learner age for a later visit that does not pass it', async () => {
+    const first = renderPlayLab({ learner: { id: 'kid-age' }, learnerAge: 6, level: undefined });
+    await screen.findByRole('heading', { level: 1, name: /Hello/ });
+    await vi.waitFor(() => expect(JSON.parse(window.localStorage.getItem('edurance.playlab.settings.v1:kid-age') ?? '{}').learnerAge).toBe(6));
+    first.unmount();
+    renderPlayLab({ learner: { id: 'kid-age' }, initialActivity: 'word-builder', level: undefined });
+    await screen.findByRole('heading', { level: 1, name: 'Magic Letters' });
+    // 6 seeds Explorer: one decoy letter
+    expect(document.querySelectorAll('[data-magic-tile][data-decoy="true"]')).toHaveLength(1);
+  });
+
+  it('shows a kind coming-soon screen, never harder words, when nothing exists at or below the level', async () => {
+    registerContentPack({ ...englishPack, language: 'only-hard', words: englishWords.filter((w) => w.level === 'adventurer') });
+    renderPlayLab({ initialActivity: 'word-builder', language: 'only-hard', level: undefined });
+    expect(await screen.findByTestId('coming-soon')).toBeInTheDocument();
+    expect(document.querySelectorAll('[data-magic-slot]')).toHaveLength(0);
   });
 
   it('applies a custom brand colour as CSS variables, and forced reduced motion as a data attribute', async () => {
@@ -216,7 +244,7 @@ describe('React StrictMode (dev double-mount)', () => {
     const err = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     render(
       <StrictMode>
-        <PlayLab initialActivity="alphabet" progressAdapter={createMemoryAdapter()} onActivityComplete={onActivityComplete} />
+        <PlayLab initialActivity="alphabet" level="adventurer" progressAdapter={createMemoryAdapter()} onActivityComplete={onActivityComplete} />
       </StrictMode>,
     );
     for (const l of 'abcde') await user.click(await screen.findByRole('button', { name: new RegExp(`^Letter ${l.toUpperCase()},`) }));

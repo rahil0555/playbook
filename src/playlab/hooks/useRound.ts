@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { PlayLabPausedContext } from '../app/PlayLabContext';
 import { usePlayLab } from '../app/PlayLabContext';
 import { starsForScore } from '../services/progressService';
-import type { ActivityCompletion, ActivityId, AnswerResult } from '../types/learning';
+import type { ActivityCompletion, ActivityId, AnswerResult, SkillId } from '../types/learning';
 import { useProgression } from './useProgression';
 
 interface QuestionResult {
@@ -47,6 +47,8 @@ export function useRound<T extends { id: string }>(
   activityId: ActivityId,
   buildItems: () => T[],
   variant?: string,
+  /** the skill one question practises, when it differs from the activity's usual one (words and stories carry their own) */
+  skillOf?: (item: T) => SkillId | undefined,
 ): Round<T> {
   const { recordStart, recordAnswer, recordCompletion, audio } = usePlayLab();
   const paused = useContext(PlayLabPausedContext);
@@ -58,6 +60,8 @@ export function useRound<T extends { id: string }>(
   const startedOnce = useRef(false);
   const buildRef = useRef(buildItems);
   buildRef.current = buildItems;
+  const skillOfRef = useRef(skillOf);
+  skillOfRef.current = skillOf;
   const progression = useProgression();
 
   // Count the start once per mount (StrictMode re-runs effects but keeps refs).
@@ -84,8 +88,16 @@ export function useRound<T extends { id: string }>(
     if (completion.current) return;
     const total = itemsRef.current.length;
     const score = Object.values(resultsRef.current).filter((r) => r.firstTry).length;
+    // a round of mixed skills counts for the one most of its questions practised
+    const tally = new Map<SkillId, number>();
+    for (const item of itemsRef.current) {
+      const s = skillOfRef.current?.(item);
+      if (s) tally.set(s, (tally.get(s) ?? 0) + 1);
+    }
+    const skill = [...tally.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
     completion.current = recordCompletion({
       activityId,
+      ...(skill ? { skill } : {}),
       score,
       total,
       stars: starsForScore(score, total),
@@ -106,7 +118,8 @@ export function useRound<T extends { id: string }>(
       const next = { ...resultsRef.current, [current.id]: { attempts: attempt, solved: correct, firstTry: correct && attempt === 1 } };
       resultsRef.current = next;
       setResults(next);
-      const result = recordAnswer({ activityId, questionId: current.id, correct, attempt, response, expected });
+      const skill = skillOfRef.current?.(current);
+      const result = recordAnswer({ activityId, questionId: current.id, correct, attempt, response, expected, ...(skill ? { skill } : {}) });
       if (correct && itemsRef.current.every((item) => next[item.id]?.solved)) finishRound();
       return result;
     },

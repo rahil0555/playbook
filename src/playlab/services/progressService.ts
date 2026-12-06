@@ -1,12 +1,22 @@
 import { ACTIVITY_IDS } from '../data/activities';
+import {
+  SKILL_IDS,
+  createEmptySkillMastery,
+  recordSkillSample,
+  skillForActivity,
+  skillForAnswer,
+} from '../lib/adaptive';
 import type {
   ActivityId,
   ActivityProgress,
   BadgeId,
+  DifficultyLevel,
   ProgressAdapter,
   ProgressEvent,
   ProgressSnapshot,
   SessionStats,
+  SkillId,
+  SkillMastery,
 } from '../types/learning';
 
 /**
@@ -42,6 +52,7 @@ export function createEmptySnapshot(): ProgressSnapshot {
     matchingVariantsDone: [],
     badges: [],
     recent: [],
+    skillMastery: createEmptySkillMastery(),
   };
 }
 
@@ -60,6 +71,29 @@ export function createEmptySession(now: number = Date.now()): SessionStats {
 }
 
 const num = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0);
+
+const isLevel = (v: unknown): v is DifficultyLevel => v === 'starter' || v === 'explorer' || v === 'adventurer';
+
+/** Mastery from an old save (which has none) or a damaged one: anything unusable becomes "no history" for that skill. */
+function normalizeMastery(raw: unknown): Record<SkillId, SkillMastery> {
+  const out = createEmptySkillMastery();
+  if (!raw || typeof raw !== 'object') return out;
+  const given = raw as Record<string, Partial<SkillMastery> | undefined>;
+  for (const id of SKILL_IDS) {
+    const m = given[id];
+    if (!m || typeof m !== 'object') continue;
+    const attempts = Math.floor(num(m.attempts));
+    if (attempts === 0 || !isLevel(m.level)) continue;
+    out[id] = {
+      level: m.level,
+      rollingAccuracy: Math.min(1, num(m.rollingAccuracy)),
+      streak: Math.floor(num(m.streak)),
+      attempts,
+      tierAttempts: Math.min(attempts, Math.floor(num(m.tierAttempts))),
+    };
+  }
+  return out;
+}
 
 /** Defensive parse of whatever an adapter hands back (corrupt storage, old versions, ...). */
 export function normalizeSnapshot(raw: unknown): ProgressSnapshot {
@@ -92,12 +126,15 @@ export function normalizeSnapshot(raw: unknown): ProgressSnapshot {
         .filter((e) => e && typeof e === 'object' && ACTIVITY_IDS.includes((e as { activityId: ActivityId }).activityId))
         .slice(0, RECENT_LIMIT)
     : [];
+  base.skillMastery = normalizeMastery(r.skillMastery);
   return base;
 }
 
 export interface ReduceContext {
   /** number of letters in the current alphabet (for the explorer badge) */
   alphabetSize?: number;
+  /** the learner's age in years: it only seeds a skill that has no recorded attempts yet */
+  learnerAge?: number;
 }
 
 export interface ReduceResult {
@@ -165,6 +202,16 @@ export function reduceProgress(
         correct: per.correct + (result.correct ? 1 : 0),
         firstTryCorrect: per.firstTryCorrect + (firstTry ? 1 : 0),
       };
+      // only the first try at a question is evidence of what the child knows: a retry is practice, and counting it would
+      // punish a miss twice
+      if (result.attempt === 1) {
+        lifetime.skillMastery = recordSkillSample(
+          lifetime.skillMastery,
+          skillForAnswer(result),
+          { success: result.correct ? 1 : 0, affectsStreak: true },
+          ctx.learnerAge,
+        );
+      }
       break;
     }
     case 'activity_completed': {
@@ -186,6 +233,13 @@ export function reduceProgress(
       if (c.variant && !lifetime.matchingVariantsDone.includes(c.variant)) {
         lifetime.matchingVariantsDone = [...lifetime.matchingVariantsDone, c.variant];
       }
+      // a finished round is one more sample for its skill: its share of first-try answers
+      lifetime.skillMastery = recordSkillSample(
+        lifetime.skillMastery,
+        c.skill ?? skillForActivity(c.activityId, c.variant),
+        { success: c.total > 0 ? c.score / c.total : 0, affectsStreak: false },
+        ctx.learnerAge,
+      );
       break;
     }
     case 'letter_explored': {
