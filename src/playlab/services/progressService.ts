@@ -35,6 +35,7 @@ const emptyActivity = (): ActivityProgress => ({
   correct: 0,
   firstTryCorrect: 0,
   completed: 0,
+  lessonsCompleted: 0,
   bestStars: 0,
 });
 
@@ -109,6 +110,8 @@ export function normalizeSnapshot(raw: unknown): ProgressSnapshot {
       correct: num(p.correct),
       firstTryCorrect: num(p.firstTryCorrect),
       completed: num(p.completed),
+      // an old save has no lesson count: every finished round was one lesson (Story Words had no scenes to count then)
+      lessonsCompleted: p.lessonsCompleted === undefined ? num(p.completed) : num(p.lessonsCompleted),
       bestStars: num(p.bestStars),
     };
   }
@@ -224,6 +227,8 @@ export function reduceProgress(
       lifetime.perActivity[c.activityId] = {
         ...per,
         completed: per.completed + 1,
+        // Story Words counts its lessons scene by scene (lesson_completed), so its single whole-story round adds none
+        lessonsCompleted: per.lessonsCompleted + (c.activityId === 'story' ? 0 : 1),
         bestStars: Math.max(per.bestStars, c.stars),
       };
       lifetime.recent = [
@@ -240,6 +245,11 @@ export function reduceProgress(
         { success: c.total > 0 ? c.score / c.total : 0, affectsStreak: false },
         ctx.learnerAge,
       );
+      break;
+    }
+    case 'lesson_completed': {
+      const per = lifetime.perActivity[event.activityId];
+      lifetime.perActivity[event.activityId] = { ...per, lessonsCompleted: per.lessonsCompleted + 1 };
       break;
     }
     case 'letter_explored': {

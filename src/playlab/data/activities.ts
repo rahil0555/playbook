@@ -48,21 +48,39 @@ export const ACTIVITIES: ActivityDefinition[] = [
   },
 ];
 
-export const ACTIVITY_IDS: ActivityId[] = ACTIVITIES.map((a) => a.id);
+/**
+ * Story Words: the read-along story. It is not one of the five cards on the home grid (it has its own button on Home), but it
+ * is a real activity for progress, the free trial and the paywall, so it is tracked under 'story' and never as 'word-builder'.
+ */
+export const STORY_ACTIVITY: ActivityDefinition = {
+  id: 'story',
+  title: 'Story words',
+  tagline: 'Read a story and spell its words.',
+  instruction: 'Spell each underlined word in the sentence. Tap any word to hear it.',
+  accent: 'plum',
+  illustration: 'book',
+  cta: 'Spell the story',
+};
+
+/** The five activities of the home grid, in order. "Next activity" walks this list. */
+const HOME_ACTIVITY_IDS: ActivityId[] = ACTIVITIES.map((a) => a.id);
+
+/** Every activity progress is kept for: the home grid, then Story Words. */
+export const ACTIVITY_IDS: ActivityId[] = [...HOME_ACTIVITY_IDS, STORY_ACTIVITY.id];
 
 /** Every screen PlayLab can show; handy for validating a route param in the host app. */
-export const PLAYLAB_VIEWS: readonly PlayLabView[] = ['home', 'progress', 'story', ...ACTIVITY_IDS];
+export const PLAYLAB_VIEWS: readonly PlayLabView[] = ['home', 'progress', ...ACTIVITY_IDS];
 
 export const isPlayLabView = (value: unknown): value is PlayLabView => typeof value === 'string' && (PLAYLAB_VIEWS as readonly string[]).includes(value);
 
 export function getActivity(id: ActivityId): ActivityDefinition {
-  const found = ACTIVITIES.find((a) => a.id === id);
+  const found = id === STORY_ACTIVITY.id ? STORY_ACTIVITY : ACTIVITIES.find((a) => a.id === id);
   if (!found) throw new Error(`Unknown activity: ${id}`);
   return found;
 }
 
-/** The activity that follows `id` in the home-screen order (wraps around). */
+/** The activity that follows `id` in the home-screen order (wraps around). Story Words leads back to the start of the loop. */
 export function nextActivityId(id: ActivityId): ActivityId {
-  const i = ACTIVITY_IDS.indexOf(id);
-  return ACTIVITY_IDS[(i + 1) % ACTIVITY_IDS.length] ?? 'alphabet';
+  const i = HOME_ACTIVITY_IDS.indexOf(id);
+  return HOME_ACTIVITY_IDS[(i + 1) % HOME_ACTIVITY_IDS.length] ?? 'alphabet';
 }

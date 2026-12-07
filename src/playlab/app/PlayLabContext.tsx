@@ -48,17 +48,27 @@ export interface PlayLabContextValue {
    * shown instead and this returns false. Use it for every activity entry point.
    */
   openActivity: (view: PlayLabView) => boolean;
-  /** Resumes the pending activity after the demo parent check succeeds. */
+  /**
+   * A lesson has just been finished: when that was the last free one (and nobody has subscribed), opens the end-of-trial wall over a
+   * teaser of the next lesson. `remount` starts the screen afresh when the wall is resumed (use it when a round's summary is showing).
+   * Returns true when the wall opened.
+   */
+  requestEndOfTrial: (activityId: ActivityId, opts?: { remount?: boolean }) => boolean;
+  /** Resumes the exact route the child was blocked on (story, word-builder, sentences, matching or phonics). */
   resumeBlockedActivity: () => void;
+  /** bumped when a resume must start the screen afresh (part of the screen's key) */
+  resumeNonce: number;
   /** the wall's state: which activity was blocked, or null when the wall is closed */
   blockedActivity: ActivityId | null;
   paused: boolean;
   closeWall: () => void;
-  /** the demonstration unlock (parent check passed) */
-  unlock: () => void;
+  /** remembers the unlock on this device: a purchase (with its plan and order), or the demo unlock when there are none */
+  unlock: (grant?: { planId?: string; orderId?: string }) => void;
   recordStart: (activityId: ActivityId) => void;
   recordAnswer: (answer: Omit<AnswerResult, 'timestamp'>) => AnswerResult;
   recordCompletion: (completion: Omit<ActivityCompletion, 'timestamp' | 'level'>) => ActivityCompletion;
+  /** a lesson smaller than a round was finished (a Story Words scene): it counts towards the free trial */
+  recordLesson: (activityId: ActivityId, lessonId: string) => void;
   exploreLetter: (letterId: string) => void;
   /** First unseen badge, shown as a toast by the shell */
   badgeToast: BadgeId | null;

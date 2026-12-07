@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { usePlayLab, useProgressState } from '../app/PlayLabContext';
 import { getActivity, nextActivityId } from '../data/activities';
@@ -20,9 +20,12 @@ interface RoundSummaryProps {
 
 const HEADLINES = { 3: 'Amazing!', 2: 'Great work!', 1: 'You did it!' } as const;
 
+/** How long the child sees their stars before the end-of-trial teaser can take over the screen. */
+export const SUMMARY_BEAT_MS = 2500;
+
 /** Round finished: stars, kind message, and clear next steps (play again / next activity / home). */
 export function RoundSummary({ completion, onPlayAgain, extra }: RoundSummaryProps) {
-  const { navigate, openActivity } = usePlayLab();
+  const { navigate, openActivity, requestEndOfTrial } = usePlayLab();
   const { sfx } = useSpeech();
   const { lifetime } = useProgressState();
   // the round that just finished has already been counted, so its sticker is the newest one
@@ -34,6 +37,15 @@ export function RoundSummary({ completion, onPlayAgain, extra }: RoundSummaryPro
     fire('confetti');
     sfx('celebrate');
   }, [fire, sfx]);
+
+  // The child gets a moment with their stars. If that was the last free lesson, the end-of-trial wall then opens over a teaser of
+  // the next one (and "resume" starts that next lesson afresh). Once per summary: the latest function is read through a ref.
+  const endOfTrial = useRef(requestEndOfTrial);
+  endOfTrial.current = requestEndOfTrial;
+  useEffect(() => {
+    const t = window.setTimeout(() => endOfTrial.current(completion.activityId, { remount: true }), SUMMARY_BEAT_MS);
+    return () => window.clearTimeout(t);
+  }, [completion.activityId]);
 
   return (
     <motion.section

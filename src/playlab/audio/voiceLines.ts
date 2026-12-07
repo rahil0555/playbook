@@ -17,7 +17,7 @@ import { SOUND_WORDS } from '../data/en/soundWords';
 import { englishSentences } from '../data/en/sentences';
 import { englishStories } from '../data/en/story';
 import { englishWords } from '../data/en/words';
-import { ENCOURAGE_LINES, FINISH_LINE, HEAR_LINE, PRAISE_LINES, REPEAT_LINE, SOUND_LEAD_IN } from '../lib/lessonLines';
+import { ENCOURAGE_LINES, FINISH_LINE, HEAR_LINE, LOOK_WHATS_NEXT, PRAISE_LINES, REPEAT_LINE, SOUND_LEAD_IN } from '../lib/lessonLines';
 import { PRAISE, TRY_AGAIN } from '../lib/messages';
 import { FAILURE_COPY, phonicsSoundPrompt } from '../services/speechInput/tasks';
 
@@ -62,6 +62,7 @@ export function allVoiceLines(): VoiceLine[] {
   add('lesson', REPEAT_LINE);
   add('lesson', HEAR_LINE);
   add('lesson', FINISH_LINE);
+  add('lesson', LOOK_WHATS_NEXT);
   PRAISE.forEach((l) => add('feedback', l));
   TRY_AGAIN.forEach((l) => add('feedback', l));
   Object.values(FAILURE_COPY).forEach((l) => add('microphone', l));

@@ -2,136 +2,94 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './helpers';
 
 /**
- * The usage paywall, driven the way a child and a parent actually hit it: a clean device, and the
- * free allowance spent with REAL taps. Nothing is seeded and nothing is stubbed, so these tests
- * prove the pause/resume behaviour end to end rather than a pre-set state.
- *
- * (e2e/paywall.spec.ts seeds the saved progress to stand for earlier play, which is faster but
- * assumes the record the app would have written. This file earns that record by playing.)
- *
- * The credit numbers under test are the product owner's: 12 letters, 12 sounds, 16 words
- * (four rounds of four), 4 sentences, 2 matching games (src/playlab/lib/credits.ts).
+ * The trial, driven the way a child and a parent actually hit it: nothing about the wall is seeded. The first two lessons are
+ * written to the device (a real child would have played them), and the THIRD lesson is played with real taps, so these tests prove
+ * the whole sequence end to end: the stars, then the "Look what's next!" teaser, then the wall, then a purchase that resumes.
+ * (e2e/paywall.spec.ts seeds all three lessons, which is faster but assumes the record the app would have written.)
  */
+const PROGRESS_KEY = 'edurance.playlab.progress.v1';
 const SETTLED = { timeout: 30_000 };
-/** The 12 free letters of the Letter Playground - one tap each spends one. */
-const FREE_LETTERS = 'ABCDEFGHIJKL';
 
-async function cleanDevice(page: Page) {
-  await page.goto('/');
-  await page.evaluate(() => window.localStorage.clear());
-  await page.reload();
-  await page.locator('[data-activity="phonics"]').waitFor(SETTLED);
+// the trial itself is under test: the device is not a subscriber's
+test.use({ unlocked: false });
+
+const perActivity = (id: string, n: number) => ({ started: n, answered: n, correct: n, firstTryCorrect: n, completed: n, lessonsCompleted: n, bestStars: n ? 3 : 0 });
+
+/** Two finished lessons on the device: one lesson of free trial is left. */
+async function twoLessonsDone(page: Page) {
+  const done = { 'word-builder': 1, sentences: 1 } as Record<string, number>;
+  const snap = {
+    version: 1, stars: 6, activitiesStarted: 2, questionsAnswered: 0, correctAnswers: 0, firstTryCorrect: 0, activitiesCompleted: 2,
+    perActivity: Object.fromEntries(['alphabet', 'phonics', 'word-builder', 'sentences', 'matching', 'story'].map((id) => [id, perActivity(id, done[id] ?? 0)])),
+    exploredLetters: [], matchingVariantsDone: [], badges: [], recent: [],
+  };
+  await page.addInitScript(([key, value]) => window.localStorage.setItem(key as string, value as string), [PROGRESS_KEY, JSON.stringify(snap)] as const);
 }
 
-/** Spend the Letter Playground allowance by tapping 12 different letters. */
-async function spendTwelveLetters(page: Page) {
-  await page.locator('[data-activity="alphabet"]').click(SETTLED);
-  await page.locator('button[aria-label^="Letter A,"]').waitFor(SETTLED);
-  for (const letter of FREE_LETTERS) {
-    const tile = page.locator(`button[aria-label^="Letter ${letter},"]`);
-    // Twelve taps in a row each start speech and a burst animation, so the tile is often still
-    // moving when Playwright checks it: its "visible, enabled and stable" wait then loses the race
-    // under load even though the tap itself is fine. `waitFor({ state: 'attached' })` plus a forced
-    // click spends the letter deterministically; the wall assertions below stay strict.
-    await tile.waitFor({ state: 'attached', timeout: SETTLED.timeout });
-    await tile.click({ force: true, timeout: SETTLED.timeout });
+/** Play one Letter <-> Picture round with real taps, every pair right first time. */
+async function playMatchingRound(page: Page) {
+  await page.locator('[data-activity="matching"]').click(SETTLED);
+  await page.locator('[data-game="letter-picture"]').click(SETTLED);
+  await page.getByText(/Pairs matched: 0 of 5/).waitFor(SETTLED);
+  const pairIds = await page.locator('[data-side="left"]').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.pairId ?? ''));
+  for (const id of pairIds) {
+    await page.locator(`[data-side="left"][data-pair-id="${id}"]`).click(SETTLED);
+    await page.locator(`[data-side="right"][data-pair-id="${id}"]`).click(SETTLED);
   }
 }
 
-test('the real app renders its home screen and opens Sound Discovery', async ({ page }) => {
-  await cleanDevice(page);
+const teaser = (page: Page) => page.getByRole('dialog', { name: /look what.s next/i });
+const wall = (page: Page) => page.getByRole('dialog', { name: /free trial complete/i });
 
+test('the real app renders its home screen, and the Letter Playground never meets a wall', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.localStorage.clear());
+  await page.reload();
   await expect(page.getByRole('heading', { name: /Pick an activity/i })).toBeVisible(SETTLED);
-  await expect(page.getByText(/Welcome to PlayLab/i)).toBeVisible();
-  await expect(page.locator('[data-activity="alphabet"]')).toBeVisible();
 
-  await page.locator('[data-activity="phonics"]').click(SETTLED);
-  await expect(page.getByRole('heading', { name: /Sound Discovery/i, level: 1 })).toBeVisible(SETTLED);
-  expect(page.url(), 'Sound Discovery really opened').toContain('phonics');
-});
-
-test('exhausted free-play usage displays the paywall and blocks activity access', async ({ page }) => {
-  await cleanDevice(page);
-  await spendTwelveLetters(page);
-
-  // The wall appears in the middle of the activity, over what the child was doing.
-  const wall = page.locator('[data-paywall]');
-  await expect(wall).toBeVisible(SETTLED);
-  await expect(page.getByText(/Free play pause/i)).toBeVisible();
-  // It is modal: it holds focus, so the activity underneath cannot be used.
-  await expect(wall).toBeFocused();
-
-  // Leaving the wall returns Home, where the activity is now marked locked.
-  await page.getByRole('button', { name: /Not now/i }).click();
-  await expect(wall).toBeHidden(SETTLED);
-  await expect(page.locator('[data-activity="alphabet"][data-locked="true"]')).toBeVisible(SETTLED);
-
-  // And the locked card cannot be entered: tapping it shows the wall instead of the activity.
   await page.locator('[data-activity="alphabet"]').click(SETTLED);
-  await expect(wall).toBeVisible(SETTLED);
-  await expect(page.locator('button[aria-label^="Letter A,"]')).toHaveCount(0);
+  await page.locator('button[aria-label^="Letter A,"]').waitFor(SETTLED);
+  // far more than the old 12-letter allowance: each tap is a free letter
+  for (const letter of 'ABCDEFGHIJKLMNOP') {
+    const tile = page.locator(`button[aria-label^="Letter ${letter},"]`);
+    await tile.waitFor({ state: 'attached', timeout: SETTLED.timeout });
+    await tile.click({ force: true, timeout: SETTLED.timeout });
+  }
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('button[aria-label^="Letter A,"]')).toBeVisible();
 });
 
-test('the local demo unlock closes the paywall and resumes the requested activity', async ({ page }) => {
-  await cleanDevice(page);
-  await spendTwelveLetters(page);
+test('finishing the third lesson shows the stars, then the teaser, then the wall; a purchase starts the next lesson afresh', async ({ page }) => {
+  await twoLessonsDone(page);
+  await page.route('**/api/cashfree/create-order', (route) => route.fulfill({ json: { mode: 'demo' } }));
+  await page.goto('/');
+  await page.locator('[data-activity="phonics"]').waitFor(SETTLED);
 
-  const wall = page.locator('[data-paywall]');
-  await expect(wall).toBeVisible(SETTLED);
-  // The prices are labelled examples, and the wall states no payment is taken.
-  await expect(page.getByText(/examples for planning only/i)).toBeVisible();
-  await expect(page.getByText(/does not take payment/i)).toBeVisible();
+  await playMatchingRound(page);
+  // the child gets a moment with their stars before anything takes over
+  await expect(page.getByRole('region', { name: /Amazing|Great work|You did it/ })).toBeVisible(SETTLED);
+  await expect(teaser(page)).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('progressbar', { name: /next lesson is getting ready/i })).toHaveAttribute('aria-valuemax', '9');
 
-  // The three demo tiers are on screen with their real prices: a middle-income entry point and a
-  // premium family tier, so a parent actually reads the numbers rather than the module owning them.
-  await expect(page.getByText('₹399')).toBeVisible();
-  await expect(page.getByText('₹2,999')).toBeVisible();
-  await expect(page.getByText('₹5,999')).toBeVisible();
+  // the countdown ends by itself: the wall comes over the same teaser
+  await expect(wall(page)).toBeVisible({ timeout: 20_000 });
+  await expect(wall(page)).toBeFocused();
 
-  // A grown-up answers the sum the wall is actually showing. The sum is random, so it is read
-  // from the page rather than assumed.
-  const question = (await page.locator('label[for="pl-paywall-answer"]').textContent()) ?? '';
-  const [a, b] = (question.match(/(\d+)\s*\+\s*(\d+)/) ?? []).slice(1).map(Number);
-  expect(a, `the wall asks a real sum, saw: ${question}`).toBeGreaterThan(0);
-  expect(b, `the wall asks a real sum, saw: ${question}`).toBeGreaterThan(0);
+  const dialog = wall(page);
+  const label = (await dialog.locator('label[for="pl-paywall-answer"]').textContent()) ?? '';
+  const [a, b] = (label.match(/(\d+)\s*\+\s*(\d+)/) ?? []).slice(1).map(Number);
+  expect(a, `the wall asks a real sum, saw: ${label}`).toBeGreaterThan(0);
+  await dialog.locator('#pl-paywall-answer').fill(String((a ?? 0) + (b ?? 0)));
+  await dialog.getByRole('button', { name: 'Continue to payment' }).click();
+  await dialog.getByLabel(/mobile number/i).fill('9876543210');
+  await dialog.getByRole('button', { name: /^Pay .* securely$/ }).click();
 
-  await page.fill('#pl-paywall-answer', String(a + b));
-  await page.getByRole('button', { name: /Unlock everything/i }).click();
+  // back in Match & Play, at the games hub: the NEXT lesson, not the summary that was just played
+  await expect(wall(page)).toHaveCount(0);
+  await expect(page.getByText('Pick a game. Each one is a quick round of five.')).toBeVisible(SETTLED);
+  expect(page.url()).toContain('matching');
 
-  // The wall closes and the child is back INSIDE the activity they were stopped in.
-  await expect(wall).toBeHidden(SETTLED);
-  await expect(page.locator('button[aria-label^="Letter A,"]')).toBeVisible(SETTLED);
-  expect(page.url(), 'back in the activity they were stopped in').toContain('alphabet');
-
-  // The unlock is remembered: nothing else is gated any more.
+  // and the purchase is remembered: nothing is locked any more
   await page.locator('[aria-label="Back to home"]').click();
-  await expect(page.locator('[data-activity="phonics"]')).toBeVisible(SETTLED);
   await expect(page.locator('[data-locked="true"]')).toHaveCount(0);
-});
-
-test('a wrong grown-up answer keeps the wall closed and never unlocks', async ({ page }) => {
-  await cleanDevice(page);
-  await spendTwelveLetters(page);
-
-  const wall = page.locator('[data-paywall]');
-  await expect(wall).toBeVisible(SETTLED);
-
-  await page.fill('#pl-paywall-answer', '0');
-  await page.getByRole('button', { name: /Unlock everything/i }).click();
-
-  // It explains itself and stays open.
-  await expect(page.getByRole('alert')).toContainText(/not quite right/i);
-  await expect(wall).toBeVisible();
-
-  // The activity behind is still mounted (the wall paused it in place), so the real question is
-  // whether the child can touch it: the wall must sit over it and take the pointer.
-  const covered = await page.evaluate(() => {
-    const tile = document.querySelector('button[aria-label^="Letter A,"]');
-    if (!tile) return 'the letter tile is gone';
-    const box = tile.getBoundingClientRect();
-    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-    if (!hit) return 'nothing is at that point';
-    return hit.closest('[data-paywall]') ? 'the wall covers it' : `something else got the tap: ${hit.tagName}`;
-  });
-  expect(covered, 'the child cannot reach the paused activity through the wall').toBe('the wall covers it');
 });

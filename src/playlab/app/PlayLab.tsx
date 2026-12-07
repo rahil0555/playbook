@@ -3,7 +3,9 @@ import { MotionConfig, useReducedMotion } from 'framer-motion';
 import { getContentPack } from '../data/registry';
 import { AppShell } from '../components/AppShell';
 import { Paywall } from '../components/Paywall';
-import { DEFAULT_CREDITS_POLICY, evaluateCredits, ruleFor } from '../lib/credits';
+import { TrialPreviewGate } from '../components/TrialPreviewGate';
+import { evaluateCredits, resolvePolicy } from '../lib/credits';
+import { buildTrialPreview } from '../lib/trialPreview';
 import { normalizeAge, seedLevelFromAge, skillForActivity, skillLevel } from '../lib/adaptive';
 import { brandCssVars } from '../lib/theme';
 import { createAudioService } from '../services/audioService';
@@ -42,16 +44,22 @@ export function PlayLab({
 }: PlayLabProps) {
   const content = useMemo(() => getContentPack(language), [language]);
   const learnerId = learner?.id;
-  const paywall = useMemo(() => ({ ...DEFAULT_CREDITS_POLICY, ...paywallProp }), [paywallProp]);
-  // Host-supplied free/paid flag, or the local demonstration unlock owned by PlayLab.
+  const paywall = useMemo(() => resolvePolicy(paywallProp), [paywallProp]);
+  // Host-supplied free/paid flag, or the unlock this device remembers (a purchase, or the demo unlock).
   const [demoUnlocked, setDemoUnlocked] = useState(false);
-  const [blockedActivity, setBlockedActivity] = useState<ActivityId | null>(null);
+  /**
+   * The end-of-trial wall: which activity the child was heading into, and whether to start that screen afresh on resume (true when
+   * it was a finished round's summary that was on screen, so "resume" means the NEXT lesson rather than the one just played).
+   */
+  const [gate, setGate] = useState<{ activityId: ActivityId; remount: boolean } | null>(null);
+  const blockedActivity = gate?.activityId ?? null;
+  /** bumped on a fresh-start resume so the screen remounts with a new round */
+  const [resumeNonce, setResumeNonce] = useState(0);
   useEffect(() => {
     setDemoUnlocked(loadEntitlement(learnerId).unlocked);
-    setBlockedActivity(null);
+    setGate(null);
   }, [learnerId]);
   const unlocked = unlockedProp || demoUnlocked;
-  const isLocallyUnlocked = demoUnlocked && !unlockedProp;
 
   /* ---- services (created once per mount / per learner) ---- */
   const audio = useMemo(() => createAudioService(), []);
@@ -134,16 +142,37 @@ export function PlayLab({
   const levelForRef = useRef(levelFor);
   levelForRef.current = levelFor;
 
-  const checkCredits = useCallback((activityId: ActivityId) => {
-    if (isLocallyUnlocked || unlockedProp || !(activityId in paywall)) return;
-    const rule = ruleFor(activityId, paywall);
-    const decision = evaluateCredits(activityId, store.getState().lifetime, paywall, false);
-    if (!decision.allowed && !blockedActivity) {
-      setBlockedActivity(activityId);
+  /** Open the end-of-trial wall (once: a second request while it is open does nothing). */
+  const openGate = useCallback(
+    (activityId: ActivityId, remount: boolean) => {
+      if (gate) return;
+      const decision = evaluateCredits(activityId, store.getState().lifetime, paywall, false);
+      setGate({ activityId, remount });
       audio.stop();
-      safely(() => cb.current.onUpgradeRequest?.({ view: activityId, used: decision.used, free: decision.free, unit: rule.noun, timestamp: Date.now() }));
-    }
-  }, [isLocallyUnlocked, unlockedProp, paywall, store, blockedActivity, audio]);
+      safely(() => cb.current.onUpgradeRequest?.({ view: activityId, used: decision.used, free: decision.free, unit: decision.noun, timestamp: Date.now() }));
+    },
+    [gate, store, paywall, audio],
+  );
+
+  /** A lesson is about to start: if the trial has ended it cannot, and the wall opens instead. */
+  const checkCredits = useCallback(
+    (activityId: ActivityId) => {
+      if (unlocked) return;
+      if (!evaluateCredits(activityId, store.getState().lifetime, paywall, false).lessonAllowed) openGate(activityId, false);
+    },
+    [unlocked, store, paywall, openGate],
+  );
+  /** A lesson has just been finished: if that was the last free one, the wall opens (see TrialPreviewGate). */
+  const requestEndOfTrial = useCallback<PlayLabContextValue['requestEndOfTrial']>(
+    (activityId, opts) => {
+      if (unlocked) return false;
+      const decision = evaluateCredits(activityId, store.getState().lifetime, paywall, false);
+      if (!decision.ended || decision.alwaysFree) return false;
+      openGate(activityId, opts?.remount ?? false);
+      return true;
+    },
+    [unlocked, store, paywall, openGate],
+  );
   const recordStart = useCallback<PlayLabContextValue['recordStart']>(
     (activityId) => {
       store.record({ type: 'activity_started', activityId, timestamp: Date.now() });
@@ -151,31 +180,34 @@ export function PlayLab({
     },
     [store, checkCredits],
   );
+  // Answers never open the wall: only starting a lesson (or finishing the last free one) does, so the always-free Discover tab and
+  // the Letter Playground keep working after the trial.
   const recordAnswer = useCallback<PlayLabContextValue['recordAnswer']>(
     (answer) => {
       const result: AnswerResult = { ...answer, timestamp: Date.now() };
       store.record({ type: 'answer_submitted', result });
-      checkCredits(answer.activityId);
       safely(() => cb.current.onAnswerSubmit?.(result));
       return result;
     },
-    [store, checkCredits],
+    [store],
   );
   const recordCompletion = useCallback<PlayLabContextValue['recordCompletion']>(
     (partial) => {
       const skill = partial.skill ?? skillForActivity(partial.activityId, partial.variant);
       const completion: ActivityCompletion = { ...partial, skill, level: levelForRef.current(skill), timestamp: Date.now() };
       store.record({ type: 'activity_completed', completion });
-      checkCredits(partial.activityId);
       safely(() => cb.current.onActivityComplete?.(completion));
       return completion;
     },
-    [store, checkCredits],
+    [store],
+  );
+  const recordLesson = useCallback<PlayLabContextValue['recordLesson']>(
+    (activityId, lessonId) => store.record({ type: 'lesson_completed', activityId, lessonId, timestamp: Date.now() }),
+    [store],
   );
   const exploreLetter = useCallback((letter: string) => {
     store.record({ type: 'letter_explored', letter, timestamp: Date.now() });
-    checkCredits('alphabet');
-  }, [store, checkCredits]);
+  }, [store]);
   const exit = useCallback(() => cb.current.onExit?.(), []);
   const dismissBadgeToast = useCallback(() => setBadgeQueue((q) => q.slice(1)), []);
 
@@ -186,35 +218,42 @@ export function PlayLab({
    */
   const openActivity = useCallback(
     (next: PlayLabView): boolean => {
-      if (unlocked || !(next in paywall) || evaluateCredits(next as ActivityId, store.getState().lifetime, paywall, unlocked).allowed) {
+      if (next === 'home' || next === 'progress' || unlocked || evaluateCredits(next, store.getState().lifetime, paywall, false).allowed) {
         navigate(next);
         return true;
       }
-      setBlockedActivity(next as ActivityId);
       audio.sfx('pop');
-      const decision = evaluateCredits(next as ActivityId, store.getState().lifetime, paywall, unlocked);
-      safely(() => cb.current.onUpgradeRequest?.({ view: next, used: decision.used, free: decision.free, unit: decision.noun, timestamp: Date.now() }));
+      openGate(next, false);
       return false;
     },
-    [unlocked, store, paywall, navigate, audio],
+    [unlocked, store, paywall, navigate, audio, openGate],
   );
   const closeWall = useCallback(() => {
-    setBlockedActivity(null);
+    setGate(null);
     navigate('home');
   }, [navigate]);
-  const unlock = useCallback(() => {
-    setDemoUnlocked(true);
-    saveEntitlement({ unlocked: true, unlockedAt: Date.now(), wallSeenAt: Date.now() }, learnerId);
-    // The pending destination is resumed by Paywall only after the demo entitlement is granted.
-  }, [learnerId]);
+  const unlock = useCallback<PlayLabContextValue['unlock']>(
+    (grant) => {
+      setDemoUnlocked(true);
+      const now = Date.now();
+      saveEntitlement({ unlocked: true, unlockedAt: now, wallSeenAt: now, planId: grant?.planId ?? null, orderId: grant?.orderId ?? null }, learnerId);
+      // The pending destination is resumed by Paywall right after the unlock is remembered.
+    },
+    [learnerId],
+  );
+  /** Back to the EXACT route the child was blocked on (story, word-builder, sentences, matching or phonics). */
   const resumeBlockedActivity = useCallback(() => {
-    if (!blockedActivity) return;
-    const pending = blockedActivity;
-    setBlockedActivity(null);
-    navigate(pending);
-  }, [blockedActivity, navigate]);
+    if (!gate) return;
+    setGate(null);
+    navigate(gate.activityId);
+    if (gate.remount) setResumeNonce((n) => n + 1);
+  }, [gate, navigate]);
 
-
+  // the teaser of the lesson that would have come next, worked out once when the wall opens
+  const preview = useMemo(
+    () => (gate ? buildTrialPreview(gate.activityId, content, store.getState().lifetime, levelFor) : null),
+    [gate, content, store, levelFor],
+  );
 
   const value = useMemo<PlayLabContextValue>(
     () => ({
@@ -225,7 +264,9 @@ export function PlayLab({
       paywall,
       unlocked,
       openActivity,
+      requestEndOfTrial,
       resumeBlockedActivity,
+      resumeNonce,
       blockedActivity,
       paused: blockedActivity !== null,
       closeWall,
@@ -244,11 +285,12 @@ export function PlayLab({
       recordStart,
       recordAnswer,
       recordCompletion,
+      recordLesson,
       exploreLetter,
       badgeToast: badgeQueue[0] ?? null,
       dismissBadgeToast,
     }),
-    [content, level, levelFor, learnerAge, levelProp, paywall, unlocked, openActivity, resumeBlockedActivity, blockedActivity, closeWall, unlock, settings.sound, setSoundEnabled, reducedMotion, audio, store, view, navigate, learner, onExit, exit, recordStart, recordAnswer, recordCompletion, exploreLetter, badgeQueue, dismissBadgeToast],
+    [content, level, levelFor, learnerAge, levelProp, paywall, unlocked, openActivity, requestEndOfTrial, resumeBlockedActivity, resumeNonce, blockedActivity, closeWall, unlock, settings.sound, setSoundEnabled, reducedMotion, audio, store, view, navigate, learner, onExit, exit, recordStart, recordAnswer, recordCompletion, recordLesson, exploreLetter, badgeQueue, dismissBadgeToast],
   );
 
   const style = brandCssVars(theme?.brandColor) as CSSProperties;
@@ -261,14 +303,16 @@ export function PlayLab({
             <AppShell>
               <ViewRouter />
             </AppShell>
-{blockedActivity && !unlocked ? (
-              <Paywall
-                activityId={blockedActivity}
-                decision={evaluateCredits(blockedActivity, store.getState().lifetime, paywall)}
-                onUnlock={unlock}
-                onResume={resumeBlockedActivity}
-                onClose={closeWall}
-              />
+            {gate && preview && !unlocked ? (
+              <TrialPreviewGate key={gate.activityId} preview={preview} onClose={closeWall}>
+                <Paywall
+                  activityId={gate.activityId}
+                  decision={evaluateCredits(gate.activityId, store.getState().lifetime, paywall)}
+                  onUnlock={unlock}
+                  onResume={resumeBlockedActivity}
+                  onClose={closeWall}
+                />
+              </TrialPreviewGate>
             ) : null}
           </PlayLabPausedContext.Provider>
         </PlayLabContext.Provider>

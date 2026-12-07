@@ -168,7 +168,7 @@ describe('Letter Playground: the guided lesson', () => {
     expect(said).toContain('apple');
   });
 
-  it('pauses after the 12th explored letter and shows the paywall', async () => {
+  it('never pauses or shows a wall: the Letter Playground is always free, however many letters are explored', async () => {
     renderPlayLab({ initialActivity: 'alphabet' });
     for (let lineIndex = 0; lineIndex < 12; lineIndex += 1) {
       const letter = englishLetters[lineIndex]!;
@@ -179,7 +179,8 @@ describe('Letter Playground: the guided lesson', () => {
         await screen.findByText(`Say ${englishLetters[lineIndex + 1]!.upper} for ${englishLetters[lineIndex + 1]!.word.text}!`, {}, { timeout: 5000 });
       }
     }
-    expect(await screen.findByRole('dialog', {}, { timeout: 5000 })).toBeInTheDocument();
-    expect(screen.queryByText('Say M for moon!')).toBeNull();
+    // the 13th letter follows as before, with no wall in the way
+    expect(await screen.findByText('Say M for moon!', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
   }, 90_000);
 });

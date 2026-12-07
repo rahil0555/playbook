@@ -37,10 +37,14 @@ export interface CurriculumMeta {
   prerequisites?: SkillId[];
 }
 
-export type ActivityId = 'alphabet' | 'phonics' | 'word-builder' | 'sentences' | 'matching';
+/**
+ * What progress, credits and the paywall are tracked under. 'story' (the read-along Story Words) is its own identity: it is
+ * never logged as 'word-builder', so each can be gated, counted and resumed on its own.
+ */
+export type ActivityId = 'alphabet' | 'phonics' | 'word-builder' | 'sentences' | 'matching' | 'story';
 
 /** Screens PlayLab can show. */
-export type PlayLabView = 'home' | 'progress' | 'story' | ActivityId;
+export type PlayLabView = 'home' | 'progress' | ActivityId;
 
 export type AccentName = 'brand' | 'coral' | 'sun' | 'sky' | 'plum';
 
@@ -194,7 +198,9 @@ export type ProgressEvent =
   | { type: 'activity_started'; activityId: ActivityId; timestamp: number }
   | { type: 'answer_submitted'; result: AnswerResult }
   | { type: 'activity_completed'; completion: ActivityCompletion }
-  | { type: 'letter_explored'; letter: string; timestamp: number };
+  | { type: 'letter_explored'; letter: string; timestamp: number }
+  /** A lesson smaller than a round was finished (a Story Words scene). Rounds of every other activity count themselves. */
+  | { type: 'lesson_completed'; activityId: ActivityId; lessonId: string; timestamp: number };
 
 export type BadgeId =
   | 'first-steps'
@@ -218,6 +224,11 @@ export interface ActivityProgress {
   correct: number;
   firstTryCorrect: number;
   completed: number;
+  /**
+   * Lessons finished, the unit the free trial counts. One finished round is one lesson, except in Story Words where each
+   * finished scene is one (the whole story is a single round of many scenes). Added after v1: old saves are filled in on load.
+   */
+  lessonsCompleted: number;
   bestStars: number;
 }
 

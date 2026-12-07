@@ -48,7 +48,7 @@ import '@edurance/playlab/style.css';   // required, once
 
 | Prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
-| `initialActivity` | `'home' \| 'progress' \| ActivityId` | `'home'` | Screen to open first. `ActivityId` = `'alphabet' \| 'phonics' \| 'word-builder' \| 'sentences' \| 'matching'`. |
+| `initialActivity` | `'home' \| 'progress' \| ActivityId` | `'home'` | Screen to open first. `ActivityId` = `'alphabet' \| 'phonics' \| 'word-builder' \| 'sentences' \| 'matching' \| 'story'`. |
 | `view`, `onViewChange` | `PlayLabView`, `(v) => void` | uncontrolled | **Controlled navigation.** Pass `view` + `onViewChange` to mirror the current screen in your own URL/router (§4). `onViewChange` also fires in uncontrolled mode. |
 | `language` | `LanguageCode` | `'en'` | Content language. Unknown languages fall back to English. See §9. |
 | `level` | `'starter' \| 'explorer' \| 'adventurer'` | not set (placement is automatic) | **Override.** When passed, every skill is shown at this band and you stay in charge; mastery is still recorded underneath. When omitted, each of the eight skills moves on its own from what the child shows (§6.1). |
@@ -60,6 +60,9 @@ import '@edurance/playlab/style.css';   // required, once
 | `onActivityComplete` | `(c: ActivityCompletion) => void` | | Once when a round finishes. |
 | `onExit` | `() => void` | | Shows a **"Back to Edurance"** button in the header and calls this. **The button only exists when this prop is passed.** |
 | `className` | `string` | | Extra class on the root element (layout only). |
+| `paywall` | `{ freeLessons?, alwaysFree?, trialActivities?, openScreens? }` | 3 lessons (§6.2) | Override the free-trial policy. Anything left out keeps its default. |
+| `unlocked` | `boolean` | `false` | Skip the trial and the wall (the child's subscription is active in your app). Without it PlayLab remembers a purchase made in the wall on that device. |
+| `onUpgradeRequest` | `(r: UpgradeRequest) => void` | | Called once when the end-of-trial wall opens (`{ view, used, free, unit: 'lesson', timestamp }`), for your funnel analytics. |
 
 Host callbacks are wrapped in `try/catch`: a throwing callback is logged (`console.error`) and never breaks the lesson.
 
@@ -270,6 +273,29 @@ Placement is per **skill**, not per child. There are eight: `letter-recognition`
 The engine is `src/playlab/lib/adaptive.ts` (pure; tests in `adaptive.test.ts`). The thresholds are constants at the top of that file. `ProgressSnapshot.skillMastery` is added to the existing v1 snapshot: older saves load with every skill at "no history", and a host `progressAdapter` that stores the snapshot as-is keeps it automatically.
 
 Natural next steps that fit the current contract: assign a specific activity via `initialActivity`; supply recorded audio (§8). If you need more per-student inputs (a custom word list, an allowed-activities list), add them as **new optional props** on `PlayLabProps` (`types/api.ts`); keep the surface small.
+
+### 6.2 The free trial, the teaser and the wall
+
+* **Always free:** the Letter Playground and the *Discover* tab of Sound Discovery. They are never gated, however much is played.
+* **3-lesson free trial:** an unpaid learner gets **3 finished lessons** across Word Builder, Sentence Fun, Match & Play, the Sound Discovery quiz and Story Words. A lesson is one finished round (five questions), except in Story Words, where each finished *sentence* is one. The count is read from `ProgressSnapshot.perActivity[id].lessonsCompleted` (`lib/credits.ts`); no screen keeps a counter of its own.
+* **Story Words is its own activity** (`'story'`, an `ActivityId`). It is never logged as `'word-builder'`, so its answers, stars, trial lessons and paywall are separate, and the wall resumes the exact route that was blocked (`story`, `word-builder`, `sentences`, `matching` or `phonics`).
+* **End of trial.** When the third lesson is done (or the child taps into a skill activity afterwards) the wall opens in two beats: a *"Look what's next!"* teaser of the upcoming lesson with a 9-second countdown bar (`components/TrialPreviewGate`; a grown-up can tap **Unlock now**), then the wall over the same teaser, blurred. After a finished round the child first sees their stars for a moment. The tier of the lesson does not matter: once the trial has ended every skill activity is behind the wall.
+* **Plans** (`lib/pricing.ts`): Monthly ₹399 / month, 6-Month ₹1,799 / 6 months (Most Popular, save 25%), Yearly ₹2,999 / year (Best Value, save 37%). A grown-up answers the sum, gives a mobile number (and optionally an email), and pays in Cashfree's checkout (UPI QR, GPay, PhonePe, Paytm, cards, net banking).
+* **A purchase** is remembered on the device (`edurance.playlab.entitlement.v1[:learnerId]` = `{ unlocked, unlockedAt, planId, orderId }`) and the child is taken back to the lesson they were about to start. The parent's phone and email are sent to your server once, to create the order, and are **not stored by PlayLab**.
+
+### 6.3 Cashfree payments (Vercel functions in `api/cashfree/`)
+
+| Endpoint | Does |
+| --- | --- |
+| `POST /api/cashfree/create-order` `{ planId, phone, email?, learnerId? }` | Creates the order with Cashfree PG (`/pg/orders`) for the **server's own price of the plan** and returns `{ mode: 'cashfree', env, orderId, paymentSessionId }`. With no keys it returns `{ mode: 'demo' }`. |
+| `POST /api/cashfree/verify-order` `{ orderId, learnerId? }` | Asks Cashfree (`/pg/orders/{id}`) and returns `{ verified: true, planId, orderId }` only for a **PAID** order of the right plan and amount. |
+
+Set `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY` and `CASHFREE_ENV` (`sandbox` | `production`, default `sandbox`) as **server-only** environment variables. Only Edurance (`edurance.in` and its subdomains), `*.vercel.app` and localhost may call them. The browser never decides that a payment worked: it asks `verify-order` after the checkout closes. Two things to know:
+
+* **Without keys the server answers `{ mode: 'demo' }` and the wall unlocks without taking payment.** That is for local and preview builds. A production deployment must set the keys, or it gives the subscription away.
+* **These are one-off orders.** True recurring auto-debit (UPI AutoPay, e-mandates) is Cashfree's separate *Subscriptions* product and needs its own endpoints and webhooks; the "auto-pay" wording on the plans describes the intended billing, not something these two functions set up.
+
+The plan amounts live in two places on purpose (`src/playlab/lib/pricing.ts` for what is shown, `api/cashfree/_shared.ts` for what is charged); `api/cashfree/create-order.test.ts` fails if they differ. Because the standalone dev server (`npm run dev`) has no `/api`, test the wall there with `vercel dev` or stub the endpoint.
 
 ---
 

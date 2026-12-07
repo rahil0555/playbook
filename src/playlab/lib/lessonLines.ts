@@ -18,6 +18,9 @@ export const HEAR_LINE = 'I couldn’t hear you. Try again, a little closer to t
 /** Said after every letter has been celebrated. */
 export const FINISH_LINE = 'You did it! You know the whole alphabet. Hooray!';
 
+/** Said as the end-of-trial teaser of the next lesson opens (components/TrialPreviewGate). */
+export const LOOK_WHATS_NEXT = 'Look what’s next!';
+
 /** The praise for a step: the same step always gets the same line. */
 export function praiseFor(step: number): string {
   return PRAISE_LINES[((step % PRAISE_LINES.length) + PRAISE_LINES.length) % PRAISE_LINES.length] as string;

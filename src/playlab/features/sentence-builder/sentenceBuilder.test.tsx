@@ -68,7 +68,7 @@ describe('Sentence builder', () => {
     expect(screen.getByLabelText('I like apples.')).toBeInTheDocument();
   });
 
-  it('pauses on the paywall immediately after four sentences have been built', async () => {
+  it('four sentences are not the end of a lesson: a round is five, and nothing pauses on the way', async () => {
     const { user, adapter } = renderPlayLab({ initialActivity: 'sentences' });
     const script: Record<string, string[]> = { s1: ['The', 'cat', 'is', 'sleeping'], s3: ['The', 'sun', 'is', 'bright'] };
     const order = ['s1', 's2', 's3', 's4'];
@@ -82,9 +82,11 @@ describe('Sentence builder', () => {
       }
       expect(screen.queryByRole('button', { name: /^(Next sentence|Finish)$/ })).toBeNull();
     }
-    expect(await screen.findByRole('dialog', { name: 'Free play pause' })).toBeInTheDocument();
-    expect((adapter.load() as { perActivity: { sentences: { correct: number } } }).perActivity.sentences.correct).toBe(4);
-    expect(screen.queryByText(ARRANGE)).toBeNull();
+    // the fifth sentence follows by itself; no wall, because the trial counts finished lessons, not sentences
+    expect(await screen.findByText(ARRANGE, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const saved = adapter.load() as { perActivity: { sentences: { correct: number; lessonsCompleted: number } } };
+    expect(saved.perActivity.sentences).toMatchObject({ correct: 4, lessonsCompleted: 0 });
   }, 30000);
 
   it('a sentence is judged once per completion: taking a word out is not an answer, filling the sentence again is', async () => {

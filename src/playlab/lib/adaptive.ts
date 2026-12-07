@@ -139,6 +139,7 @@ const ACTIVITY_SKILL: Record<ActivityId, SkillId> = {
   'word-builder': 'spelling',
   sentences: 'grammar',
   matching: 'spelling',
+  story: 'fluency',
 };
 
 const VARIANT_SKILL: Record<string, SkillId> = {

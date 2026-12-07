@@ -2,8 +2,22 @@ import { expect, test as base, type Page } from '@playwright/test';
 import { englishSentences } from '../src/playlab/data/en/sentences';
 import { englishWords } from '../src/playlab/data/en/words';
 
-/** Every test fails if the page logs a console error or throws. */
-export const test = base.extend<{ errors: string[] }>({
+/**
+ * Every test fails if the page logs a console error or throws.
+ *
+ * `unlocked` (default true) stands for a subscriber: the device remembers an unlock, so a spec that plays many lessons is not
+ * stopped by the 3-lesson free trial. The paywall specs are about the trial itself and opt out with `test.use({ unlocked: false })`.
+ */
+export const test = base.extend<{ errors: string[]; unlocked: boolean }>({
+  unlocked: [true, { option: true }],
+  page: async ({ page, unlocked }, use) => {
+    if (unlocked) {
+      await page.addInitScript(() =>
+        window.localStorage.setItem('edurance.playlab.entitlement.v1', JSON.stringify({ unlocked: true, unlockedAt: 1, wallSeenAt: null, planId: null, orderId: null })),
+      );
+    }
+    await use(page);
+  },
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];

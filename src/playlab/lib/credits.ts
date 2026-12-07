@@ -1,93 +1,83 @@
 import type { ActivityId, ProgressSnapshot } from '../types/learning';
 
 /**
- * The free-play credits, in ONE place.
+ * The free trial and its tiers, in ONE place.
  *
- * Free play is spent as the child plays, not when a screen is opened: each activity hands out a
- * number of units (letters, words, sentences, games) and the wall appears the moment the last one
- * is used, in the middle of the activity. The wall pauses what the child was doing, and a
- * subscription resumes it exactly where it stopped.
+ * An unpaid learner gets TRIAL_LESSONS completed lessons across the skill activities (Word Builder, Sentence Fun, Match & Play,
+ * the Sound Discovery quiz and Story Words). The Letter Playground and the Sound Discovery "Discover" tab are always free.
+ * When the third lesson is done the trial has ended: the wall appears (see components/TrialPreviewGate), and every skill
+ * activity stays behind it until a grown-up subscribes.
  *
- * The decision is *data*: a host can change any number, or the word that unit is called, without
- * touching a component. Usage comes from the EXISTING progress snapshot (services/progressService),
- * so no screen keeps a counter of its own and nothing can drift out of step with what was played.
+ * The decision is *data* and a pure function of the saved progress (services/progressService): no screen keeps a counter of its
+ * own, so nothing can drift out of step with what was played. A host can change any of it through the `paywall` prop.
  */
-export type CreditUnit = 'letters-explored' | 'letters-answered' | 'words-built' | 'sentences-built' | 'rounds-started';
 
-/** One activity's free allowance. */
-export interface CreditRule {
-  /** how many units of `spentOn` are free */
-  free: number;
-  /** the saved progress counter that the allowance is spent on */
-  spentOn: CreditUnit;
-  /** the word for ONE unit, so the wall's own copy is right ("12 letters", "4 words") */
-  noun: string;
+/** How many lessons an unpaid learner may finish before the trial ends. */
+export const TRIAL_LESSONS = 3;
+
+export interface TrialPolicy {
+  /** completed lessons an unpaid learner gets */
+  freeLessons: number;
+  /** activities that are never gated, whatever has been played */
+  alwaysFree: readonly ActivityId[];
+  /** activities whose finished lessons use up the trial, and that sit behind the wall once it has ended */
+  trialActivities: readonly ActivityId[];
+  /**
+   * Trial activities whose SCREEN still opens after the trial (Sound Discovery: the Discover tab is free, only its quiz is a
+   * lesson). Their lessons are gated where they start, not where the screen opens.
+   */
+  openScreens: readonly ActivityId[];
 }
 
-export type CreditsPolicy = Partial<Record<ActivityId, CreditRule>>;
+/** A host override: any part of the policy it leaves out keeps the default. */
+export type CreditsPolicy = Partial<TrialPolicy>;
 
-/** An activity that gives no free play (used by tests and by a host that gates everything). */
-export const NO_CREDITS: CreditRule = { free: 0, spentOn: 'rounds-started', noun: 'round' };
-
-/**
- * The demo allowance, from the product owner's own numbers:
- *  - Letter Playground: 12 letters
- *  - Sound Discovery: 12 letters (each answered sound question is one letter gone through)
- *  - Word Builder: 16 words (4 rounds of 4 words)
- *  - Sentence Fun: 4 sentences
- *  - Match & Play: 2 games
- * Home, My Stars and the story page are never gated: the wall always has somewhere to go back to.
- */
-export const DEFAULT_CREDITS_POLICY: CreditsPolicy = {
-  alphabet: { free: 12, spentOn: 'letters-explored', noun: 'letter' },
-  phonics: { free: 12, spentOn: 'letters-answered', noun: 'sound' },
-  'word-builder': { free: 16, spentOn: 'words-built', noun: 'word' },
-  sentences: { free: 4, spentOn: 'sentences-built', noun: 'sentence' },
-  matching: { free: 2, spentOn: 'rounds-started', noun: 'game' },
+export const DEFAULT_CREDITS_POLICY: TrialPolicy = {
+  freeLessons: TRIAL_LESSONS,
+  alwaysFree: ['alphabet'],
+  trialActivities: ['word-builder', 'sentences', 'matching', 'phonics', 'story'],
+  openScreens: ['phonics'],
 };
 
-/** How many units of `unit` the child has used, read from the saved progress. Missing state is no usage. */
-export function usedUnits(unit: CreditUnit, state: ProgressSnapshot | null | undefined): number {
-  if (!state) return 0;
-  const at = (id: ActivityId) => Math.max(0, state.perActivity?.[id]?.started ?? 0);
-  switch (unit) {
-    case 'letters-explored':
-      return Array.isArray(state.exploredLetters) ? state.exploredLetters.length : 0;
-    // Sound Discovery walks a letter at a time: a question heard and answered is a letter gone through
-    case 'letters-answered':
-      return Math.max(0, state.perActivity?.phonics?.answered ?? 0);
-    // a word is built when it is spelled right
-    case 'words-built':
-      return Math.max(0, state.perActivity?.['word-builder']?.correct ?? 0);
-    case 'sentences-built':
-      return Math.max(0, state.perActivity?.sentences?.correct ?? 0);
-    // a matching game is an attempt, counted when it starts (a replay is a new attempt)
-    case 'rounds-started':
-      return Math.max(0, state.perActivity?.matching?.completed ?? at('matching'));
-  }
+/** The policy a host override resolves to. */
+export function resolvePolicy(override?: CreditsPolicy): TrialPolicy {
+  return { ...DEFAULT_CREDITS_POLICY, ...override };
+}
+
+/** Lessons finished across the trial activities, read from the saved progress. Missing state is no lessons. */
+export function trialLessonsCompleted(state: ProgressSnapshot | null | undefined, policy: CreditsPolicy = DEFAULT_CREDITS_POLICY): number {
+  if (!state?.perActivity) return 0;
+  const { trialActivities } = resolvePolicy(policy);
+  return trialActivities.reduce((sum, id) => sum + Math.max(0, state.perActivity[id]?.lessonsCompleted ?? 0), 0);
+}
+
+/** Has the trial run out? (Ignores whether the learner has subscribed: see `evaluateCredits`.) */
+export function isTrialEnded(state: ProgressSnapshot | null | undefined, policy: CreditsPolicy = DEFAULT_CREDITS_POLICY): boolean {
+  return trialLessonsCompleted(state, policy) >= Math.max(0, resolvePolicy(policy).freeLessons);
 }
 
 export interface CreditDecision {
-  /** true = the child may carry on with this activity */
+  /** true = the screen may open */
   allowed: boolean;
-  /** free units used so far, never more than the allowance */
+  /** true = a lesson may start in this activity (differs from `allowed` only where the screen is free but its lessons are not) */
+  lessonAllowed: boolean;
+  /** trial lessons used so far, never more than the allowance */
   used: number;
   /** the allowance this decision was made with */
   free: number;
-  /** how many units are left (0 when the wall is due) */
+  /** how many trial lessons are left (0 once the trial has ended) */
   remaining: number;
   /** the word for one unit */
   noun: string;
-}
-
-/** The rule for an activity, or the no-free-play rule that gates everything a host left out. */
-export function ruleFor(activityId: ActivityId, policy: CreditsPolicy = DEFAULT_CREDITS_POLICY): CreditRule {
-  return policy[activityId] ?? NO_CREDITS;
+  /** the trial has ended (always false for a subscriber) */
+  ended: boolean;
+  /** this activity is never gated */
+  alwaysFree: boolean;
 }
 
 /**
- * Pure decision: may the child play on in this activity? `unlocked` (a subscription) wins outright.
- * No timers, no storage, no side effects: the same inputs always give the same answer.
+ * Pure decision: may the child open this activity, and may a lesson start in it?
+ * `unlocked` (a subscription) wins outright. No timers, no storage, no side effects.
  */
 export function evaluateCredits(
   activityId: ActivityId,
@@ -95,27 +85,27 @@ export function evaluateCredits(
   policy: CreditsPolicy = DEFAULT_CREDITS_POLICY,
   unlocked = false,
 ): CreditDecision {
-  const rule = ruleFor(activityId, policy);
-  const free = Math.max(0, rule.free);
-  if (unlocked) return { allowed: true, used: 0, free, remaining: free, noun: rule.noun };
-  const usedRaw = usedUnits(rule.spentOn, state);
-  const used = Math.min(usedRaw, free);
-  const remaining = Math.max(0, free - usedRaw);
-  return { allowed: remaining > 0, used, free, remaining, noun: rule.noun };
+  const p = resolvePolicy(policy);
+  const free = Math.max(0, p.freeLessons);
+  const usedRaw = trialLessonsCompleted(state, p);
+  const alwaysFree = p.alwaysFree.includes(activityId) || !p.trialActivities.includes(activityId);
+  const ended = !unlocked && usedRaw >= free;
+  const base = { used: Math.min(usedRaw, free), free, remaining: unlocked ? free : Math.max(0, free - usedRaw), noun: 'lesson', ended, alwaysFree };
+  if (unlocked || alwaysFree) return { ...base, allowed: true, lessonAllowed: true };
+  return { ...base, allowed: !ended || p.openScreens.includes(activityId), lessonAllowed: !ended };
 }
 
-/** Convenience for the UI: is this activity's free play used up right now? */
+/** Convenience for the UI: may no lesson start in this activity right now? */
 export function isExhausted(activityId: ActivityId, state: ProgressSnapshot | null | undefined, policy: CreditsPolicy = DEFAULT_CREDITS_POLICY): boolean {
-  return !evaluateCredits(activityId, state, policy).allowed;
+  return !evaluateCredits(activityId, state, policy).lessonAllowed;
 }
 
-/** True when every activity's free play is used up: the whole app is behind the wall. */
+/** True when the trial is over: every skill activity is behind the wall. */
 export function allExhausted(state: ProgressSnapshot | null | undefined, policy: CreditsPolicy = DEFAULT_CREDITS_POLICY): boolean {
-  const ids = Object.keys(policy) as ActivityId[];
-  return ids.length > 0 && ids.every((id) => isExhausted(id, state, policy));
+  return isTrialEnded(state, policy);
 }
 
-/** How a unit is said in a sentence: "1 letter" / "3 letters". */
+/** How a unit is said in a sentence: "1 lesson" / "3 lessons". */
 export function unitsLabel(count: number, noun: string): string {
   return `${count} ${noun}${count === 1 ? '' : 's'}`;
 }

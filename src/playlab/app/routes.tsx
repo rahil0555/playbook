@@ -31,11 +31,11 @@ export function LoadingScreen() {
 
 /** Renders the current view. Activities are keyed by language + level so changing either starts a fresh round. */
 export function ViewRouter() {
-  const { view, content, level } = usePlayLab();
+  const { view, content, level, resumeNonce } = usePlayLab();
   const Screen = screens[view] ?? screens.home;
   return (
     <Suspense fallback={<LoadingScreen />}>
-      <Screen key={`${view}:${content.language}:${level}`} />
+      <Screen key={`${view}:${content.language}:${level}:${resumeNonce}`} />
     </Suspense>
   );
 }
