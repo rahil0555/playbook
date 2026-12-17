@@ -1,0 +1,240 @@
+{
+  "version": 2,
+  "id": "56a205b4-b0a7-4b31-900f-2cf8d6e0140a",
+  "action": "Browser flow",
+  "revision": {
+    "scope": ".",
+    "digest": "37fd5af6c1999a11b2a67c4f5d7f79f0a24e671122ff7d80ecb94e8a540516fd",
+    "complete": true,
+    "files": 710,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:4173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:4173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:4173/#/home",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "assertion",
+        "ok": false,
+        "detail": "No user outcome assertion supplied. Add a visible, value, focus or navigation assertion. An HTTP response alone is not user-flow proof."
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 173,
+      "mostWords": {
+        "screen": 2,
+        "words": 75
+      },
+      "pictures": 21
+    },
+    "lowContrastText": {
+      "checked": 47,
+      "failing": 11,
+      "worst": [
+        {
+          "element": "p.pl-wood.inline-block",
+          "text": "Welcome to PlayLab",
+          "ratio": 1.02,
+          "needed": 4.5,
+          "size": 18,
+          "color": "#ffffff",
+          "background": "#fffdf5"
+        },
+        {
+          "element": "h2#pl-progress-title.pl-wood.mb-3",
+          "text": "Your progress",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-stickers-title.pl-wood.mb-3",
+          "text": "My stickers",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-activities-title.pl-wood.mb-4",
+          "text": "Pick an activity",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-story-title.pl-wood.mb-4",
+          "text": "Read the story",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "span",
+          "text": "Home",
+          "ratio": 3.2,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#559c90"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Build words",
+          "ratio": 3.21,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#16a286"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Make sentences",
+          "ratio": 3.25,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#d9741c"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#43615b",
+          "weight": 295
+        },
+        {
+          "value": "#12312c",
+          "weight": 277
+        },
+        {
+          "value": "#ffffff",
+          "weight": 162
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        },
+        {
+          "value": "#0b5c4e",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 2538
+        },
+        {
+          "value": "#ffffff",
+          "weight": 383
+        },
+        {
+          "value": "#6f45ac",
+          "weight": 14
+        },
+        {
+          "value": "#f5b82e",
+          "weight": 12
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        },
+        {
+          "value": "#0c7260",
+          "weight": 5
+        },
+        {
+          "value": "#fff8e6",
+          "weight": 1
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 434
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": []
+  }
+}

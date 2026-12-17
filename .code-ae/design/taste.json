@@ -1,0 +1,130 @@
+{
+  "rules": {
+    "token-for:#e8573f": {
+      "key": "token-for:#e8573f",
+      "statement": "Use `var(colors.500)` for `#e8573f` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#2f8fd8": {
+      "key": "token-for:#2f8fd8",
+      "statement": "Use `var(colors.500)` for `#2f8fd8` instead of a hardcoded literal.",
+      "observations": 2,
+      "confidence": 0.6666666666666667
+    },
+    "token-for:#8a5cc7": {
+      "key": "token-for:#8a5cc7",
+      "statement": "Use `var(colors.500)` for `#8a5cc7` instead of a hardcoded literal.",
+      "observations": 2,
+      "confidence": 0.6666666666666667
+    },
+    "token-for:#0f172a": {
+      "key": "token-for:#0f172a",
+      "statement": "Use `var(colors.DEFAULT)` for `#0f172a` instead of a hardcoded literal.",
+      "observations": 6,
+      "confidence": 0.8571428571428572
+    },
+    "token-for:#fff": {
+      "key": "token-for:#fff",
+      "statement": "Use `var(colors.cream)` for `#fff` instead of a hardcoded literal.",
+      "observations": 3,
+      "confidence": 0.75
+    },
+    "token-for:#ffffff": {
+      "key": "token-for:#ffffff",
+      "statement": "Use `var(colors.cream)` for `#ffffff` instead of a hardcoded literal.",
+      "observations": 16,
+      "confidence": 0.9411764705882353
+    },
+    "token-for:#ede9fe": {
+      "key": "token-for:#ede9fe",
+      "statement": "Use `var(colors.100)` for `#ede9fe` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#c4b5fd": {
+      "key": "token-for:#c4b5fd",
+      "statement": "Use `var(colors.300)` for `#c4b5fd` instead of a hardcoded literal.",
+      "observations": 3,
+      "confidence": 0.75
+    },
+    "token-for:#6d28d9": {
+      "key": "token-for:#6d28d9",
+      "statement": "Use `var(colors.700)` for `#6d28d9` instead of a hardcoded literal.",
+      "observations": 2,
+      "confidence": 0.6666666666666667
+    },
+    "token-for:#8b5cf6": {
+      "key": "token-for:#8b5cf6",
+      "statement": "Use `var(colors.500)` for `#8b5cf6` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#fde047": {
+      "key": "token-for:#fde047",
+      "statement": "Use `var(colors.300)` for `#fde047` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#FFE4E6": {
+      "key": "token-for:#FFE4E6",
+      "statement": "Use `var(--pl-coral-100)` for `#FFE4E6` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#FDA4AF": {
+      "key": "token-for:#FDA4AF",
+      "statement": "Use `var(colors.300)` for `#FDA4AF` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#DBEAFE": {
+      "key": "token-for:#DBEAFE",
+      "statement": "Use `var(colors.100)` for `#DBEAFE` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#93C5FD": {
+      "key": "token-for:#93C5FD",
+      "statement": "Use `var(--pl-sky-300)` for `#93C5FD` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#6EE7B7": {
+      "key": "token-for:#6EE7B7",
+      "statement": "Use `var(--pl-mint-300)` for `#6EE7B7` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#FEF3C7": {
+      "key": "token-for:#FEF3C7",
+      "statement": "Use `var(--pl-sun-100)` for `#FEF3C7` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#FDE047": {
+      "key": "token-for:#FDE047",
+      "statement": "Use `var(--pl-sun-300)` for `#FDE047` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#EDE9FE": {
+      "key": "token-for:#EDE9FE",
+      "statement": "Use `var(--pl-plum-100)` for `#EDE9FE` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#C4B5FD": {
+      "key": "token-for:#C4B5FD",
+      "statement": "Use `var(--pl-plum-300)` for `#C4B5FD` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    },
+    "token-for:#cbd5e1": {
+      "key": "token-for:#cbd5e1",
+      "statement": "Use `var(--pl-slate-300)` for `#cbd5e1` instead of a hardcoded literal.",
+      "observations": 1,
+      "confidence": 0.5
+    }
+  }
+}

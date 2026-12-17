@@ -1,0 +1,363 @@
+{
+  "version": 2,
+  "id": "ed8d2845-9e4b-4323-9ff6-6cf41c2126d0",
+  "action": "Grape fix in rendered pixels across widths",
+  "revision": {
+    "scope": "src/playlab/lib/contrast.test.ts",
+    "digest": "8611c3b62f1a99950e0190e4ac06de40b9f53bf412162b4f2211844e2525c441",
+    "complete": true,
+    "files": 1,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5223/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5223",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5223/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 36 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "detail": "44 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNotRendered",
+        "ok": false,
+        "detail": "not run, invalid arguments: steps[6]: Invalid value for this field; use the documented action arguments.",
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 38 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "detail": "47 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5223/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5223",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 173,
+      "mostWords": {
+        "screen": 2,
+        "words": 75
+      },
+      "pictures": 22
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 420
+        },
+        {
+          "value": "#334155",
+          "weight": 295
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        },
+        {
+          "value": "#ffffff",
+          "weight": 19
+        },
+        {
+          "value": "#065f46",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 2514
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1782
+        },
+        {
+          "value": "#9461f7",
+          "weight": 34
+        },
+        {
+          "value": "#facc15",
+          "weight": 23
+        },
+        {
+          "value": "#2563eb",
+          "weight": 20
+        },
+        {
+          "value": "#10b981",
+          "weight": 19
+        },
+        {
+          "value": "#ff3b5c",
+          "weight": 17
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 434
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_5.expectReadableText",
+        "passed": true,
+        "proves": [
+          "1"
+        ]
+      },
+      {
+        "name": "step_6.expectNoHorizontalOverflow",
+        "passed": true,
+        "proves": [
+          "4"
+        ]
+      },
+      {
+        "name": "step_7.expectNotRendered",
+        "passed": false
+      },
+      {
+        "name": "step_8.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_9.expectReadableText",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_12.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_13.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

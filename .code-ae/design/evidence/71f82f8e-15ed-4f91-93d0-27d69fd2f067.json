@@ -1,0 +1,324 @@
+{
+  "version": 2,
+  "id": "71f82f8e-15ed-4f91-93d0-27d69fd2f067",
+  "action": "Validate Toybox & Candy palette renders on home at phone and desktop widths",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "8f212ee0b6bf747e226fd671a0471ecca560845c102ec23e2b8faf08298171fa",
+    "complete": true,
+    "files": 184,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:5199/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5199",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5199/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 28 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Pick an activity"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 38 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Rendered viewport",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "path": ".code-ae/design/captures/1292e926-acea-49de-86d0-fcc7b81a5dad/1.jpg"
+      },
+      {
+        "label": "Rendered viewport",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 900
+        },
+        "path": ".code-ae/design/captures/1292e926-acea-49de-86d0-fcc7b81a5dad/2.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x900",
+      "screens": 3,
+      "words": 173,
+      "mostWords": {
+        "screen": 2,
+        "words": 91
+      },
+      "pictures": 22
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 349
+        },
+        {
+          "value": "#334155",
+          "weight": 295
+        },
+        {
+          "value": "#ffffff",
+          "weight": 90
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        },
+        {
+          "value": "#065f46",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 2489
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1780
+        },
+        {
+          "value": "#6d28d9",
+          "weight": 22
+        },
+        {
+          "value": "#facc15",
+          "weight": 12
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        },
+        {
+          "value": "#be123c",
+          "weight": 9
+        },
+        {
+          "value": "#1d4ed8",
+          "weight": 9
+        },
+        {
+          "value": "#854d0e",
+          "weight": 9
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 434
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_4.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_6.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_10.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

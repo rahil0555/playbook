@@ -10,7 +10,7 @@ import { ACTIVITIES } from '../../data/activities';
 import { BADGES } from '../../data/badges';
 import { STICKERS, STICKER_SLOTS, stickerSummary } from '../../data/stickers';
 import { useSpeech } from '../../hooks/useAudio';
-import { ACCENTS, TOY_COLORS, toyStyle } from '../../lib/accents';
+import { ACCENTS, TOY_COLORS, toyInk, toyStyle } from '../../lib/accents';
 import { evaluateCredits } from '../../lib/credits';
 import { animationFor } from '../../motion/variants';
 import { visitLine } from './visitLine';
@@ -75,7 +75,7 @@ export default function HomeScreen() {
                       }}
                       glyph={l.lower}
                       label={`Letter ${l.upper}. Tap to hear its name`}
-                      color={i % TOY_COLORS.length === 4 ? '#0F172A' : '#FFFFFF'}
+                      color={toyInk(TOY_COLORS[i % TOY_COLORS.length]!)}
                       animation={animationFor(i + 2)}
                       className="h-full w-full text-5xl active:translate-y-[2px] sm:text-6xl"
                       onTap={() => {

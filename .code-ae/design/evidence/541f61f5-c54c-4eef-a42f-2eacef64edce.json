@@ -1,0 +1,262 @@
+{
+  "version": 2,
+  "id": "541f61f5-c54c-4eef-a42f-2eacef64edce",
+  "action": "PlayLab: the low-contrast Clear label is a disabled control (WCAG 1.4.3-exempt), and every enabled element meets AA",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "5bc14b6ac03b1948864b9c2e7e9c81364701478732c7bec0ec438f66081624db",
+    "complete": true,
+    "files": 207,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5173/#/sentences",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "steps": [
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 32 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectDisabled",
+        "ok": false,
+        "expectation": {
+          "selector": "button:has-text(\"Clear\")"
+        },
+        "detail": "Timeout 60000ms exceeded. | selector is invalid: Failed to execute 'querySelectorAll' on 'Document': 'button:has-text(\"Clear\")' is not a valid selector.",
+        "facts": {
+          "selectorInvalid": "Failed to execute 'querySelectorAll' on 'Document': 'button:has-text(\"Clear\")' is not a valid selector.",
+          "selectorMatches": 0,
+          "selectorShown": 0
+        },
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "390x720",
+      "screens": 2,
+      "words": 60,
+      "mostWords": {
+        "screen": 1,
+        "words": 38
+      },
+      "pictures": 5,
+      "gradients": [
+        {
+          "element": "div.pointer-events-none.absolute",
+          "fill": "background",
+          "colors": [
+            "#0284c7",
+            "#38bdf8",
+            "#fef08a"
+          ],
+          "hueSpan": 148,
+          "screenShare": 1.66
+        }
+      ],
+      "wrappedNavigation": [
+        {
+          "element": "header.relative.z-40",
+          "rows": 2,
+          "items": 3
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 243
+        },
+        {
+          "value": "#334155",
+          "weight": 15
+        },
+        {
+          "value": "#854d0e",
+          "weight": 4
+        },
+        {
+          "value": "#ffffff",
+          "weight": 4
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#ffffff",
+          "weight": 484
+        },
+        {
+          "value": "#e0f5ff",
+          "weight": 467
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#facc15",
+          "weight": 11
+        },
+        {
+          "value": "#0b6a58",
+          "weight": 6
+        },
+        {
+          "value": "#ff3b5c",
+          "weight": 6
+        },
+        {
+          "value": "#10b981",
+          "weight": 6
+        },
+        {
+          "value": "#2563eb",
+          "weight": 6
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 137
+        },
+        {
+          "value": "Andika",
+          "weight": 129
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_5.expectDisabled",
+        "passed": false
+      },
+      {
+        "name": "step_6.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_7.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

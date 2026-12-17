@@ -59,16 +59,24 @@
   --pl-glow: #fef08a;
   --pl-sun-300: #fde047;
   --pl-sun-500: #facc15;
+  /* the lip under Superstar Gold (TOY_LIPS in lib/accents.ts), one step darker than its face */
+  --pl-sun-600: #ca8a04;
   --pl-sun-700: #854d0e;
   --pl-sky-50: #e0f5ff;
-  --pl-sky-100: #eff6ff;
+  /* #dbeafe, matching tailwind.config.ts `sky.100`. These two declared the same name with different
+     blues, so `bg-sky-100` and `var(--pl-sky-100)` painted differently; this also restores the
+     intended two-step pair with ACCENTS.sky.softer (#EFF6FF), which the duplicate had made identical. */
+  --pl-sky-100: #dbeafe;
   --pl-sky-200: #bae6fd;
   --pl-sky-300: #93c5fd;
   --pl-sky-500: #3b82f6;
+  /* the cobalt toy FACE (ACCENTS.sky.hex); sky-500 is the soft scenery blue, one step lighter */
+  --pl-sky-600: #2563eb;
   --pl-sky-700: #1d4ed8;
   --pl-plum-100: #ede9fe;
   --pl-plum-300: #c4b5fd;
-  --pl-plum-500: #8b5cf6;
+  /* lightened from the spec's #8b5cf6, which caps at 4.23:1 and so cannot carry any AA-legible label */
+  --pl-plum-500: #9461f7;
   --pl-plum-700: #6d28d9;
   /* Lime Burst: the "correct / Play" family. No Tailwind utility needs these, but the
    * storybook close button paints them directly, so they live here with the rest. */
@@ -92,6 +100,16 @@
   --pl-mint-100: #ecfdf5;
   --pl-mint-200: #a7f3d0;
   --pl-mint-300: #6ee7b7;
+  /* Fallbacks for the three per-element toyface channels that lib/accents.ts `toyStyle` sets
+   * inline (its only writer; every reader is a var() below). They are declared here so that a
+   * `.pl-gem` / `.pl-tile` element that misses its inline style still paints a real face instead
+   * of resolving `var(--pl-gem-face)` to nothing and dropping its background entirely. */
+  --pl-gem-face: var(--pl-sky-600);
+  --pl-gem-lip: var(--pl-sky-700);
+  --pl-gem-ink: var(--pl-cream);
+  /* the same fallback pair for the word-builder grid (features/word-builder/magic/tilesPerRow) */
+  --pl-slot-count: 4;
+  --pl-tiles-per-row: 4;
 
   position: relative;
   isolation: isolate;
@@ -416,8 +434,10 @@
   border: 0 solid var(--pl-tang-700);
   border-bottom-width: 4px;
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), inset 0 -2px 0 rgba(0, 0, 0, 0.08), 0 4px 0 var(--pl-tang-700), 0 14px 22px -12px rgba(120, 45, 0, 0.5);
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(124, 45, 18, 0.8);
+  /* Navy ink, not white: the pill's lightest stop is #FF9E00, where white measures 2.07:1 and
+   * fails AA (needs 3:1 even for large text). Navy on #FF9E00 is 9.93:1, so the label stays
+   * readable across the whole gradient. */
+  color: var(--pl-ink);
 }
 /* crisp cloud-white panel sitting on the scenery */
 .pl-root.pl-root .pl-paper {
@@ -446,17 +466,16 @@
 }
 /* Candy button/tile: set its face, lip and ink with toyStyle. */
 .pl-root.pl-root .pl-gem {
-  background: var(--gem);
-  border: 0 solid var(--toy-lip, color-mix(in srgb, var(--gem) 74%, black));
+  background: var(--pl-gem-face);
+  border: 0 solid var(--pl-gem-lip, color-mix(in srgb, var(--pl-gem-face) 74%, black));
   border-bottom-width: 4px;
   box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.28), 0 14px 16px -8px rgba(15, 23, 42, 0.45);
-  color: var(--toy-ink, var(--pl-cream));
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+  color: var(--pl-gem-ink, var(--pl-cream));
 }
 .pl-root.pl-root .pl-gem-soft {
-  background: linear-gradient(180deg, var(--pl-cream) 0%, color-mix(in srgb, var(--gem) 16%, white) 100%);
-  border: 3px solid color-mix(in srgb, var(--gem) 58%, white);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.95), 0 4px 0 color-mix(in srgb, var(--gem) 46%, white), 0 12px 14px -8px rgba(15, 23, 42, 0.35);
+  background: linear-gradient(180deg, var(--pl-cream) 0%, color-mix(in srgb, var(--pl-gem-face) 16%, white) 100%);
+  border: 3px solid color-mix(in srgb, var(--pl-gem-face) 58%, white);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.95), 0 4px 0 color-mix(in srgb, var(--pl-gem-face) 46%, white), 0 12px 14px -8px rgba(15, 23, 42, 0.35);
 }
 /* gloss on buttons: kept for the candy tiles that still want a sheen on top of an
  * opaque face. Never put it over text — the sheen lifts the background under the
@@ -473,8 +492,8 @@
   aspect-ratio: 1 / 1;
   container-type: inline-size;
   border-radius: 26%;
-  background: var(--gem);
-  border: 0 solid var(--toy-lip);
+  background: var(--pl-gem-face);
+  border: 0 solid var(--pl-gem-lip);
   border-bottom-width: 4px;
   box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.32),
     0 14px 18px -10px rgba(15, 23, 42, 0.55);
@@ -501,7 +520,7 @@
 .pl-root.pl-root .pl-tile__letter {
   position: relative;
   line-height: 1;
-  color: var(--toy-ink);
+  color: var(--pl-gem-ink);
   font-size: 54cqw;
   text-shadow: 0 3px 0 rgba(0, 0, 0, 0.24);
 }
@@ -521,12 +540,12 @@
   justify-items: center;
   justify-content: center;
   align-items: center;
-  grid-template-columns: repeat(var(--n, 4), minmax(0, 4.4rem));
+  grid-template-columns: repeat(var(--pl-slot-count, 4), minmax(0, 4.4rem));
   gap: 0.625rem;
 }
 @media (min-width: 640px) {
   .pl-root.pl-root .pl-slot-row {
-    grid-template-columns: repeat(var(--n, 4), minmax(0, 5.4rem));
+    grid-template-columns: repeat(var(--pl-slot-count, 4), minmax(0, 5.4rem));
     gap: 0.875rem;
   }
 }
@@ -534,7 +553,7 @@
    outlines take a single line instead of two (the squares stay above 44 px) */
 @media (max-width: 359px) {
   .pl-root.pl-root .pl-slot-row {
-    grid-template-columns: repeat(var(--n, 4), minmax(0, 4.4rem));
+    grid-template-columns: repeat(var(--pl-slot-count, 4), minmax(0, 4.4rem));
     gap: 0.25rem;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
@@ -589,7 +608,7 @@
   /* the padding holds each row to --per-row tiles (see tilesPerRow), so the rows come out even; the 3px border is taken off the
      padding. From 640 px every tile shares one row, so the padding goes back to a plain gap from the edge. */
   --tile: 3.5rem;
-  padding-inline: max(0.75rem, calc(50% - (var(--per-row, 4) * var(--tile) + (var(--per-row, 4) - 1) * 0.5rem) / 2 - 3px));
+  padding-inline: max(0.75rem, calc(50% - (var(--pl-tiles-per-row, 4) * var(--tile) + (var(--pl-tiles-per-row, 4) - 1) * 0.5rem) / 2 - 3px));
 }
 @media (min-width: 360px) {
   .pl-root.pl-root .pl-story-tray {

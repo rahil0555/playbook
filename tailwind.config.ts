@@ -28,11 +28,14 @@ export default {
         // Cherry Pop
         coral: { 100: '#FFE4E6', 300: '#FDA4AF', 500: '#FF3B5C', 700: '#BE123C' },
         // Superstar Gold
-        sun: { 100: '#FEF3C7', 300: '#FDE047', 500: '#FACC15', 700: '#854D0E' },
+        sun: { 100: '#FEF3C7', 300: '#FDE047', 500: '#FACC15', 600: '#CA8A04', 700: '#854D0E' },
         // Cobalt Splash
-        sky: { 100: '#DBEAFE', 300: '#93C5FD', 500: '#3B82F6', 700: '#1D4ED8' },
+        sky: { 100: '#DBEAFE', 300: '#93C5FD', 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8' },
         // Grape Fizz
-        plum: { 100: '#EDE9FE', 300: '#C4B5FD', 500: '#8B5CF6', 700: '#6D28D9' },
+        plum: { 100: '#EDE9FE', 300: '#C4B5FD', 500: '#9461F7', 700: '#6D28D9' },
+        // Lime Burst. `lime` is a Tailwind default, so it MUST be overridden here: without this,
+        // `bg-lime-600` would paint Tailwind's own yellow-green (#65A30D), not our #10B981.
+        lime: { 500: '#22C55E', 600: '#10B981', 700: '#047857' },
       },
       fontFamily: {
         // Andika is designed for early literacy: single-storey a/g, clear I/l.

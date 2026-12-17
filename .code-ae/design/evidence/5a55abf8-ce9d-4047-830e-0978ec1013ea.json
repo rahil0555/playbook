@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "id": "5a55abf8-ce9d-4047-830e-0978ec1013ea",
+  "action": "Verify real gameplay reaches the usage wall, demo unlock resumes activity, and paywall messaging is visible",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "82521324f01440ad429dacfd559a7f08b6bf5bf9ffd85ec5a39810b7535222ba",
+    "complete": true,
+    "files": 186,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:4173",
+    "boundary": {
+      "kind": "external",
+      "origin": "null",
+      "path": "blank"
+    },
+    "finalUrl": "about:blank",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": false,
+        "detail": "initial goto http://localhost:4173: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4173/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:4173/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      }
+    ],
+    "stepsNotRun": 13,
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 1,
+      "words": 22,
+      "mostWords": {
+        "screen": 1,
+        "words": 22
+      },
+      "pictures": 0
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#5f6368",
+          "weight": 94
+        },
+        {
+          "value": "#1a73e8",
+          "weight": 35
+        },
+        {
+          "value": "#202124",
+          "weight": 26
+        },
+        {
+          "value": "#ffffff",
+          "weight": 6
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#ffffff",
+          "weight": 525
+        },
+        {
+          "value": "#1a73e8",
+          "weight": 2
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Segoe UI",
+          "weight": 148
+        },
+        {
+          "value": "Arial",
+          "weight": 13
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. 13 later steps did not run because an action or wait before them failed. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": []
+  }
+}

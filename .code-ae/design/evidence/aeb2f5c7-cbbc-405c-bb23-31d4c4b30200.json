@@ -1,0 +1,364 @@
+{
+  "version": 2,
+  "id": "aeb2f5c7-cbbc-405c-bb23-31d4c4b30200",
+  "action": "Fresh child on the real built app: home renders, a premium activity opens with no wall, a free activity opens with no wall on the same session",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "eb6b83182bdf49b0fb3d42aee8f214dbfa71d1fb008b65a1e1111c5ef93d3cd0",
+    "complete": true,
+    "files": 187,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:4173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:4173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:4173/#/alphabet",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "#pl-main h1",
+          "text": "Hello"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectHidden",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "#pl-main h1",
+          "text": "Sound Discovery"
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectHidden",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "#pl-main h1",
+          "text": "Hello"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "#pl-main h1",
+          "text": "Letter Playground"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectHidden",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 115,
+      "mostWords": {
+        "screen": 1,
+        "words": 110
+      },
+      "pictures": 5
+    },
+    "lowContrastText": {
+      "checked": 17,
+      "failing": 2,
+      "worst": [
+        {
+          "element": "h1.font-display.font-bold",
+          "text": "Letter Playground",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 35,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Speak",
+          "ratio": 3.04,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#d9796b"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#12312c",
+          "weight": 222
+        },
+        {
+          "value": "#43615b",
+          "weight": 35
+        },
+        {
+          "value": "#ffffff",
+          "weight": 22
+        },
+        {
+          "value": "#c9402b",
+          "weight": 21
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 7
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 1266
+        },
+        {
+          "value": "#ffffff",
+          "weight": 167
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#c9402b",
+          "weight": 9
+        },
+        {
+          "value": "#000000",
+          "weight": 5
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 196
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 118
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectHidden",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_6.expectHidden",
+        "passed": true
+      },
+      {
+        "name": "step_8.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_10.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_11.expectHidden",
+        "passed": true
+      },
+      {
+        "name": "step_12.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -35,6 +35,13 @@ const SOUNDS: Record<PhonemeId, Pick<Phoneme, 'id' | 'symbol' | 'example'>> = {
   'o-long': { id: 'o-long', symbol: '/oʊ/', example: 'mango' },
   'oo-long': { id: 'oo-long', symbol: '/uː/', example: 'moon' },
   schwa: { id: 'schwa', symbol: '/ə/', example: 'zebra' },
+  /* ---- added by the pilot curriculum (L1-U02 / L2-U15 / L3-U34). Banked sounds: no recording has been made. ---- */
+  v: { id: 'v', symbol: '/v/', example: 'van' },
+  ch: { id: 'ch', symbol: '/tʃ/', example: 'chair' },
+  air: { id: 'air', symbol: '/eə/', example: 'chair' },
+  ow: { id: 'ow', symbol: '/aʊ/', example: 'towel' },
+  'u-long': { id: 'u-long', symbol: '/juː/', example: 'cube' },
+  zh: { id: 'zh', symbol: '/ʒ/', example: 'decision' },
 };
 
 /**
@@ -48,6 +55,9 @@ const TIERS: Record<PhonemeId, [level: DifficultyLevel, difficulty: DifficultyRu
   l: ['explorer', 1], r: ['explorer', 2], w: ['explorer', 1], z: ['explorer', 2], sh: ['explorer', 2],
   'oo-short': ['explorer', 2], 'i-long': ['explorer', 3], 'oo-long': ['explorer', 3], schwa: ['explorer', 3],
   ng: ['adventurer', 2], 'a-long': ['adventurer', 3], 'o-long': ['adventurer', 3],
+  /* pilot additions: v and ch are met in Explorer words, air/ow/u-long/zh in Adventurer words */
+  v: ['explorer', 1], ch: ['explorer', 2], ow: ['explorer', 3],
+  'u-long': ['adventurer', 2], air: ['adventurer', 3], zh: ['adventurer', 3],
 };
 
 export const PHONEMES = Object.fromEntries(

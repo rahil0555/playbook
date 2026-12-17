@@ -1,0 +1,913 @@
+{
+  "version": 2,
+  "id": "fe6e178d-f5fa-4f2f-808b-f7c5d0104119",
+  "action": "PlayLab usage paywall: genuine play exhausts 12 letters, wall blocks, wrong answer keeps it closed",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "88970e8fb46d2fd73ec1159a0fa028281d52ee7a11a503ac6f3915cb2c763436",
+    "complete": true,
+    "files": 186,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:4173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:4173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:4173/#/home",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "clearStorage",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"phonics\"]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectUrl",
+        "ok": true,
+        "expectation": {
+          "contains": "phonics"
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Sound Discovery"
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Free play pause"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Prices below are examples for planning only"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectFocused",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectHidden",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"alphabet\"][data-locked=\"true\"]"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "fill",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "not quite right"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectComposition",
+        "ok": true,
+        "expectation": {},
+        "facts": {
+          "composition": {
+            "viewport": "1280x720",
+            "screens": 3,
+            "words": 323,
+            "wordsPerScreen": [
+              205,
+              71,
+              47
+            ],
+            "picturesPerScreen": [
+              3,
+              15,
+              3
+            ],
+            "pictures": 21,
+            "notShownWords": 0,
+            "gradients": [],
+            "overlappingText": [],
+            "coveredText": [],
+            "cutOff": [],
+            "wrappedNavigation": []
+          }
+        },
+        "detail": "3 screens at 1280x720: no text over text, none under a fixed element or cut by the window edge, navigation on one row. Limits judged: none (a product surface carries what the task needs). Measured: 323 words, at most 205 on one screen; 21 pictures (15 words for each), 0 screens with text and no picture",
+        "url": "http://localhost:4173/#/home",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 323,
+      "mostWords": {
+        "screen": 1,
+        "words": 205
+      },
+      "pictures": 21
+    },
+    "lowContrastText": {
+      "checked": 77,
+      "failing": 11,
+      "worst": [
+        {
+          "element": "p.pl-wood.inline-block",
+          "text": "Welcome to PlayLab",
+          "ratio": 1.02,
+          "needed": 4.5,
+          "size": 18,
+          "color": "#ffffff",
+          "background": "#fffdf5"
+        },
+        {
+          "element": "h2#pl-progress-title.pl-wood.mb-3",
+          "text": "Your progress",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-stickers-title.pl-wood.mb-3",
+          "text": "My stickers",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-activities-title.pl-wood.mb-4",
+          "text": "Pick an activity",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-story-title.pl-wood.mb-4",
+          "text": "Read the story",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Unlock everything",
+          "ratio": 1.77,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#a1c9c2",
+          "background": "#559c90"
+        },
+        {
+          "element": "span",
+          "text": "Home",
+          "ratio": 3.2,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#559c90"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Build words",
+          "ratio": 3.21,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#16a286"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#43615b",
+          "weight": 906
+        },
+        {
+          "value": "#12312c",
+          "weight": 528
+        },
+        {
+          "value": "#ffffff",
+          "weight": 168
+        },
+        {
+          "value": "#c9402b",
+          "weight": 42
+        },
+        {
+          "value": "#0b5c4e",
+          "weight": 40
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 2538
+        },
+        {
+          "value": "#12312c",
+          "weight": 922
+        },
+        {
+          "value": "#ffffff",
+          "weight": 731
+        },
+        {
+          "value": "#effaf7",
+          "weight": 41
+        },
+        {
+          "value": "#6f45ac",
+          "weight": 14
+        },
+        {
+          "value": "#0c7260",
+          "weight": 13
+        },
+        {
+          "value": "#f5b82e",
+          "weight": 12
+        },
+        {
+          "value": "#fff1c9",
+          "weight": 2
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 1059
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 656
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_5.expectVisible",
+        "passed": true,
+        "proves": [
+          "1"
+        ]
+      },
+      {
+        "name": "step_8.expectUrl",
+        "passed": true,
+        "proves": [
+          "1"
+        ]
+      },
+      {
+        "name": "step_9.expectText",
+        "passed": true,
+        "proves": [
+          "1"
+        ]
+      },
+      {
+        "name": "step_26.expectVisible",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_27.expectText",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_28.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_29.expectFocused",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_31.expectHidden",
+        "passed": true
+      },
+      {
+        "name": "step_32.expectVisible",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_34.expectVisible",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_37.expectText",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_38.expectVisible",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_39.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_40.expectComposition",
+        "passed": true
+      }
+    ]
+  }
+}

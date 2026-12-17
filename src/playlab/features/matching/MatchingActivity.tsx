@@ -11,10 +11,15 @@ import { WordCompletion } from './WordCompletion';
 
 export type MatchingGame = 'letter-picture' | 'sound-letter' | 'word-completion';
 
+/**
+ * `face` feeds accents.toyStyle, which resolves the face, lip and label ink by EQUALITY, so these
+ * must name the same colours as lib/accents.ts TOY_COLORS — as token references, not literals, so a
+ * palette change propagates. Asserted in lib/accents.test.ts.
+ */
 const GAMES: { id: MatchingGame; title: string; blurb: string; art: IllustrationId; face: string }[] = [
-  { id: 'letter-picture', title: 'Letter ↔ Picture', blurb: 'Match each letter to the picture that starts with it.', art: 'fox', face: '#FACC15' },
-  { id: 'sound-letter', title: 'Sound ↔ Letter', blurb: 'Listen to each sound and match it to its letter.', art: 'bird', face: '#2563EB' },
-  { id: 'word-completion', title: 'Missing Letter', blurb: 'Find the letter that finishes the word.', art: 'kite', face: '#8B5CF6' },
+  { id: 'letter-picture', title: 'Letter ↔ Picture', blurb: 'Match each letter to the picture that starts with it.', art: 'fox', face: 'var(--pl-sun-500)' },
+  { id: 'sound-letter', title: 'Sound ↔ Letter', blurb: 'Listen to each sound and match it to its letter.', art: 'bird', face: 'var(--pl-sky-600)' },
+  { id: 'word-completion', title: 'Missing Letter', blurb: 'Find the letter that finishes the word.', art: 'kite', face: 'var(--pl-plum-500)' },
 ];
 
 const INSTRUCTIONS: Record<MatchingGame | 'hub', string> = {
@@ -53,8 +58,8 @@ export default function MatchingActivity() {
               >
                 {/* a signboard on two posts */}
                 <span aria-hidden="true" className="absolute inset-x-8 -bottom-5 top-1/2 -z-10 flex justify-between">
-                  <span className="h-full w-4 rounded-b bg-[#1D4ED8] shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
-                  <span className="h-full w-4 rounded-b bg-[#1D4ED8] shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
+                  <span className="h-full w-4 rounded-b bg-sky-700 shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
+                  <span className="h-full w-4 rounded-b bg-sky-700 shadow-[inset_-3px_0_0_rgba(0,0,0,0.2)]" />
                 </span>
                 <span className="pl-board flex w-full flex-1 flex-col items-center gap-3 rounded-[2rem] px-4 pb-5 pt-4">
                   <span className="pl-wood w-full rounded-full px-3 py-1 font-display text-xl font-bold sm:text-2xl">{g.title}</span>

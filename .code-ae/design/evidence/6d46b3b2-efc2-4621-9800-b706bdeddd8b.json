@@ -1,0 +1,1297 @@
+{
+  "version": 2,
+  "id": "6d46b3b2-efc2-4621-9800-b706bdeddd8b",
+  "action": "Usage paywall reached by genuine play (no seeding)",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "216fcc2407992eb39e426eac5e895f90408cf439679a0419511bf6d842d14c97",
+    "complete": true,
+    "files": 187,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:4173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:4173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:4173/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "main h1",
+          "text": "Hello"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"phonics\"]:not([data-locked=\"true\"])"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"alphabet\"]:not([data-locked=\"true\"])"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "#pl-tab-quiz"
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "ul[aria-label=\"Letter choices\"]"
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "main h1",
+          "text": "Hello"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"phonics\"][data-locked=\"true\"]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"alphabet\"]:not([data-locked=\"true\"])"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectAttribute",
+        "ok": true,
+        "expectation": {
+          "selector": "button[data-activity=\"phonics\"]",
+          "attribute": "aria-label",
+          "value": "Sound Discovery. Locked. Grown-ups can unlock it."
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"word-builder\"][data-locked=\"true\"]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"sentences\"][data-locked=\"true\"]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"matching\"][data-locked=\"true\"]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall] h2",
+          "text": "end of your free play"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall] #pl-paywall-child",
+          "text": "resting now"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall] #pl-paywall-child",
+          "text": "Letter Playground"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]",
+          "text": "Grown-ups: unlock everything"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall] #pl-paywall-answer"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "main h1",
+          "text": "Hello"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "detail": "not captured: at most two screenshots per flow; use a focused flow for more",
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "01-fresh-child-nothing-locked",
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/1b7f909c-f998-4a58-b008-e5b165e83452/1.jpg"
+      },
+      {
+        "label": "02-home-gated-cards-locked",
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/1b7f909c-f998-4a58-b008-e5b165e83452/2.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 264,
+      "mostWords": {
+        "screen": 1,
+        "words": 133
+      },
+      "pictures": 22,
+      "coveredText": [
+        {
+          "element": "span.block.font-display",
+          "text": "Sound Discovery",
+          "by": "div.pl-board.w-full",
+          "at": "page end"
+        },
+        {
+          "element": "span.mt-1.block",
+          "text": "Letters have names AND sounds.",
+          "by": "div.pl-board.w-full",
+          "at": "page end"
+        },
+        {
+          "element": "span.text-sm.font-semibold",
+          "text": "Grown-ups only",
+          "by": "div.pl-board.w-full",
+          "at": "page end"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Unlock",
+          "by": "div.pl-board.w-full",
+          "at": "page end"
+        }
+      ]
+    },
+    "lowContrastText": {
+      "checked": 63,
+      "failing": 10,
+      "worst": [
+        {
+          "element": "p.pl-wood.inline-block",
+          "text": "Welcome to PlayLab",
+          "ratio": 1.02,
+          "needed": 4.5,
+          "size": 18,
+          "color": "#ffffff",
+          "background": "#fffdf5"
+        },
+        {
+          "element": "h2#pl-progress-title.pl-wood.mb-3",
+          "text": "Your progress",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-stickers-title.pl-wood.mb-3",
+          "text": "My stickers",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-activities-title.pl-wood.mb-4",
+          "text": "Pick an activity",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "h2#pl-story-title.pl-wood.mb-4",
+          "text": "Read the story",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Unlock everything",
+          "ratio": 1.77,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#a1c9c2",
+          "background": "#559c90"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Unlock more play",
+          "ratio": 3,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#629ac9"
+        },
+        {
+          "element": "span",
+          "text": "Home",
+          "ratio": 3.2,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#559c90"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#43615b",
+          "weight": 702
+        },
+        {
+          "value": "#12312c",
+          "weight": 389
+        },
+        {
+          "value": "#ffffff",
+          "weight": 165
+        },
+        {
+          "value": "#0b5c4e",
+          "weight": 36
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 2574
+        },
+        {
+          "value": "#12312c",
+          "weight": 922
+        },
+        {
+          "value": "#ffffff",
+          "weight": 504
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 18
+        },
+        {
+          "value": "#6f45ac",
+          "weight": 14
+        },
+        {
+          "value": "#0c7260",
+          "weight": 13
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        },
+        {
+          "value": "#fff8e6",
+          "weight": 1
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 753
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 570
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_7.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_9.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_49.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_50.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_51.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_52.expectAttribute",
+        "passed": true
+      },
+      {
+        "name": "step_53.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_54.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_55.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_58.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_59.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_60.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_61.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_62.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_63.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_64.expectText",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,354 @@
+{
+  "version": 2,
+  "id": "a8b556df-60c6-40ee-884d-d67b04e7905e",
+  "action": "Usage paywall: real play to the wall, host verifier",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "216fcc2407992eb39e426eac5e895f90408cf439679a0419511bf6d842d14c97",
+    "complete": true,
+    "files": 187,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:4173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:4173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:4173/#/phonics",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "selector": "main h1",
+          "text": "Hello"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"phonics\"]:not([data-locked=\"true\"])"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"alphabet\"]:not([data-locked=\"true\"])"
+        },
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": false,
+        "expectation": {
+          "text": "Which letter makes this sound?"
+        },
+        "detail": "not true on the settled page after 1850ms (no request in flight, no timer due, no finite animation, no DOM change for 700ms; step limit 20000ms) | the text is not on the page; nearest visible: \"Pick a letter. Hear its name, then hear its sound. They are different!\", \"The letter\", \"Say a word that has the sound of A. Say the sound, not the letter's name.\"",
+        "facts": {
+          "textInVisibleBody": false,
+          "textInMarkup": false,
+          "nearestVisibleText": [
+            "Pick a letter. Hear its name, then hear its sound. They are different!",
+            "The letter",
+            "Say a word that has the sound of A. Say the sound, not the letter's name."
+          ]
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": false,
+        "expectation": {
+          "selector": "ul[aria-label=\"Letter choices\"]"
+        },
+        "detail": "not true on the settled page after 45ms (no request in flight, no timer due, no finite animation, no DOM change for 700ms; step limit 20000ms) | selector matched 0 elements",
+        "facts": {
+          "selectorMatches": 0,
+          "selectorShown": 0,
+          "candidates": []
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": false,
+        "detail": "no element matches the selector on the settled page after 62ms (no request in flight, no timer due, no finite animation, no DOM change for 700ms; step limit 20000ms) | selector is invalid: Failed to execute 'querySelectorAll' on 'Document': 'ul[aria-label=\"Letter choices\"]:not(:has(button[aria-label*=\"correc",
+        "facts": {
+          "selectorInvalid": "Failed to execute 'querySelectorAll' on 'Document': 'ul[aria-label=\"Letter choices\"]:not(:has(button[aria-label*=\"correc",
+          "selectorMatches": 0,
+          "selectorShown": 0
+        },
+        "url": "http://localhost:4173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:4173",
+          "path": "/"
+        }
+      }
+    ],
+    "stepsNotRun": 29,
+    "screenshots": [
+      {
+        "label": "fresh-home-nothing-locked",
+        "url": "http://localhost:4173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/06eecbd5-e10e-4305-9df0-a1aaa4d4ae97/1.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 116,
+      "mostWords": {
+        "screen": 1,
+        "words": 111
+      },
+      "pictures": 3,
+      "gradients": [
+        {
+          "element": "div.pointer-events-none.absolute",
+          "fill": "background",
+          "colors": [
+            "#7aa2ff",
+            "#b9b3ff",
+            "#ffe0cc"
+          ],
+          "hueSpan": 162,
+          "screenShare": 1.27
+        }
+      ]
+    },
+    "lowContrastText": {
+      "checked": 18,
+      "failing": 2,
+      "worst": [
+        {
+          "element": "h1.font-display.font-bold",
+          "text": "Sound Discovery",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 35,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Speak",
+          "ratio": 3.04,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#d9796b"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#12312c",
+          "weight": 198
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 50
+        },
+        {
+          "value": "#ffffff",
+          "weight": 35
+        },
+        {
+          "value": "#43615b",
+          "weight": 27
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#e8573f",
+          "weight": 2
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 1174
+        },
+        {
+          "value": "#ffffff",
+          "weight": 160
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 9
+        },
+        {
+          "value": "#c9402b",
+          "weight": 9
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 227
+        },
+        {
+          "value": "Andika",
+          "weight": 92
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. 29 later steps did not run because an action or wait before them failed. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_3.expectVisible",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_4.expectVisible",
+        "passed": true,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_7.expectText",
+        "passed": false
+      },
+      {
+        "name": "step_8.expectVisible",
+        "passed": false
+      }
+    ]
+  }
+}

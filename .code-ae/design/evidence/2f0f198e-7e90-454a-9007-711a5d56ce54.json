@@ -1,0 +1,417 @@
+{
+  "version": 2,
+  "id": "2f0f198e-7e90-454a-9007-711a5d56ce54",
+  "action": "Toybox palette: candy pill labels and tile glyphs clear WCAG AA on home and alphabet, no overflow at 390 or 1280",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "718664bc21e66b06c99bedaa327bdca5c50812f43405d3589ca764381772511a",
+    "complete": true,
+    "files": 184,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:5199/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5199",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5199/#/alphabet",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Welcome to PlayLab"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": "main"
+        },
+        "detail": "23 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectComposition",
+        "ok": true,
+        "expectation": {},
+        "facts": {
+          "composition": {
+            "viewport": "1280x720",
+            "screens": 3,
+            "words": 173,
+            "wordsPerScreen": [
+              57,
+              69,
+              47
+            ],
+            "picturesPerScreen": [
+              4,
+              15,
+              3
+            ],
+            "pictures": 22,
+            "notShownWords": 0,
+            "gradients": [],
+            "overlappingText": [],
+            "coveredText": [],
+            "cutOff": [],
+            "wrappedNavigation": []
+          }
+        },
+        "detail": "3 screens at 1280x720: no text over text, none under a fixed element or cut by the window edge, navigation on one row. Limits judged: none (a product surface carries what the task needs). Measured: 173 words, at most 69 on one screen; 22 pictures (8 words for each), 0 screens with text and no picture",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": "main"
+        },
+        "detail": "42 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": "main"
+        },
+        "detail": "13 shown text elements meet WCAG contrast, gradients judged at their worst stop; measured after scrolling the scope into view",
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "home-390",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "path": ".code-ae/design/captures/0545fe5b-ce29-4cd5-af22-9b0f1ce2b2ac/1.jpg"
+      },
+      {
+        "label": "alphabet-390",
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "path": ".code-ae/design/captures/0545fe5b-ce29-4cd5-af22-9b0f1ce2b2ac/2.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "390x844",
+      "screens": 2,
+      "words": 113,
+      "mostWords": {
+        "screen": 2,
+        "words": 60
+      },
+      "pictures": 3,
+      "wrappedNavigation": [
+        {
+          "element": "header.relative.z-40",
+          "rows": 2,
+          "items": 3
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 231
+        },
+        {
+          "value": "#334155",
+          "weight": 35
+        },
+        {
+          "value": "#be123c",
+          "weight": 21
+        },
+        {
+          "value": "#1d4ed8",
+          "weight": 7
+        },
+        {
+          "value": "#ffffff",
+          "weight": 5
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 537
+        },
+        {
+          "value": "#ffffff",
+          "weight": 525
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#be123c",
+          "weight": 9
+        },
+        {
+          "value": "#000000",
+          "weight": 5
+        },
+        {
+          "value": "#ff3b5c",
+          "weight": 4
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 196
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 103
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectComposition",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_7.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_8.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_12.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_13.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

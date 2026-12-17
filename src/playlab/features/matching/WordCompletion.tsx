@@ -122,7 +122,7 @@ function Question({ round, q }: { round: Round<BlankQuestion>; q: BlankQuestion 
                 {landed && celebration > 0 && !reducedMotion ? <StarBurst key={celebration} seed={celebration} count={14} spread={84} /> : null}
               </span>
             ) : (
-              <span key={i} aria-hidden="true" className="pl-gem-soft grid h-16 w-14 place-items-center rounded-[1.4rem] sm:h-20 sm:w-16" style={{ '--gem': letterColor(c.charCodeAt(0)), color: letterColor(c.charCodeAt(0)) } as CSSProperties}>
+              <span key={i} aria-hidden="true" className="pl-gem-soft grid h-16 w-14 place-items-center rounded-[1.4rem] sm:h-20 sm:w-16" style={{ '--pl-gem-face': letterColor(c.charCodeAt(0)), color: letterColor(c.charCodeAt(0)) } as CSSProperties}>
                 {c}
               </span>
             ),

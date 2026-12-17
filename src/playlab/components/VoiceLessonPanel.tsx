@@ -85,7 +85,7 @@ export function VoiceLessonPanel({ phase, instruction, praise, reveal, message, 
             aria-hidden="true"
             animate={{ scale: [1, 1.2, 1], opacity: [0.7, 1, 0.7] }}
             transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-            className="grid h-14 w-14 place-items-center rounded-full bg-coral-500 text-white shadow-soft"
+            className="grid h-14 w-14 place-items-center rounded-full bg-coral-500 text-ink shadow-soft"
           >
             <Icon name="mic" size={28} />
           </motion.span>

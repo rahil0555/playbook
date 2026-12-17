@@ -1,0 +1,466 @@
+{
+  "version": 2,
+  "id": "0800e136-fa5d-4168-80bc-32ca153f5e32",
+  "action": "Visually recheck paywall overlay and verify exhausted free usage is blocked",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "1870c99e8c2f9d0d17fb7a1f00e59f3acfcbf92c3ca9e412ffe68f427e5ae15e",
+    "complete": true,
+    "files": 186,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5173/#/alphabet",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Free play pause"
+        },
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Rendered viewport",
+        "url": "http://localhost:5173/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/ea1745a1-1e71-4ce7-bfeb-77d4f1ffd044/1.jpg"
+      }
+    ],
+    "consoleErrors": [
+      "Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <p> p \n    at p\n    at div\n    at StickerReveal (http://localhost:5173/src/playlab/components/StickerReveal.tsx:23:33)\n    at p\n    at div\n    at div\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at FeedbackMessage (http://localhost:5173/src/playlab/components/FeedbackMessage.tsx:31:35)\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8494:23)\n    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8522:21)\n    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8574:24)\n    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8661:26)\n    at div\n    at div\n    at div\n    at AlphabetActivity (http://localhost:5173/src/playlab/features/alphabet/AlphabetActivity.tsx:61:104)\n    at Suspense\n    at ViewRouter (http://localhost:5173/src/playlab/app/routes.tsx:56:36)\n    at ScreenBoundary (http://localhost:5173/src/playlab/components/ScreenBoundary.tsx:7:8)\n    at main\n    at div\n    at div\n    at AppShell (http://localhost:5173/src/playlab/components/AppShell.tsx:156:28)\n    at MotionConfig (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8947:25)\n    at div\n    at PlayLab (http://localhost:5173/src/playlab/app/PlayLab.tsx?t=1795273345157:35:3)\n    at StandaloneApp (http://localhost:5173/src/standalone/StandaloneApp.tsx?t=1795273345157:26:27)",
+      "Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <div> p \n    at div\n    at StickerReveal (http://localhost:5173/src/playlab/components/StickerReveal.tsx:23:33)\n    at p\n    at div\n    at div\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at FeedbackMessage (http://localhost:5173/src/playlab/components/FeedbackMessage.tsx:31:35)\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8494:23)\n    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8522:21)\n    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8574:24)\n    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8661:26)\n    at div\n    at div\n    at div\n    at AlphabetActivity (http://localhost:5173/src/playlab/features/alphabet/AlphabetActivity.tsx:61:104)\n    at Suspense\n    at ViewRouter (http://localhost:5173/src/playlab/app/routes.tsx:56:36)\n    at ScreenBoundary (http://localhost:5173/src/playlab/components/ScreenBoundary.tsx:7:8)\n    at main\n    at div\n    at div\n    at AppShell (http://localhost:5173/src/playlab/components/AppShell.tsx:156:28)\n    at MotionConfig (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8947:25)\n    at div\n    at PlayLab (http://localhost:5173/src/playlab/app/PlayLab.tsx?t=1795273345157:35:3)\n    at StandaloneApp (http://localhost:5173/src/standalone/StandaloneApp.tsx?t=1795273345157:26:27)"
+    ],
+    "unexpectedConsoleErrors": [
+      "Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <p> p \n    at p\n    at div\n    at StickerReveal (http://localhost:5173/src/playlab/components/StickerReveal.tsx:23:33)\n    at p\n    at div\n    at div\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at FeedbackMessage (http://localhost:5173/src/playlab/components/FeedbackMessage.tsx:31:35)\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8494:23)\n    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8522:21)\n    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8574:24)\n    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8661:26)\n    at div\n    at div\n    at div\n    at AlphabetActivity (http://localhost:5173/src/playlab/features/alphabet/AlphabetActivity.tsx:61:104)\n    at Suspense\n    at ViewRouter (http://localhost:5173/src/playlab/app/routes.tsx:56:36)\n    at ScreenBoundary (http://localhost:5173/src/playlab/components/ScreenBoundary.tsx:7:8)\n    at main\n    at div\n    at div\n    at AppShell (http://localhost:5173/src/playlab/components/AppShell.tsx:156:28)\n    at MotionConfig (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8947:25)\n    at div\n    at PlayLab (http://localhost:5173/src/playlab/app/PlayLab.tsx?t=1795273345157:35:3)\n    at StandaloneApp (http://localhost:5173/src/standalone/StandaloneApp.tsx?t=1795273345157:26:27)",
+      "Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <div> p \n    at div\n    at StickerReveal (http://localhost:5173/src/playlab/components/StickerReveal.tsx:23:33)\n    at p\n    at div\n    at div\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at FeedbackMessage (http://localhost:5173/src/playlab/components/FeedbackMessage.tsx:31:35)\n    at div\n    at MotionDOMComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:9368:40)\n    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8494:23)\n    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8522:21)\n    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8574:24)\n    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8661:26)\n    at div\n    at div\n    at div\n    at AlphabetActivity (http://localhost:5173/src/playlab/features/alphabet/AlphabetActivity.tsx:61:104)\n    at Suspense\n    at ViewRouter (http://localhost:5173/src/playlab/app/routes.tsx:56:36)\n    at ScreenBoundary (http://localhost:5173/src/playlab/components/ScreenBoundary.tsx:7:8)\n    at main\n    at div\n    at div\n    at AppShell (http://localhost:5173/src/playlab/components/AppShell.tsx:156:28)\n    at MotionConfig (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=f657b61f:8947:25)\n    at div\n    at PlayLab (http://localhost:5173/src/playlab/app/PlayLab.tsx?t=1795273345157:35:3)\n    at StandaloneApp (http://localhost:5173/src/standalone/StandaloneApp.tsx?t=1795273345157:26:27)"
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 222,
+      "mostWords": {
+        "screen": 1,
+        "words": 197
+      },
+      "pictures": 7
+    },
+    "lowContrastText": {
+      "checked": 53,
+      "failing": 5,
+      "worst": [
+        {
+          "element": "h1.font-display.font-bold",
+          "text": "Letter Playground",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 35,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Unlock everything",
+          "ratio": 1.77,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#a1c9c2",
+          "background": "#559c90"
+        },
+        {
+          "element": "span.grid.h-12",
+          "text": "👣",
+          "ratio": 1.78,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#f5b82e"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Next letter",
+          "ratio": 3.04,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#d9796b"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Keep exploring",
+          "ratio": 3.2,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#559c90"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#43615b",
+          "weight": 664
+        },
+        {
+          "value": "#12312c",
+          "weight": 482
+        },
+        {
+          "value": "#ffffff",
+          "weight": 82
+        },
+        {
+          "value": "#0a4a40",
+          "weight": 74
+        },
+        {
+          "value": "#c9402b",
+          "weight": 42
+        },
+        {
+          "value": "#0b5c4e",
+          "weight": 25
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 7
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 1266
+        },
+        {
+          "value": "#12312c",
+          "weight": 938
+        },
+        {
+          "value": "#ffffff",
+          "weight": 506
+        },
+        {
+          "value": "#e6fbf3",
+          "weight": 99
+        },
+        {
+          "value": "#effaf7",
+          "weight": 54
+        },
+        {
+          "value": "#fff1c9",
+          "weight": 25
+        },
+        {
+          "value": "#0c7260",
+          "weight": 17
+        },
+        {
+          "value": "#c9402b",
+          "weight": 12
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 890
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 493
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_16.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_17.expectText",
+        "passed": true
+      }
+    ]
+  }
+}

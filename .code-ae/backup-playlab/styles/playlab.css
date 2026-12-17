@@ -1,0 +1,568 @@
+/*
+ * Edurance PlayLab styles.
+ * - Tailwind preflight is OFF and every utility is scoped under .pl-root (see tailwind.config.ts),
+ *   so nothing here restyles the host application.
+ * - Custom classes use the `pl-` prefix.
+ */
+/* Latin-only WOFF2 files vendored in ./fonts (SIL Open Font License, see fonts/README.md) */
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/andika-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Andika';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/andika-latin-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fredoka Variable';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('./fonts/fredoka-latin-wght.woff2') format('woff2');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.pl-root {
+  /* default brand scale: hand-tuned around #16a286 (brand-500) */
+  --pl-brand-50: 239 250 247;
+  --pl-brand-100: 212 243 234;
+  --pl-brand-200: 169 230 213;
+  --pl-brand-300: 116 211 187;
+  --pl-brand-400: 61 187 159;
+  --pl-brand-500: 22 162 134;
+  --pl-brand-600: 15 138 114;
+  --pl-brand-700: 12 114 96;
+  --pl-brand-800: 11 92 78;
+  --pl-brand-900: 10 74 64;
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+  background: #fffaf0;
+  color: #12312c;
+  font-family: Andika, ui-rounded, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+  overflow: clip;
+}
+
+/* ---- scoped reset ----
+ * Specificity (0,2,1): beats unscoped host element rules (`button {}`) and wrapper-scoped host rules
+ * (`.app button {}`), while PlayLab's own utility classes (0,3,0, see tailwind.config.ts) still override it. */
+.pl-root :where(*) {
+  /* Tailwind preflight is off, so give borders a default style/width (otherwise `border-2` draws nothing). */
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
+.pl-root *::before,
+.pl-root *::after {
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
+.pl-root.pl-root,
+.pl-root.pl-root *,
+.pl-root.pl-root *::before,
+.pl-root.pl-root *::after {
+  box-sizing: border-box;
+}
+.pl-root.pl-root button,
+.pl-root.pl-root input,
+.pl-root.pl-root select,
+.pl-root.pl-root textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.pl-root.pl-root button {
+  background: none;
+  border: 0 solid currentColor;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  text-align: center;
+}
+.pl-root.pl-root button:disabled {
+  cursor: default;
+}
+.pl-root.pl-root h1,
+.pl-root.pl-root h2,
+.pl-root.pl-root h3,
+.pl-root.pl-root h4,
+.pl-root.pl-root p,
+.pl-root.pl-root figure,
+.pl-root.pl-root ul,
+.pl-root.pl-root ol,
+.pl-root.pl-root dl,
+.pl-root.pl-root dd,
+.pl-root.pl-root dt {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.pl-root.pl-root ul,
+.pl-root.pl-root ol {
+  list-style: none;
+  padding: 0;
+}
+.pl-root.pl-root li {
+  margin: 0;
+  padding: 0;
+}
+.pl-root.pl-root svg,
+.pl-root.pl-root img {
+  display: block;
+  max-width: 100%;
+}
+.pl-root.pl-root a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- visible keyboard focus everywhere ---- */
+.pl-root :focus {
+  outline: none;
+}
+.pl-root :focus-visible:not([tabindex='-1']) {
+  outline: 4px solid #12312c;
+  outline-offset: 3px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 7px #fff;
+}
+.pl-root [data-focus-ring='inset']:focus-visible {
+  outline-offset: -6px;
+  box-shadow: none;
+}
+
+/* ---- ambient backdrop: soft shapes, no gradients ---- */
+.pl-backdrop::before,
+.pl-backdrop::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.pl-backdrop::before {
+  width: 38rem;
+  height: 38rem;
+  top: -18rem;
+  right: -12rem;
+  background: rgb(var(--pl-brand-100) / 0.55);
+}
+.pl-backdrop::after {
+  width: 26rem;
+  height: 26rem;
+  bottom: -10rem;
+  left: -9rem;
+  background: #fff1c9;
+  opacity: 0.6;
+}
+
+/* ---- chunky 3D-ish button/tile look ---- */
+.pl-chunk {
+  box-shadow: 0 5px 0 rgba(18, 49, 44, 0.16);
+  transition: box-shadow 0.12s ease, transform 0.12s ease;
+}
+.pl-chunk:active:not(:disabled) {
+  box-shadow: 0 1px 0 rgba(18, 49, 44, 0.16);
+  transform: translateY(4px);
+}
+
+/* ---- ripple (CSS, transform + opacity only) ---- */
+@keyframes pl-ripple {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+.pl-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: pl-ripple 0.55s ease-out forwards;
+}
+
+/* ---- reduced-motion flash: opacity-only feedback ---- */
+@keyframes pl-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.pl-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: pl-flash 0.4s ease-out forwards;
+}
+
+/* ---- gentle idle float (used sparingly: mascot, stage letter) ---- */
+@keyframes pl-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.pl-float {
+  animation: pl-float 3.6s ease-in-out infinite;
+}
+
+@keyframes pl-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+.pl-blink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pl-blink 5s infinite;
+}
+
+/* ---- reduced motion: respect the OS setting AND the host's forced setting ---- */
+@media (prefers-reduced-motion: reduce) {
+  .pl-root *,
+  .pl-root *::before,
+  .pl-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .pl-float,
+  .pl-blink,
+  .pl-drift,
+  .pl-twinkle,
+  .pl-sway,
+  .pl-glow-pulse,
+  .pl-aura {
+    animation: none !important;
+  }
+  .pl-ripple {
+    display: none;
+  }
+  /* opacity-only feedback is still allowed under reduced motion */
+  .pl-root .pl-flash {
+    animation-duration: 0.4s !important;
+  }
+}
+.pl-root[data-motion='reduce'] *,
+.pl-root[data-motion='reduce'] *::before,
+.pl-root[data-motion='reduce'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+.pl-root[data-motion='reduce'] .pl-float,
+.pl-root[data-motion='reduce'] .pl-blink,
+.pl-root[data-motion='reduce'] .pl-drift,
+.pl-root[data-motion='reduce'] .pl-twinkle,
+.pl-root[data-motion='reduce'] .pl-sway,
+.pl-root[data-motion='reduce'] .pl-glow-pulse,
+.pl-root[data-motion='reduce'] .pl-aura {
+  animation: none !important;
+}
+.pl-root[data-motion='reduce'] .pl-ripple {
+  display: none;
+}
+.pl-root[data-motion='reduce'] .pl-flash {
+  animation-duration: 0.4s !important;
+}
+
+/* dragging should never select text or scroll the page on touch */
+.pl-root.pl-root .pl-draggable {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pl-root.pl-root .pl-nosel {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* speaking indicator bars */
+@keyframes pl-bars {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.15);
+  }
+}
+.pl-bar {
+  transform-origin: bottom;
+  animation: pl-bars 0.5s ease-in-out infinite alternate;
+}
+.pl-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.pl-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* =====================================================================
+ * Storybook visual system (v2): scenery, wood, paper, gem tiles
+ * ===================================================================== */
+@keyframes pl-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(70px); }
+}
+.pl-drift { animation: pl-drift 50s ease-in-out infinite alternate; will-change: transform; }
+
+@keyframes pl-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+.pl-twinkle { animation: pl-twinkle 3.6s ease-in-out infinite; }
+
+@keyframes pl-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+.pl-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: pl-sway 6s ease-in-out infinite; }
+
+@keyframes pl-glow-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.pl-glow-pulse { animation: pl-glow-pulse 1.8s ease-in-out infinite; }
+
+/* wooden sign */
+.pl-root.pl-root .pl-wood {
+  background:
+    repeating-linear-gradient(92deg, rgba(120, 60, 20, 0) 0 16px, rgba(120, 60, 20, 0.12) 16px 18px, rgba(255, 255, 255, 0.06) 18px 34px),
+    linear-gradient(180deg, #eeb066 0%, #dc8f43 52%, #c4772f 100%);
+  border: 3px solid #8a4b1e;
+  box-shadow: inset 0 3px 0 rgba(255, 240, 200, 0.6), inset 0 -4px 0 rgba(90, 40, 10, 0.25), 0 6px 0 rgba(90, 45, 15, 0.4), 0 16px 24px -10px rgba(40, 25, 10, 0.45);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(110, 55, 15, 0.85), 0 0 14px rgba(110, 55, 15, 0.25);
+}
+/* paper / parchment panel */
+.pl-root.pl-root .pl-paper {
+  background: linear-gradient(180deg, #fffefa 0%, #fff8e6 100%);
+  border: 3px solid #f3dca8;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.75), 0 6px 0 rgba(160, 105, 35, 0.2), 0 22px 32px -14px rgba(20, 60, 50, 0.4);
+}
+/* the big learning board: wooden frame around a soft parchment inside */
+.pl-root.pl-root .pl-board {
+  background: linear-gradient(180deg, #fffdf4 0%, #fdf3da 100%);
+  border: 8px solid #c98a45;
+  outline: 3px solid #8a4b1e;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 3px #f2cf92, inset 0 8px 24px rgba(160, 100, 30, 0.16), 0 10px 0 rgba(90, 45, 15, 0.38), 0 28px 40px -14px rgba(20, 50, 40, 0.5);
+}
+/* picture frame */
+.pl-root.pl-root .pl-frame {
+  background: #fff;
+  border: 7px solid #d99a52;
+  outline: 3px solid #8a4b1e;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 3px #f6dba9, 0 6px 0 rgba(90, 45, 15, 0.38), 0 16px 22px -10px rgba(30, 20, 10, 0.45);
+}
+/* glossy candy button/tile in any colour: set --gem on the element */
+.pl-root.pl-root .pl-gem {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gem) 62%, white) 0%, var(--gem) 52%, color-mix(in srgb, var(--gem) 84%, black) 100%);
+  border: 3px solid color-mix(in srgb, var(--gem) 68%, black);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.5), inset 0 -5px 0 rgba(0, 0, 0, 0.13), 0 6px 0 color-mix(in srgb, var(--gem) 58%, black), 0 14px 16px -8px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+}
+.pl-root.pl-root .pl-gem-soft {
+  background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--gem) 14%, white) 100%);
+  border: 3px solid color-mix(in srgb, var(--gem) 55%, white);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), 0 5px 0 color-mix(in srgb, var(--gem) 40%, white), 0 12px 14px -8px rgba(20, 50, 40, 0.35);
+}
+/* gloss on buttons */
+.pl-root.pl-root .pl-gel { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 58%); }
+/* ---- the letter tile (BOOK style, see components/LetterTile): one design everywhere. The letter is sized to the tile through
+   container units, so a placed letter in a smaller slot looks the same as the tray tile, only smaller. ---- */
+.pl-root.pl-root .pl-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  container-type: inline-size;
+  border-radius: 26%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 70%, #ffffff) 0%, var(--tile) 46%, color-mix(in srgb, var(--tile) 78%, #000000) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.4), inset 0 -6px 0 rgba(0, 0, 0, 0.14), 0 6px 0 color-mix(in srgb, var(--tile) 58%, #000000),
+    0 14px 18px -10px rgba(18, 49, 44, 0.5);
+}
+.pl-root.pl-root .pl-tile--word {
+  container-type: normal;
+  aspect-ratio: auto;
+  width: auto;
+  min-width: 4.75rem;
+  border-radius: 1.4rem;
+  padding-inline: 0.9rem;
+}
+.pl-root.pl-root .pl-tile__gloss {
+  position: absolute;
+  left: 14%;
+  top: 9%;
+  width: 40%;
+  height: 22%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+.pl-root.pl-root .pl-tile__letter {
+  position: relative;
+  line-height: 1;
+  color: #ffffff;
+  font-size: 54cqw;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+.pl-root.pl-root .pl-tile--word .pl-tile__letter {
+  font-size: 1.7rem;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .pl-root.pl-root .pl-tile--word .pl-tile__letter {
+    font-size: 2.1rem;
+  }
+}
+
+/* the word's slots: one row for every word (the longest is five letters); the squares shrink to fit a phone */
+.pl-root.pl-root .pl-slot-row {
+  display: grid;
+  justify-items: center;
+  justify-content: center;
+  align-items: center;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 4.4rem));
+  gap: 0.625rem;
+}
+@media (min-width: 640px) {
+  .pl-root.pl-root .pl-slot-row {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 5.4rem));
+    gap: 0.875rem;
+  }
+}
+/* very narrow phones (320 px): five spots still fit one row at about 46 px each, with a little less side room and gap, so the
+   outlines take a single line instead of two (the squares stay above 44 px) */
+@media (max-width: 359px) {
+  .pl-root.pl-root .pl-slot-row {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 4.4rem));
+    gap: 0.25rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+/* a letter held over (or close to) an empty spot: its dashed outline pulses so the child sees where it will go */
+@keyframes pl-drop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.6); }
+  50% { box-shadow: 0 0 0 12px rgba(14, 165, 233, 0); }
+}
+.pl-drop-pulse { animation: pl-drop-pulse 0.9s ease-in-out infinite; }
+.pl-root[data-motion='reduce'] .pl-drop-pulse { animation: none; }
+/* magical target outline */
+@keyframes pl-aura {
+  0%, 100% { opacity: 0.45; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.pl-aura { animation: pl-aura 1.6s ease-in-out infinite; }
+
+/* storybook canvas: a pastel page with soft shadows, for the board, the word strip and the letter tray */
+.pl-root.pl-root .pl-story-board {
+  background:
+    radial-gradient(circle at 1.5px 1.5px, rgba(255, 255, 255, 0.75) 1.4px, transparent 1.9px) 0 0 / 20px 20px,
+    linear-gradient(180deg, #fff9ee 0%, #ffe9f2 52%, #e8f4ff 100%);
+  border: 6px solid #ffffff;
+  box-shadow: 0 0 0 4px #ffd7a1, 0 12px 0 rgba(150, 110, 200, 0.2), 0 30px 50px -22px rgba(90, 70, 150, 0.45);
+}
+.pl-root.pl-root .pl-story-strip {
+  background: linear-gradient(180deg, #f8fff9 0%, #e3f8ee 100%);
+  border: 3px solid #ffffff;
+  box-shadow: inset 0 0 0 2px #cdeedd, 0 8px 0 rgba(90, 170, 130, 0.18), 0 18px 26px -16px rgba(40, 110, 90, 0.35);
+}
+/* the read-along story: a lavender screen, as in the reference reel, with the word strip sitting straight on it */
+.pl-root.pl-root .pl-story-stage {
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.5), transparent 60%),
+    linear-gradient(180deg, #e9e0f3 0%, #d6c7de 55%, #c9b8da 100%);
+  border: 6px solid #f6f1fb;
+  box-shadow: 0 0 0 4px #b9a2d4, 0 12px 0 rgba(120, 90, 170, 0.22), 0 30px 50px -22px rgba(90, 70, 150, 0.45);
+}
+.pl-root.pl-root .pl-story-strip--stage {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.pl-root.pl-root .pl-story-tray {
+  background: linear-gradient(180deg, #f3ebff 0%, #ffe6f3 100%);
+  border: 3px solid #ffffff;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -6px 0 rgba(160, 110, 200, 0.14), 0 8px 0 rgba(160, 110, 200, 0.2), 0 18px 26px -16px rgba(90, 60, 150, 0.35);
+  /* the padding holds each row to --per-row tiles (see tilesPerRow), so the rows come out even; the 3px border is taken off the
+     padding. From 640 px every tile shares one row, so the padding goes back to a plain gap from the edge. */
+  --tile: 3.5rem;
+  padding-inline: max(0.75rem, calc(50% - (var(--per-row, 4) * var(--tile) + (var(--per-row, 4) - 1) * 0.5rem) / 2 - 3px));
+}
+@media (min-width: 360px) {
+  .pl-root.pl-root .pl-story-tray {
+    --tile: 3.75rem;
+  }
+}
+@media (min-width: 640px) {
+  .pl-root.pl-root .pl-story-tray {
+    padding-inline: 1.25rem;
+  }
+}
+
+/* the storybook page that opens over the finished word */
+.pl-root.pl-root .pl-storybook-overlay {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.94), rgba(255, 238, 248, 0.96) 70%);
+}
+.pl-root.pl-root .pl-storybook-page {
+  background: linear-gradient(170deg, #fffdf6 0%, #fff0e0 100%);
+  border: 6px solid #f6c77a;
+  box-shadow: 0 0.6rem 0 rgba(150, 100, 40, 0.25), 0 2rem 3rem -1rem rgba(60, 40, 90, 0.45);
+}
+.pl-root.pl-root .pl-storybook-title {
+  color: #6a2fb0;
+  text-shadow: 0 3px 0 #ffd36b, 0 6px 0 rgba(0, 0, 0, 0.08);
+}
+.pl-root.pl-root .pl-storybook-line {
+  color: #3b2d56;
+}
+.pl-root.pl-root .pl-storybook-close {
+  background: linear-gradient(180deg, #8ef0c4 0%, #33c489 100%);
+  box-shadow: 0 5px 0 #1e8a5e, 0 10px 16px -8px rgba(20, 80, 60, 0.5);
+  color: #0c3b2a;
+}
+

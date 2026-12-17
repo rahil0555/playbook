@@ -26,8 +26,19 @@ interface TrialPreviewGateProps {
   children: ReactNode;
 }
 
-/** The tile colours cycle through the same toy palette as the lessons. */
-const CHIP_COLORS = ['#FF3B5C', '#10B981', '#2563EB', '#8B5CF6', '#FACC15'] as const;
+/**
+ * The tile colours cycle through the same toy palette as the lessons. Each is a token reference
+ * because accents.toyStyle resolves a face, its lip and its label ink by EQUALITY against
+ * lib/accents.ts TOY_COLORS: a face that does not match keeps the white fallback ink. The variable
+ * resolves to the same colour, so the match holds in any browser. Asserted in lib/accents.test.ts.
+ */
+const CHIP_COLORS = [
+  'var(--pl-coral-500)',
+  'var(--pl-lime-600)',
+  'var(--pl-sky-500)',
+  'var(--pl-plum-500)',
+  'var(--pl-sun-500)',
+] as const;
 
 /**
  * The end of the free trial, in two beats:
@@ -139,7 +150,7 @@ export function TrialPreviewGate({ preview, durationMs = TRIAL_PREVIEW_MS, onClo
               aria-valuetext={`${remaining} seconds to go`}
               className="h-4 w-full overflow-hidden rounded-full bg-white/80 shadow-[inset_0_2px_0_rgba(15,23,42,0.15)]"
             >
-              <div className="h-full rounded-full bg-[#10B981] transition-[width] duration-1000 ease-linear" style={{ width: `${(seconds / totalSeconds) * 100}%` }} data-countdown-fill="" />
+              <div className="h-full rounded-full bg-lime-600 transition-[width] duration-1000 ease-linear" style={{ width: `${(seconds / totalSeconds) * 100}%` }} data-countdown-fill="" />
             </div>
             <p className="mt-1 text-sm font-semibold text-ink-soft">Getting it ready… {remaining}s</p>
           </div>

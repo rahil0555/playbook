@@ -1,0 +1,359 @@
+{
+  "version": 2,
+  "id": "1a06102f-ab47-4416-8c90-dd83f3f4b54a",
+  "action": "Exercise exhausted usage paywall and demo unlock resume in PlayLab",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "82521324f01440ad429dacfd559a7f08b6bf5bf9ffd85ec5a39810b7535222ba",
+    "complete": true,
+    "files": 186,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://127.0.0.1:5173",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://127.0.0.1:5173",
+      "path": "/"
+    },
+    "finalUrl": "http://127.0.0.1:5173/#/phonics",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://127.0.0.1:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "[data-activity=\"phonics\"]"
+        },
+        "url": "http://127.0.0.1:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Sound Discovery"
+        },
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": false,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "detail": "Timeout 60000ms exceeded. | selector matched 0 elements",
+        "facts": {
+          "selectorMatches": 0,
+          "selectorShown": 0,
+          "candidates": []
+        },
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": false,
+        "expectation": {
+          "text": "end of your free play"
+        },
+        "detail": "Timeout 60000ms exceeded. | the text is not on the page; nearest visible: \"PlayLab\"",
+        "facts": {
+          "textInVisibleBody": false,
+          "textInMarkup": false,
+          "nearestVisibleText": [
+            "PlayLab"
+          ]
+        },
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": false,
+        "expectation": {
+          "text": "example only"
+        },
+        "detail": "Timeout 60000ms exceeded. | the text is not on the page",
+        "facts": {
+          "textInVisibleBody": false,
+          "textInMarkup": false,
+          "nearestVisibleText": []
+        },
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": false,
+        "expectation": {
+          "text": "not a payment"
+        },
+        "detail": "Timeout 60000ms exceeded. | the text is not on the page; nearest visible: \"Say a word that has the sound of A. Say the sound, not the letter's name.\"",
+        "facts": {
+          "textInVisibleBody": false,
+          "textInMarkup": false,
+          "nearestVisibleText": [
+            "Say a word that has the sound of A. Say the sound, not the letter's name."
+          ]
+        },
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "fill",
+        "ok": false,
+        "detail": "Timeout 60000ms exceeded. | selector matched 0 elements",
+        "facts": {
+          "selectorMatches": 0,
+          "selectorShown": 0,
+          "candidates": []
+        },
+        "url": "http://127.0.0.1:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://127.0.0.1:5173",
+          "path": "/"
+        }
+      }
+    ],
+    "stepsNotRun": 5,
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 137,
+      "mostWords": {
+        "screen": 1,
+        "words": 111
+      },
+      "pictures": 3,
+      "gradients": [
+        {
+          "element": "div.pointer-events-none.absolute",
+          "fill": "background",
+          "colors": [
+            "#7aa2ff",
+            "#b9b3ff",
+            "#ffe0cc"
+          ],
+          "hueSpan": 162,
+          "screenShare": 1.3
+        }
+      ]
+    },
+    "lowContrastText": {
+      "checked": 18,
+      "failing": 2,
+      "worst": [
+        {
+          "element": "h1.font-display.font-bold",
+          "text": "Sound Discovery",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 35,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Next letter",
+          "ratio": 3.04,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#d9796b"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#12312c",
+          "weight": 298
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 50
+        },
+        {
+          "value": "#ffffff",
+          "weight": 41
+        },
+        {
+          "value": "#43615b",
+          "weight": 27
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#e8573f",
+          "weight": 2
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 1202
+        },
+        {
+          "value": "#ffffff",
+          "weight": 158
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#c9402b",
+          "weight": 12
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 9
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 233
+        },
+        {
+          "value": "Andika",
+          "weight": 192
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. 5 later steps did not run because an action or wait before them failed. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectVisible",
+        "passed": true,
+        "proves": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "name": "step_4.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectVisible",
+        "passed": false,
+        "proves": [
+          "2"
+        ]
+      },
+      {
+        "name": "step_6.expectText",
+        "passed": false
+      },
+      {
+        "name": "step_7.expectText",
+        "passed": false
+      },
+      {
+        "name": "step_8.expectText",
+        "passed": false
+      }
+    ]
+  }
+}

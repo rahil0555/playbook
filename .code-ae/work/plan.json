@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T18:49:27.041Z",
+  "todos": [
+    {
+      "id": "t1",
+      "content": "Inspect styling files and tokens",
+      "activeForm": "Inspecting styling files and tokens",
+      "status": "completed",
+      "children": [],
+      "verification": {
+        "status": "passed",
+        "evidence": "grep of src/playlab/styles/playlab.css tokens (--pl-coral-500 #ff3b5c, --pl-tang-500 #ff9e00, --pl-ink #0f172a) and lib/accents.ts TOY_COLORS/ACCENTS; receipts E4801/E4805/E4807"
+      }
+    },
+    {
+      "id": "t2",
+      "content": "Apply Toybox & Candy palette",
+      "activeForm": "Applying Toybox & Candy palette",
+      "status": "completed",
+      "children": [],
+      "verification": {
+        "status": "passed",
+        "evidence": "Palette tokens and per-screen ramps present in source; npm run build + 696/696 vitest passed (E4808/E4812)"
+      }
+    },
+    {
+      "id": "t3",
+      "content": "Reconcile L1 curriculum totals",
+      "activeForm": "Reconciling L1 curriculum totals",
+      "status": "completed",
+      "children": [],
+      "verification": {
+        "status": "passed",
+        "evidence": "L1-U04 raised to 16 vocab/7 sentences; curriculum.test.ts asserts per-unit sum == PROGRAMME_TOTALS (E4809)"
+      }
+    },
+    {
+      "id": "t4",
+      "content": "Fix WCAG contrast failures found by the browser check",
+      "activeForm": "Fixing WCAG contrast failures",
+      "status": "completed",
+      "children": [],
+      "verification": {
+        "status": "passed",
+        "evidence": "R042 verified: browser reported 44 (390px) and 47 (1280px) text elements all meeting AA, banner label AA, no overflow; spec grape replaced by #9461F7 (E4994). Full suite 708/708 (E4985) and npm run build clean (E4986)."
+      }
+    }
+  ]
+}

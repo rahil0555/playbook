@@ -1,0 +1,557 @@
+{
+  "version": 2,
+  "id": "71b45273-0feb-4f2a-825b-f18afd47a63c",
+  "action": "PlayLab R042: the tangerine banner pill label meets AA on every screen at both widths",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "5bc14b6ac03b1948864b9c2e7e9c81364701478732c7bec0ec438f66081624db",
+    "complete": true,
+    "files": 207,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:5173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5173/#/progress",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "steps": [
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 36 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 26 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 32 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/#/sentences",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/#/matching",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/#/matching",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 26 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/#/matching",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/#/matching",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5173/#/matching",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 38 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForAnimations",
+        "ok": true,
+        "detail": "finite animations finished; 26 infinite animation(s) still running, ignored",
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5173/#/progress",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 248,
+      "mostWords": {
+        "screen": 2,
+        "words": 90
+      },
+      "pictures": 16,
+      "textOnlyScreens": [
+        2
+      ],
+      "gradients": [
+        {
+          "element": "div.pointer-events-none.absolute",
+          "fill": "background",
+          "colors": [
+            "#0ea5e9",
+            "#7dd3fc",
+            "#fde047"
+          ],
+          "hueSpan": 149,
+          "screenShare": 2.8
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#334155",
+          "weight": 621
+        },
+        {
+          "value": "#0f172a",
+          "weight": 499
+        },
+        {
+          "value": "#be123c",
+          "weight": 10
+        },
+        {
+          "value": "#ffffff",
+          "weight": 8
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#065f46",
+          "weight": 4
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 2580
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1029
+        },
+        {
+          "value": "#ffe4e6",
+          "weight": 103
+        },
+        {
+          "value": "#dbeafe",
+          "weight": 103
+        },
+        {
+          "value": "#d1fae5",
+          "weight": 103
+        },
+        {
+          "value": "#fef3c7",
+          "weight": 103
+        },
+        {
+          "value": "#ede9fe",
+          "weight": 79
+        },
+        {
+          "value": "#000000",
+          "weight": 21
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 819
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 330
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_5.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_9.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_13.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_17.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_22.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_26.expectReadableText",
+        "passed": true
+      }
+    ]
+  }
+}

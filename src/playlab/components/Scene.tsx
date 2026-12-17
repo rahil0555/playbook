@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+﻿import type { CSSProperties } from 'react';
 
 /**
  * Illustrated backdrops for the PlayLab screens: a painted sky, drifting clouds, layered hills, trees and flowers.
@@ -38,7 +38,7 @@ const PALETTES: Record<SceneName, Palette> = {
     hills: ['#4ADE80', '#22C55E', '#16A34A'],
     foliage: ['#15803D', '#22C55E', '#86EFAC'],
     trunk: '#9a5d34',
-    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#8B5CF6'],
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#9461F7'],
     cloud: '#ffffff',
   },
   storybook: {
@@ -67,7 +67,7 @@ const PALETTES: Record<SceneName, Palette> = {
     hills: ['#4ADE80', '#22C55E', '#16A34A'],
     foliage: ['#15803D', '#34D399', '#A3E635'],
     trunk: '#9a5d34',
-    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#8B5CF6', '#FB923C'],
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#9461F7', '#FB923C'],
     cloud: '#ffffff',
     extra: 'rainbow',
   },
@@ -89,7 +89,7 @@ const PALETTES: Record<SceneName, Palette> = {
     hills: ['#4ADE80', '#22C55E', '#16A34A'],
     foliage: ['#15803D', '#22C55E', '#86EFAC'],
     trunk: '#9a5d34',
-    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#8B5CF6'],
+    flowers: ['#FF3B5C', '#FACC15', '#ffffff', '#9461F7'],
     cloud: '#ffffff',
     extra: 'rainbow',
   },

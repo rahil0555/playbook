@@ -53,7 +53,14 @@ export type IllustrationId =
   | 'apple' | 'ball' | 'cat' | 'dog' | 'egg' | 'fish' | 'goat' | 'hat' | 'igloo' | 'jar'
   | 'kite' | 'lion' | 'moon' | 'nest' | 'orange' | 'pig' | 'quilt' | 'rabbit' | 'sun' | 'tree'
   | 'umbrella' | 'van' | 'whale' | 'fox' | 'yoyo' | 'zebra' | 'bat' | 'pen' | 'cup' | 'book'
-  | 'mango' | 'bird';
+  | 'mango' | 'bird'
+  // ---- pilot curriculum illustrations (L1-U02, L2-U15, L3-U34) ----
+  | 'mat' | 'pan' | 'tap' | 'pot' | 'bed' | 'lamp' | 'rug' | 'door' | 'roof' | 'spoon'
+  | 'chair' | 'towel' | 'pillow'
+  | 'cape' | 'cake' | 'wave' | 'shade' | 'slide' | 'shine' | 'bone' | 'stone' | 'globe'
+  | 'cube' | 'flute' | 'flame' | 'shadow' | 'opaque'
+  | 'evidence' | 'solution' | 'pollution' | 'recycle' | 'solar' | 'energy' | 'conserve'
+  | 'habitat' | 'erosion' | 'decision' | 'resource' | 'compare' | 'summary' | 'observe' | 'protect';
 
 /** Optional bundled audio file URLs. PlayLab ships NONE; the browser voice is used when absent. */
 export interface AudioClipSet {
@@ -91,7 +98,9 @@ export interface LetterEntry extends CurriculumMeta {
 export type PhonemeId =
   | 'b' | 'd' | 'f' | 'g' | 'h' | 'k' | 'l' | 'm' | 'n' | 'ng' | 'p' | 'r' | 's' | 'sh' | 't' | 'w' | 'z'
   | 'a-short' | 'e-short' | 'i-short' | 'o-short' | 'u-short' | 'oo-short'
-  | 'a-long' | 'i-long' | 'o-long' | 'oo-long' | 'schwa';
+  | 'a-long' | 'i-long' | 'o-long' | 'oo-long' | 'schwa'
+  /* ---- added by the pilot curriculum (L1-U02 / L2-U15 / L3-U34) ---- */
+  | 'v' | 'ch' | 'air' | 'ow' | 'u-long' | 'zh';
 
 export interface Phoneme extends CurriculumMeta {
   id: PhonemeId;
@@ -112,6 +121,27 @@ export interface WordEntry extends CurriculumMeta {
    * own here: the second letter of a two-letter sound (the h in fish, the second o in book) or a silent letter (the e in kite).
    */
   sounds: readonly (PhonemeId | null)[];
+  /* ---- optional curriculum fields (see data/en/units.ts). Absent on the original pack, which stays valid. ---- */
+  /** Stable catalogue id, e.g. 'L1-U02-VOC-01'. */
+  contentId?: string;
+  /** The unit this word belongs to, e.g. 'L1-U02'. */
+  unitId?: string;
+  /** The phonics pattern taught by this word, e.g. 'Decodable (CVC)'. */
+  phonicsPattern?: string;
+  /** Teacher-facing breakdown, e.g. '/m/ - /a/ - /t/' or 'tow-el'. */
+  syllableBreakdown?: string;
+  /** Number of syllables, when known. */
+  syllables?: number;
+  /** Child-facing meaning. */
+  meaning?: string;
+  /** A simple sentence that shows the word in use. */
+  exampleSentence?: string;
+  /** Illustration asset id from the production art sheet, e.g. 'img_l1_u02_mat.png'. */
+  illustrationAsset?: string;
+  /** What the illustration must show, so art can be commissioned 1-to-1 (see QA-5 in standards.ts). */
+  illustrationDescription?: string;
+  /** Activities this item is wired into, e.g. ['MatchPlay', 'WordBuilder']. */
+  activityTags?: string[];
 }
 
 export type SentenceMode = 'arrange' | 'fill';
@@ -150,6 +180,24 @@ export interface StoryScene extends CurriculumMeta {
   targets: readonly string[];
   /** a gentle clue the child can ask for. It never spells the word out. */
   hint: string;
+  /* ---- optional curriculum fields (see data/en/story.ts and data/en/units.ts). Absent on the original scenes. ---- */
+  /** The story this scene belongs to, e.g. 'L1-U02-STR-01'. Several scenes share one storyId. */
+  storyId?: string;
+  /** The unit the story belongs to, e.g. 'L1-U02'. */
+  unitId?: string;
+  /** The story's title. */
+  title?: string;
+  /** 1-based position of this scene inside its story. */
+  sceneNumber?: number;
+  /**
+   * 'decodable' = written only from graphemes already taught (see QA-1 in data/en/standards.ts);
+   * 'read-aloud' = a richer adult-readable text.
+   */
+  storyType?: 'decodable' | 'read-aloud';
+  /** Illustration asset id from the production art sheet, e.g. 'img_l1_u02_s1_sc1.png'. */
+  sceneAsset?: string;
+  /** What the scene illustration must show, so art can be commissioned 1-to-1 (see QA-5). */
+  illustrationDescription?: string;
 }
 
 export interface ActivityDefinition {

@@ -1,0 +1,1 @@
+{"findings":[{"kind":"hardcoded","severity":"warn","value":"#d9741c","valueKind":"color","line":121,"message":"Hardcoded color `#d9741c` has no matching token. Consider adding one if it is part of the system."}],"ok":true,"errorCount":0,"warnCount":1}

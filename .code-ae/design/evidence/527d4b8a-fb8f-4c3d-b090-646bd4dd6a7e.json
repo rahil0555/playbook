@@ -1,0 +1,335 @@
+{
+  "version": 2,
+  "id": "527d4b8a-fb8f-4c3d-b090-646bd4dd6a7e",
+  "action": "record",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "046236c43eb2dbd91bdf7062047cf80d6cba3f80882e4ada2ffb8be568f37d71",
+    "complete": true,
+    "files": 205,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:5199/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5199",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5199/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "PlayLab"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "home-desktop",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/09c515f9-bd8b-426f-965a-9f38243b82f3/1.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 173,
+      "mostWords": {
+        "screen": 2,
+        "words": 75
+      },
+      "pictures": 22
+    },
+    "lowContrastText": {
+      "checked": 47,
+      "failing": 9,
+      "worst": [
+        {
+          "element": "p.pl-wood.inline-block",
+          "text": "Welcome to PlayLab",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-progress-title.pl-wood.mb-3",
+          "text": "Your progress",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-stickers-title.pl-wood.mb-3",
+          "text": "My stickers",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-activities-title.pl-wood.mb-4",
+          "text": "Pick an activity",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-story-title.pl-wood.mb-4",
+          "text": "Read the story",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Build words",
+          "ratio": 2.54,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#10b981"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Play with letters",
+          "ratio": 3.48,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#ff3b5c"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Start matching",
+          "ratio": 4.23,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#8b5cf6"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#334155",
+          "weight": 295
+        },
+        {
+          "value": "#0f172a",
+          "weight": 291
+        },
+        {
+          "value": "#ffffff",
+          "weight": 148
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        },
+        {
+          "value": "#065f46",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 2514
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1782
+        },
+        {
+          "value": "#8b5cf6",
+          "weight": 34
+        },
+        {
+          "value": "#facc15",
+          "weight": 23
+        },
+        {
+          "value": "#2563eb",
+          "weight": 20
+        },
+        {
+          "value": "#10b981",
+          "weight": 19
+        },
+        {
+          "value": "#ff3b5c",
+          "weight": 17
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 434
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_6.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

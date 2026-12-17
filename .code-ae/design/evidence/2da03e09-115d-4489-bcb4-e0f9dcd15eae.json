@@ -1,0 +1,366 @@
+{
+  "version": 2,
+  "id": "2da03e09-115d-4489-bcb4-e0f9dcd15eae",
+  "action": "PlayLab Toybox palette: home and alphabet screens render the new tangerine/white/vibrant system without the old cream or wood hexes",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "93d675efbac9e7ad8bbda2c600426179a0fa30c3cc57c024539363706abefdcb",
+    "complete": true,
+    "files": 184,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5199/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5199",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5199/#/alphabet",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Welcome to PlayLab"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-wood"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNotRendered",
+        "ok": false,
+        "expectation": {
+          "colors": "#FDF6E7, #FFF8E6, #FFFDF4, #EEE066, #DC8F43, #C4772F, #8A4B1E, #C98A45",
+          "distance": "24"
+        },
+        "facts": {
+          "rendered": [
+            {
+              "element": "header.relative.z-40",
+              "property": "background-color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            },
+            {
+              "element": "span",
+              "property": "color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            },
+            {
+              "element": "button.inline-flex.min-h-[2.9rem]",
+              "property": "background-color",
+              "value": "#effaf7",
+              "target": "#fdf6e7",
+              "distance": 22
+            },
+            {
+              "element": "button.inline-flex.min-h-[2.9rem]",
+              "property": "background-color",
+              "value": "#effaf7",
+              "target": "#fdf6e7",
+              "distance": 22
+            },
+            {
+              "element": "button.inline-flex.min-h-[2.9rem]",
+              "property": "background-color",
+              "value": "#effaf7",
+              "target": "#fdf6e7",
+              "distance": 22
+            },
+            {
+              "element": "section.pl-board.relative",
+              "property": "background-color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            },
+            {
+              "element": "section.pl-board.relative",
+              "property": "border-top-color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            },
+            {
+              "element": "section.pl-board.relative",
+              "property": "border-right-color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            },
+            {
+              "element": "section.pl-board.relative",
+              "property": "border-bottom-color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            },
+            {
+              "element": "section.pl-board.relative",
+              "property": "border-left-color",
+              "value": "#ffffff",
+              "target": "#fffdf4",
+              "distance": 11
+            }
+          ],
+          "matchCount": 92
+        },
+        "detail": "92 shown element styles render a listed colour or font; first: header.relative.z-40 background-color #ffffff (within 11 of #fffdf4); span color #ffffff (within 11 of #fffdf4); button.inline-flex.min-h-[2.9rem] background-color #effaf7 (within 22 of #fdf6e7); button.inline-flex.min-h-[2.9rem] background-color #effaf7 (within 22 of #fdf6e7); button.inline-flex.min-h-[2.9rem] background-color #effaf7 (within 22 of #fdf6e7)",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForUrl",
+        "ok": false,
+        "detail": "page.waitForURL: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+        "url": "http://localhost:5199/#/alphabet",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      }
+    ],
+    "stepsNotRun": 5,
+    "screenshots": [
+      {
+        "label": "home-toybox",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/e0eb91ff-ca42-4cd1-be3f-a221ccdbef22/1.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 136,
+      "mostWords": {
+        "screen": 1,
+        "words": 110
+      },
+      "pictures": 5
+    },
+    "lowContrastText": {
+      "checked": 17,
+      "failing": 2,
+      "worst": [
+        {
+          "element": "h1.font-display.font-bold",
+          "text": "Letter Playground",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 35,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Next letter",
+          "ratio": 3.58,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#d4637e"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 322
+        },
+        {
+          "value": "#334155",
+          "weight": 35
+        },
+        {
+          "value": "#ffffff",
+          "weight": 28
+        },
+        {
+          "value": "#be123c",
+          "weight": 21
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#1d4ed8",
+          "weight": 7
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 1310
+        },
+        {
+          "value": "#ffffff",
+          "weight": 905
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#be123c",
+          "weight": 12
+        },
+        {
+          "value": "#000000",
+          "weight": 5
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 296
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 124
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. 5 later steps did not run because an action or wait before them failed. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectNotRendered",
+        "passed": false
+      },
+      {
+        "name": "step_6.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

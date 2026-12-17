@@ -1,0 +1,411 @@
+{
+  "version": 2,
+  "id": "84e7b81a-2bef-4ad9-8f9b-59e763de8752",
+  "action": "save",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "21798a4127825b1251356409b6cca23a8b005a35b90a1c9df9e867c53c7facab",
+    "complete": true,
+    "files": 205,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5212/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5212",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5212/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "detail": "5 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": false,
+        "expectation": {
+          "selector": ".pl-root"
+        },
+        "facts": {
+          "lowContrastText": {
+            "checked": 24,
+            "failing": 6,
+            "worst": [
+              {
+                "element": "p.pl-wood.inline-block",
+                "text": "Welcome to PlayLab",
+                "ratio": 2.07,
+                "needed": 3,
+                "size": 20,
+                "color": "#ffffff",
+                "background": "#ff9e00"
+              },
+              {
+                "element": "h2#pl-progress-title.pl-wood.mb-3",
+                "text": "Your progress",
+                "ratio": 2.07,
+                "needed": 3,
+                "size": 24,
+                "color": "#ffffff",
+                "background": "#ff9e00"
+              },
+              {
+                "element": "h2#pl-stickers-title.pl-wood.mb-3",
+                "text": "My stickers",
+                "ratio": 2.07,
+                "needed": 3,
+                "size": 24,
+                "color": "#ffffff",
+                "background": "#ff9e00"
+              },
+              {
+                "element": "h2#pl-activities-title.pl-wood.mb-4",
+                "text": "Pick an activity",
+                "ratio": 2.07,
+                "needed": 3,
+                "size": 24,
+                "color": "#ffffff",
+                "background": "#ff9e00"
+              },
+              {
+                "element": "h2#pl-story-title.pl-wood.mb-4",
+                "text": "Read the story",
+                "ratio": 2.07,
+                "needed": 3,
+                "size": 24,
+                "color": "#ffffff",
+                "background": "#ff9e00"
+              },
+              {
+                "element": "button.inline-flex.items-center",
+                "text": "Spell the story",
+                "ratio": 4.23,
+                "needed": 4.5,
+                "size": 20,
+                "color": "#ffffff",
+                "background": "#8b5cf6"
+              }
+            ]
+          },
+          "selectorMatches": 1,
+          "selectorShown": 1
+        },
+        "detail": "6 of 24 shown text elements are below WCAG contrast (gradients judged at their worst stop); worst: p.pl-wood.inline-block \"Welcome to PlayLab\" #ffffff on #ff9e00 2.07:1, needs 3; h2#pl-progress-title.pl-wood.mb-3 \"Your progress\" #ffffff on #ff9e00 2.07:1, needs 3; h2#pl-stickers-title.pl-wood.mb-3 \"My stickers\" #ffffff on #ff9e00 2.07:1, needs 3; h2#pl-activities-title.pl-wood.mb-4 \"Pick an activity\" #ffffff on #ff9e00 2.07:1, needs 3; h2#pl-story-title.pl-wood.mb-4 \"Read the story\" #ffffff on #ff9e00 2.07:1, needs 3 | selector matched 1 element (1 shown)",
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 390,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5212/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5212",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 3,
+      "words": 173,
+      "mostWords": {
+        "screen": 2,
+        "words": 75
+      },
+      "pictures": 22
+    },
+    "lowContrastText": {
+      "checked": 47,
+      "failing": 9,
+      "worst": [
+        {
+          "element": "p.pl-wood.inline-block",
+          "text": "Welcome to PlayLab",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-progress-title.pl-wood.mb-3",
+          "text": "Your progress",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-stickers-title.pl-wood.mb-3",
+          "text": "My stickers",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-activities-title.pl-wood.mb-4",
+          "text": "Pick an activity",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "h2#pl-story-title.pl-wood.mb-4",
+          "text": "Read the story",
+          "ratio": 2.07,
+          "needed": 3,
+          "size": 24,
+          "color": "#ffffff",
+          "background": "#ff9e00"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Build words",
+          "ratio": 2.54,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#10b981"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Play with letters",
+          "ratio": 3.48,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#ff3b5c"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Start matching",
+          "ratio": 4.23,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#ffffff",
+          "background": "#8b5cf6"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#334155",
+          "weight": 295
+        },
+        {
+          "value": "#0f172a",
+          "weight": 291
+        },
+        {
+          "value": "#ffffff",
+          "weight": 148
+        },
+        {
+          "value": "#0c7260",
+          "weight": 31
+        },
+        {
+          "value": "#065f46",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 2514
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1782
+        },
+        {
+          "value": "#8b5cf6",
+          "weight": 34
+        },
+        {
+          "value": "#facc15",
+          "weight": 23
+        },
+        {
+          "value": "#2563eb",
+          "weight": 20
+        },
+        {
+          "value": "#10b981",
+          "weight": 19
+        },
+        {
+          "value": "#ff3b5c",
+          "weight": 17
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 434
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_6.expectReadableText",
+        "passed": false
+      },
+      {
+        "name": "step_8.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

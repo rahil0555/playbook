@@ -1,0 +1,1 @@
+{"findings":[{"kind":"hardcoded","severity":"warn","value":"#5b6b69","valueKind":"color","line":93,"message":"Hardcoded color `#5b6b69` has no matching token. Consider adding one if it is part of the system."}],"ok":true,"errorCount":0,"warnCount":1}

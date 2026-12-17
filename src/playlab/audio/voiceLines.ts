@@ -17,6 +17,8 @@ import { SOUND_WORDS } from '../data/en/soundWords';
 import { englishSentences } from '../data/en/sentences';
 import { englishStories } from '../data/en/story';
 import { englishWords } from '../data/en/words';
+import { pilotWords } from '../data/en/pilotWords';
+import { pilotStories } from '../data/en/pilotStories';
 import { ENCOURAGE_LINES, FINISH_LINE, HEAR_LINE, LOOK_WHATS_NEXT, PRAISE_LINES, REPEAT_LINE, SOUND_LEAD_IN } from '../lib/lessonLines';
 import { PRAISE, TRY_AGAIN } from '../lib/messages';
 import { FAILURE_COPY, phonicsSoundPrompt } from '../services/speechInput/tasks';
@@ -94,10 +96,7 @@ export function allVoiceLines(): VoiceLine[] {
     add('letter', `${letter.upper}. ${letter.word.text}`);
     add('lesson-step', `Say ${letter.upper} for ${letter.word.text}!`);
     add('lesson-step', `${letter.upper} is for ${letter.word.text}. Let's learn it together!`);
-    add('lesson-step', `${letter.upper} is for ${letter.word.text}. Let\u2019s learn it together!`);
-    add('lesson-step', phonicsSoundPrompt(letter.upper));
-    add('lesson-step', `${letter.upper} says the sound in ${letter.word.text}. Let's learn it together!`);
-    add('lesson-step', `${letter.upper} says the sound in ${letter.word.text}. Let\u2019s learn it together!`);
+    add('lesson-step', `${letter.upper} is for ${letter.word.text}. Let’s learn it together!`);
   });
   Object.values(SOUND_WORDS).forEach((words) => words.forEach((w) => add('sound-word', w)));
 
@@ -118,8 +117,15 @@ export function allVoiceLines(): VoiceLine[] {
     }
   });
 
-  // the story: each sentence, its hint, and each word in it
-  englishStories.forEach((scene) => {
+  // Pilot vocabulary: the word, its clue, and the cheer for spelling it
+  pilotWords.forEach((word) => {
+    add('word', word.text);
+    add('word', word.clue);
+    add('word', `Hooray! You spelled ${word.text}!`);
+  });
+
+  // Pilot stories: each sentence, its hint, and each word in it
+  pilotStories.forEach((scene) => {
     add('story', scene.sentence);
     add('story', scene.hint);
     scene.sentence.split(/[^A-Za-z']+/).forEach((w) => add('story-word', w));

@@ -1,0 +1,261 @@
+{
+  "version": 2,
+  "id": "4d3fba06-23bc-4d29-aadc-9ffee38ee113",
+  "action": "Host browser observes exhausted Sound Discovery allowance paywall state",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "289360a2bf98366e6737b20b2969ee0017fa5e83aae5085fc448ba9f705fb74a",
+    "complete": true,
+    "files": 186,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5173/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5173",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5173/#/phonics",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "clearStorage",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "waitForSelector",
+        "ok": true,
+        "url": "http://localhost:5173/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "click",
+        "ok": true,
+        "url": "http://localhost:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": false,
+        "expectation": {
+          "selector": "[data-paywall]"
+        },
+        "detail": "Timeout 30000ms exceeded. | selector matched 0 elements",
+        "facts": {
+          "selectorMatches": 0,
+          "selectorShown": 0,
+          "candidates": []
+        },
+        "url": "http://localhost:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": false,
+        "expectation": {
+          "text": "Free play pause"
+        },
+        "detail": "Timeout 30000ms exceeded. | the text is not on the page; nearest visible: \"PlayLab\"",
+        "facts": {
+          "textInVisibleBody": false,
+          "textInMarkup": false,
+          "nearestVisibleText": [
+            "PlayLab"
+          ]
+        },
+        "url": "http://localhost:5173/#/phonics",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5173",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 137,
+      "mostWords": {
+        "screen": 1,
+        "words": 111
+      },
+      "pictures": 3,
+      "gradients": [
+        {
+          "element": "div.pointer-events-none.absolute",
+          "fill": "background",
+          "colors": [
+            "#7aa2ff",
+            "#b9b3ff",
+            "#ffe0cc"
+          ],
+          "hueSpan": 162,
+          "screenShare": 1.3
+        }
+      ]
+    },
+    "lowContrastText": {
+      "checked": 18,
+      "failing": 2,
+      "worst": [
+        {
+          "element": "h1.font-display.font-bold",
+          "text": "Sound Discovery",
+          "ratio": 1.04,
+          "needed": 3,
+          "size": 35,
+          "color": "#ffffff",
+          "background": "#fffaf1"
+        },
+        {
+          "element": "button.inline-flex.items-center",
+          "text": "Next letter",
+          "ratio": 3.04,
+          "needed": 4.5,
+          "size": 20,
+          "color": "#ffffff",
+          "background": "#d9796b"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#12312c",
+          "weight": 298
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 50
+        },
+        {
+          "value": "#ffffff",
+          "weight": 41
+        },
+        {
+          "value": "#43615b",
+          "weight": 27
+        },
+        {
+          "value": "#0c7260",
+          "weight": 7
+        },
+        {
+          "value": "#e8573f",
+          "weight": 2
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#fffaf0",
+          "weight": 1202
+        },
+        {
+          "value": "#ffffff",
+          "weight": 158
+        },
+        {
+          "value": "#effaf7",
+          "weight": 15
+        },
+        {
+          "value": "#c9402b",
+          "weight": 12
+        },
+        {
+          "value": "#1f6fb2",
+          "weight": 9
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 233
+        },
+        {
+          "value": "Andika",
+          "weight": 192
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_5.expectVisible",
+        "passed": false
+      },
+      {
+        "name": "step_6.expectText",
+        "passed": false
+      }
+    ]
+  }
+}

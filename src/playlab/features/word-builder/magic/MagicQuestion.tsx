@@ -507,7 +507,7 @@ export function MagicQuestion({ round, word, storyStage }: { round: Round<WordEn
             />
           ) : null}
           {/* the target word: glowing outlines on the berry strip */}
-          <div ref={stripRef} role="group" aria-label="Word slots. Drop each letter on its outline" className={`pl-story-strip pl-slot-row relative w-full rounded-[2rem] px-3 pb-3 pt-[4.25rem] sm:px-5 sm:pb-5 sm:pt-[5rem]${storyStage ? ' pl-story-strip--stage' : ''}`} style={{ '--n': target.length } as CSSProperties}>
+          <div ref={stripRef} role="group" aria-label="Word slots. Drop each letter on its outline" className={`pl-story-strip pl-slot-row relative w-full rounded-[2rem] px-3 pb-3 pt-[4.25rem] sm:px-5 sm:pb-5 sm:pt-[5rem]${storyStage ? ' pl-story-strip--stage' : ''}`} style={{ '--pl-slot-count': target.length } as CSSProperties}>
             {/* Pip's perch: a band above the letters that is always there, so nothing moves when the word is finished */}
             <CompletionCreature trigger={creature.n} from={creature.from} perchRef={perchRef} reducedMotion={reducedMotion} onLand={onCreatureLand} />
             {storyStage && tennisRun > 0 ? <TennisScene key={`tennis-${tennisRun}`} reducedMotion={reducedMotion} /> : null}
@@ -561,7 +561,7 @@ export function MagicQuestion({ round, word, storyStage }: { round: Round<WordEn
 
           {/* phones: the tiles in even rows of at most four (the tray's padding holds each row to its width), so the tray and the outlines fit on one screen */}
           {!complete ? (
-            <ul aria-label="Loose letters" className="pl-story-tray flex w-full flex-wrap items-center justify-center gap-2 rounded-[1.9rem] py-2 sm:gap-4 sm:py-4" style={{ '--per-row': tilesPerRow(tiles.length) } as CSSProperties}>
+            <ul aria-label="Loose letters" className="pl-story-tray flex w-full flex-wrap items-center justify-center gap-2 rounded-[1.9rem] py-2 sm:gap-4 sm:py-4" style={{ '--pl-tiles-per-row': tilesPerRow(tiles.length) } as CSSProperties}>
               {tiles.map((tile, i) => (
                 <li key={tile.id}>
                   {isTilePlaced(slots, tile.id) ? (

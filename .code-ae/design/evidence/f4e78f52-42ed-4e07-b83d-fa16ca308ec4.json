@@ -1,0 +1,420 @@
+{
+  "version": 2,
+  "id": "f4e78f52-42ed-4e07-b83d-fa16ca308ec4",
+  "action": "Toybox palette: candy pill labels and tile glyphs now meet WCAG AA contrast; no overflow at 390 or 1280",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "a2eac21b0c21d0d20e4bb8fee6222aa2ae4d146f0a59239848d1bace75c8ec62",
+    "complete": true,
+    "files": 184,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": false,
+    "url": "http://localhost:5199/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5199",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5199/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "Welcome to PlayLab"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": "#pl-activities-title"
+        },
+        "detail": "1 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {
+          "selector": "nav[aria-label=\"Main\"]"
+        },
+        "detail": "2 shown text elements meet WCAG contrast, gradients judged at their worst stop",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectComposition",
+        "ok": true,
+        "expectation": {},
+        "facts": {
+          "composition": {
+            "viewport": "1280x720",
+            "screens": 3,
+            "words": 173,
+            "wordsPerScreen": [
+              57,
+              69,
+              47
+            ],
+            "picturesPerScreen": [
+              4,
+              15,
+              3
+            ],
+            "pictures": 22,
+            "notShownWords": 0,
+            "gradients": [],
+            "overlappingText": [],
+            "coveredText": [],
+            "cutOff": [],
+            "wrappedNavigation": []
+          }
+        },
+        "detail": "3 screens at 1280x720: no text over text, none under a fixed element or cut by the window edge, navigation on one row. Limits judged: none (a product surface carries what the task needs). Measured: 173 words, at most 69 on one screen; 22 pictures (8 words for each), 0 screens with text and no picture",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": false,
+        "expectation": {
+          "selector": "main"
+        },
+        "facts": {
+          "lowContrastText": {
+            "checked": 42,
+            "failing": 2,
+            "worst": [
+              {
+                "element": "span.pl-gem.inline-flex",
+                "text": "Discover sounds",
+                "ratio": 3.45,
+                "needed": 4.5,
+                "size": 16,
+                "color": "#0f172a",
+                "background": "#2563eb"
+              },
+              {
+                "element": "span.pl-gem.inline-flex",
+                "text": "Start matching",
+                "ratio": 4.22,
+                "needed": 4.5,
+                "size": 16,
+                "color": "#0f172a",
+                "background": "#8b5cf6"
+              }
+            ]
+          },
+          "selectorMatches": 1,
+          "selectorShown": 1
+        },
+        "detail": "2 of 42 shown text elements are below WCAG contrast (gradients judged at their worst stop); worst: span.pl-gem.inline-flex \"Discover sounds\" #0f172a on #2563eb 3.45:1, needs 4.5; span.pl-gem.inline-flex \"Start matching\" #0f172a on #8b5cf6 4.22:1, needs 4.5 | selector matched 1 element (1 shown)",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "home-1280",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/f2079bbc-b232-47e9-bdfe-6cd46b811d22/1.jpg"
+      },
+      {
+        "label": "home-390",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "path": ".code-ae/design/captures/f2079bbc-b232-47e9-bdfe-6cd46b811d22/2.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "390x844",
+      "screens": 5,
+      "words": 165,
+      "mostWords": {
+        "screen": 4,
+        "words": 47
+      },
+      "pictures": 8,
+      "wrappedNavigation": [
+        {
+          "element": "header.relative.z-40",
+          "rows": 2,
+          "items": 3
+        }
+      ]
+    },
+    "lowContrastText": {
+      "checked": 44,
+      "failing": 2,
+      "worst": [
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Discover sounds",
+          "ratio": 3.45,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#0f172a",
+          "background": "#2563eb"
+        },
+        {
+          "element": "span.pl-gem.inline-flex",
+          "text": "Start matching",
+          "ratio": 4.22,
+          "needed": 4.5,
+          "size": 16,
+          "color": "#0f172a",
+          "background": "#8b5cf6"
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 378
+        },
+        {
+          "value": "#334155",
+          "weight": 295
+        },
+        {
+          "value": "#0c7260",
+          "weight": 24
+        },
+        {
+          "value": "#ffffff",
+          "weight": 19
+        },
+        {
+          "value": "#065f46",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 1344
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1228
+        },
+        {
+          "value": "#6d28d9",
+          "weight": 14
+        },
+        {
+          "value": "#facc15",
+          "weight": 12
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        },
+        {
+          "value": "#0c7260",
+          "weight": 5
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 385
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow FAILED. Read every failing step, application console/page errors and unexpected HTTP failures — those are observed browser failures. A failed expectation did not stop the flow: every step listed was judged. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectReadableText",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectComposition",
+        "passed": true
+      },
+      {
+        "name": "step_6.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_9.expectReadableText",
+        "passed": false
+      },
+      {
+        "name": "step_10.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}

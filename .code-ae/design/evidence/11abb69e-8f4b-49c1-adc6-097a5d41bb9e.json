@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "id": "11abb69e-8f4b-49c1-adc6-097a5d41bb9e",
+  "action": "Re-render after tokenising ActivityCard and HomeScreen colours",
+  "revision": {
+    "scope": "src/playlab",
+    "digest": "8fd99e240bbdf1140cfaf170dd1fc65295b3ed02854619236db6535e8630aa64",
+    "complete": true,
+    "files": 184,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:5199/",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5199",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5199/",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "viewport",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "PlayLab"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectReadableText",
+        "ok": true,
+        "expectation": {},
+        "detail": "28 shown text elements meet WCAG contrast, gradients judged at their worst stop; 4 still animating were not judged (span.block.font-display, span.mt-1.block, span.text-sm.font-semibold, span.pl-gem.inline-flex); add waitForAnimations first",
+        "url": "http://localhost:5199/",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5199",
+          "path": "/"
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "390x844",
+      "screens": 5,
+      "words": 165,
+      "mostWords": {
+        "screen": 4,
+        "words": 47
+      },
+      "pictures": 8,
+      "wrappedNavigation": [
+        {
+          "element": "header.relative.z-40",
+          "rows": 2,
+          "items": 3
+        }
+      ]
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 307
+        },
+        {
+          "value": "#334155",
+          "weight": 295
+        },
+        {
+          "value": "#ffffff",
+          "weight": 90
+        },
+        {
+          "value": "#0c7260",
+          "weight": 24
+        },
+        {
+          "value": "#065f46",
+          "weight": 15
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 1344
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1228
+        },
+        {
+          "value": "#6d28d9",
+          "weight": 22
+        },
+        {
+          "value": "#facc15",
+          "weight": 12
+        },
+        {
+          "value": "#effaf7",
+          "weight": 10
+        },
+        {
+          "value": "#be123c",
+          "weight": 9
+        },
+        {
+          "value": "#1d4ed8",
+          "weight": 9
+        },
+        {
+          "value": "#854d0e",
+          "weight": 9
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Fredoka Variable",
+          "weight": 385
+        },
+        {
+          "value": "Andika",
+          "weight": 346
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_3.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectNoHorizontalOverflow",
+        "passed": true
+      },
+      {
+        "name": "step_5.expectReadableText",
+        "passed": true
+      }
+    ]
+  }
+}

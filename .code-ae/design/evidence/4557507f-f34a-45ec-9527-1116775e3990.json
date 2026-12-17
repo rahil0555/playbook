@@ -1,0 +1,182 @@
+{
+  "version": 2,
+  "id": "4557507f-f34a-45ec-9527-1116775e3990",
+  "action": "save",
+  "revision": {
+    "scope": "src/playlab/illustrations",
+    "digest": "d6fb6929495170c58fac80e95f53b6d4e86aaf38ed7648e4e2b52018e98fc937",
+    "complete": true,
+    "files": 3,
+    "contracts": {
+      "digest": "56744e416f96068ae5663d5910d6ab66767568e1ab68350ca71a25d7a77b1759",
+      "complete": true,
+      "count": 0
+    }
+  },
+  "sourceStableDuringRun": true,
+  "result": {
+    "ok": true,
+    "url": "http://localhost:5211/?gallery",
+    "boundary": {
+      "kind": "local",
+      "origin": "http://localhost:5211",
+      "path": "/"
+    },
+    "finalUrl": "http://localhost:5211/?gallery",
+    "browserAvailable": true,
+    "cleanup": "closed",
+    "renderedApp": true,
+    "httpStatus": 200,
+    "steps": [
+      {
+        "action": "goto",
+        "ok": true,
+        "url": "http://localhost:5211/?gallery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5211",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectText",
+        "ok": true,
+        "expectation": {
+          "text": "PlayLab illustration gallery"
+        },
+        "url": "http://localhost:5211/?gallery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5211",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectVisible",
+        "ok": true,
+        "expectation": {
+          "selector": "svg[role=\"img\"]"
+        },
+        "url": "http://localhost:5211/?gallery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5211",
+          "path": "/"
+        }
+      },
+      {
+        "action": "expectNoHorizontalOverflow",
+        "ok": true,
+        "expectation": {
+          "tolerance": "0"
+        },
+        "url": "http://localhost:5211/?gallery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5211",
+          "path": "/"
+        }
+      },
+      {
+        "action": "screenshot",
+        "ok": true,
+        "url": "http://localhost:5211/?gallery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "boundary": {
+          "kind": "local",
+          "origin": "http://localhost:5211",
+          "path": "/"
+        }
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "Rendered viewport",
+        "url": "http://localhost:5211/?gallery",
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "path": ".code-ae/design/captures/ccda6282-6b54-4b93-9d75-a0e2fb5eebda/1.jpg"
+      }
+    ],
+    "consoleErrors": [],
+    "unexpectedConsoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "expectedFailedRequests": [],
+    "unexpectedFailedRequests": [],
+    "composition": {
+      "viewport": "1280x720",
+      "screens": 2,
+      "words": 80,
+      "mostWords": {
+        "screen": 1,
+        "words": 46
+      },
+      "pictures": 74
+    },
+    "rendered": {
+      "textColors": [
+        {
+          "value": "#0f172a",
+          "weight": 390
+        }
+      ],
+      "backgroundColors": [
+        {
+          "value": "#e0f5ff",
+          "weight": 1684
+        },
+        {
+          "value": "#ffffff",
+          "weight": 1258
+        }
+      ],
+      "fonts": [
+        {
+          "value": "Andika",
+          "weight": 357
+        },
+        {
+          "value": "Fredoka Variable",
+          "weight": 33
+        }
+      ]
+    },
+    "note": "The flow completed and every assertion passed against the real running app. Console/page errors and failed requests are captured above. This verifies only the supplied steps, not all routes or visual design quality.",
+    "checks": [
+      {
+        "name": "step_2.expectText",
+        "passed": true
+      },
+      {
+        "name": "step_3.expectVisible",
+        "passed": true
+      },
+      {
+        "name": "step_4.expectNoHorizontalOverflow",
+        "passed": true
+      }
+    ]
+  }
+}
